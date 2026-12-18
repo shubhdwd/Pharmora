@@ -7,6 +7,7 @@ const STRINGS = {
   overview: { en: 'Overview', hi: 'सारांश', mr: 'आढावा' },
   inventory: { en: 'Inventory', hi: 'स्टॉक', mr: 'साठा' },
   alerts: { en: 'Alerts', hi: 'अलर्ट', mr: 'सूचना' },
+  surplus: { en: 'Surplus & Requests', hi: 'अतिरिक्त स्टॉक', mr: 'अतिरिक्त साठा' },
   reservations: { en: 'Reservations', hi: 'आरक्षण', mr: 'आरक्षणे' },
   map: { en: 'Area & Demand', hi: 'क्षेत्र व मांग', mr: 'परिसर व मागणी' },
   settings: { en: 'Settings & Sync', hi: 'सेटिंग्स व सिंक', mr: 'सेटिंग्ज व सिंक' },

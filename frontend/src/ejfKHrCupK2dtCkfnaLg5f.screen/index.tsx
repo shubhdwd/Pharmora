@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { BellOff, CheckCircle2, Clock, Package, RotateCcw, ShoppingCart, X } from 'lucide-react'
+import { BellOff, CheckCircle2, Clock, HeartHandshake, RotateCcw, ShoppingCart, X } from 'lucide-react'
 
 import { Shell } from '../shared/pharmacy/components/Shell'
 import { Button, Card, Chip, ConfidenceChip, EmptyState, ErrorState, PageHeader, RiskChip, SkeletonRows, cn, timeAgo } from '../shared/pharmacy/components/ui'
@@ -85,7 +85,7 @@ export default function Alerts(props: Props) {
                       {a.kind === 'shortage' ? (
                         <Button size="sm" variant="primary" icon={ShoppingCart} onClick={() => change(a.id, 'ordered', `${a.medicine.brand} marked as ordered`, () => addToReorder(a.medicineId))}>Mark ordered</Button>
                       ) : (
-                        <Button size="sm" variant="primary" icon={Package} onClick={() => onNavigate?.('inventory', { medicineId: a.medicineId })}>Review batches</Button>
+                        <Button size="sm" variant="primary" icon={HeartHandshake} onClick={() => onNavigate?.('surplus')}>List as surplus</Button>
                       )}
                       <Button size="sm" icon={Clock} onClick={() => change(a.id, 'snoozed', 'Snoozed for 3 days')}>Snooze</Button>
                       <Button size="sm" variant="ghost" icon={X} onClick={() => change(a.id, 'dismissed', 'Alert dismissed')}>Dismiss</Button>

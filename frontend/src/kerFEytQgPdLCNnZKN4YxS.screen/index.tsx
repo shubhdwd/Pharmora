@@ -161,6 +161,7 @@ export default function AreaMap(props: Props) {
                         </p>
                       </div>
                       <div className="flex items-center gap-2">
+                        {p.listings > 0 && <Chip tone="info">{p.listings} surplus</Chip>}
                         {p.status ? (
                           <StatusChip status={p.status} />
                         ) : (

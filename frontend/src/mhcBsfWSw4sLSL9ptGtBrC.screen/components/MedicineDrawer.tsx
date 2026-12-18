@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
-import { Ban, CheckCircle2, PackageCheck, Pencil, ShoppingCart } from 'lucide-react'
+import { Ban, CheckCircle2, HeartHandshake, PackageCheck, Pencil, ShoppingCart } from 'lucide-react'
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis } from 'recharts'
 
 import { Button, Chip, ConfidenceChip, Drawer, ErrorState, MoverChip, SkeletonRows, StatusChip, cn, fmtDate, fmtNum, inputCls } from '../../shared/pharmacy/components/ui'
 import type { Navigate } from '../../shared/pharmacy/nav'
-import { addToReorder, adjustQuantity, getMedicineDetail, setAvailability } from '../../shared/pharmacy/services/api'
+import { addToReorder, adjustQuantity, createListing, getMedicineDetail, setAvailability } from '../../shared/pharmacy/services/api'
 import { usePharmacyStore } from '../../shared/pharmacy/store'
 import { useAsync } from '../../shared/pharmacy/useAsync'
 
@@ -39,6 +39,16 @@ export function MedicineDrawer({ medicineId, onClose, onNavigate }: { medicineId
             )}
             <Button icon={d.inReorder ? CheckCircle2 : ShoppingCart} disabled={busy || d.inReorder} onClick={() => act(() => addToReorder(d.row.medicine.id), 'Added to reorder list')}>
               {d.inReorder ? 'On reorder list' : 'Add to reorder'}
+            </Button>
+            <Button
+              icon={HeartHandshake}
+              disabled={busy || !d.row.batches.length}
+              onClick={() => {
+                const b = d.row.batches[0]
+                act(() => createListing({ medicineId: d.row.medicine.id, batchNo: b.batchNo, quantity: Math.min(b.quantity, 20), expiry: b.expiry, price: 'at_cost' }), 'Listed as surplus for nearby pharmacies').then(() => onNavigate?.('surplus'))
+              }}
+            >
+              List as surplus
             </Button>
           </div>
         )

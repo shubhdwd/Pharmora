@@ -5,6 +5,7 @@ import Onboarding from '../xnXcLYyUYLjG5qwSKr5cDQ.screen'
 import Overview from '../rJUHDWKW3rRNtvzBPFdmGR.screen'
 import Inventory from '../mhcBsfWSw4sLSL9ptGtBrC.screen'
 import Alerts from '../ejfKHrCupK2dtCkfnaLg5f.screen'
+import Surplus from '../qyiRFaMULwUZwT43iExmWH.screen'
 import Reservations from '../juRdz5rJghhCNK1nVYhpQ1.screen'
 import AreaMap from '../kerFEytQgPdLCNnZKN4YxS.screen'
 import Settings from '../guWkKsQtBfBjttRYoh1Eav.screen'
@@ -23,6 +24,7 @@ const SCREEN_ROUTE: Record<string, PharmacyRoute> = {
   azmbAN1sQhb56hDSouzWCJ: 'inventory',
   ejfKHrCupK2dtCkfnaLg5f: 'alerts',
   vRJWcybh6kqrvV8XMywQ81: 'inventory',
+  qyiRFaMULwUZwT43iExmWH: 'surplus',
   juRdz5rJghhCNK1nVYhpQ1: 'reservations',
   tPTZ5sNprhxkPQJNgSQS5g: 'map',
   kerFEytQgPdLCNnZKN4YxS: 'map',
@@ -43,7 +45,7 @@ export const folders = [
   {
     id: 'community',
     name: 'Patients & neighbours',
-    screens: ['juRdz5rJghhCNK1nVYhpQ1', 'kerFEytQgPdLCNnZKN4YxS'],
+    screens: ['qyiRFaMULwUZwT43iExmWH', 'juRdz5rJghhCNK1nVYhpQ1', 'kerFEytQgPdLCNnZKN4YxS'],
   },
   { id: 'admin', name: 'Sync & settings', screens: ['guWkKsQtBfBjttRYoh1Eav'] },
 ]
@@ -97,6 +99,8 @@ export default function MediFindPharmacy(props: Props) {
       return <Inventory onNavigate={go} medicineId={medicineId} initialTab={(tabParam as 'stock' | 'forecast' | 'reorder') ?? 'stock'} />
     case 'alerts':
       return <Alerts onNavigate={go} />
+    case 'surplus':
+      return <Surplus onNavigate={go} />
     case 'reservations':
       return <Reservations onNavigate={go} />
     case 'map':

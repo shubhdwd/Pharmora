@@ -102,7 +102,7 @@ export function buildAlerts(): (Alert & { state: AlertState })[] {
         unitsAtRisk: r.unitsAtRisk,
         daysToExpiry: r.daysToExpiry,
         reason: `Batch ${r.batch.batchNo}: ${r.batch.quantity} units expire in ${r.daysToExpiry} days, but only about ${r.batch.quantity - r.unitsAtRisk} will sell by then.`,
-        action: r.daysToExpiry <= 21 ? 'Return to supplier or clear oldest batches first.' : 'Offer a small discount to move remaining packs.',
+        action: r.daysToExpiry <= 21 ? 'Transfer to a nearby pharmacy or return to supplier.' : 'Offer a small discount or list as surplus.',
         score: RISK_SCORE[risk] * 100 + (90 - r.daysToExpiry),
         confidence: f.confidence,
         updatedAt,

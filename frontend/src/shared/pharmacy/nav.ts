@@ -5,6 +5,7 @@ export type PharmacyRoute =
   | 'overview'
   | 'inventory'
   | 'alerts'
+  | 'surplus'
   | 'reservations'
   | 'map'
   | 'settings'

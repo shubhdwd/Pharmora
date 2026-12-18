@@ -239,6 +239,7 @@ export function AreaHeatMap({
                           ? 'Low stock'
                           : 'Out of stock'
                       : `${p.criticalOut} critical item${p.criticalOut === 1 ? '' : 's'} out`}
+                    {p.listings > 0 ? ` · ${p.listings} surplus` : ''}
                   </p>
                 </div>
               </Tooltip>
