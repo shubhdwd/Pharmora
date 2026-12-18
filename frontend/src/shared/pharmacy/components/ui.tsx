@@ -227,18 +227,18 @@ export function Modal({ open, onClose, title, children, footer }: { open: boolea
         <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={title}>
           <motion.div className="absolute inset-0 bg-text/30" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} />
           <motion.div
-            className="relative w-full max-w-md rounded-t-2xl bg-surface shadow-xl sm:rounded-2xl"
+            className="relative flex max-h-[90dvh] w-full max-w-md flex-col rounded-t-2xl bg-surface shadow-xl sm:rounded-2xl"
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.2, ease: EASE }}
           >
-            <div className="flex items-center justify-between gap-3 px-5 pt-4">
+            <div className="flex shrink-0 items-center justify-between gap-3 px-5 pt-4">
               <h2 className="text-lg font-semibold">{title}</h2>
               <IconButton label="Close" icon={X} onClick={onClose} />
             </div>
-            <div className="px-5 py-4">{children}</div>
-            {footer && <div className="flex justify-end gap-2 border-t border-border px-5 py-3">{footer}</div>}
+            <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
+            {footer && <div className="flex shrink-0 justify-end gap-2 border-t border-border px-5 py-3">{footer}</div>}
           </motion.div>
         </div>
       )}

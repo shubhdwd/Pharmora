@@ -1,67 +1,256 @@
-# Pharmora AI/ML Package (`pharmora_ai/`)
+# Pharmora (MediSyn)
 
-Complete AI/ML, synthetic data, evaluation, and teammate handoff package for **PS19: AI-Powered Smart Medicine Availability and Pharmacy Inventory Prediction System**.
+**AI-Powered Smart Medicine Availability and Pharmacy Inventory Intelligence Network**
 
-> **Synthetic-Data Disclaimer:** All sales, batch stock, search events, e-Rx signals, and evaluation metrics in this package are computed on **Synthetic Data (8 pharmacies × 80 medicines × 18 months ending 2026-12-18, `seed=42`)** modeled for a dense Kalyan West urban cluster (~0.4–4.8 km radius). No real patient data or PII is used.
+Pharmora is an intelligence and medicine-discovery platform built alongside existing pharmacy billing and POS software. It enables patients to locate verified medicine availability nearby, find safe exact-salt substitutes, and reserve stock, while equipping pharmacies with demand forecasting, shortage and expiry risk alerts, reorder recommendations, unmet-demand analytics, and inter-pharmacy surplus sharing.
 
-## One-Command Quickstart
+---
 
-```bash
-pip install -r requirements.txt
-python data/synth_generator.py && python ml/pipeline.py && python ml/backtest.py && pytest tests/ -v
+## Table of Contents
+
+1. [Core Capabilities](#core-capabilities)
+2. [System Architecture](#system-architecture)
+3. [Technology Stack](#technology-stack)
+4. [Repository Structure](#repository-structure)
+5. [Quick Start](#quick-start)
+6. [Backend API Overview](#backend-api-overview)
+7. [AI/ML Pipeline](#aiml-pipeline)
+8. [Windows Desktop Sync Agent](#windows-desktop-sync-agent)
+9. [Testing](#testing)
+10. [Security and Privacy](#security-and-privacy)
+
+---
+
+## Core Capabilities
+
+### Patient Application
+- **Medicine Search and Auto-Suggestions:** Fuzzy brand, generic, salt, strength, and dosage-form matching powered by `rapidfuzz` and `pg_trgm`.
+- **Digital Prescription Parsing:** Upload or scan structured JSON/QR payloads and prescription documents (including Gemini-assisted extraction when configured) for multi-medicine lookup.
+- **Nearby Pharmacy Discovery:** PostGIS-backed geospatial search and ranking based on stock availability, confidence score, last-sync freshness, and distance, with external Google Maps navigation links.
+- **Safe Medicine Substitutes:** Rule-based matching requiring exact active salt combination, strength, and dosage form, while strictly excluding restricted categories (such as insulin variants, anti-epileptics, and narrow-therapeutic-index drugs) and surfacing pharmacist confirmation warnings.
+- **Patient Engagement:** Medicine reservations with pharmacy confirmation and automatic hold expiration, availability feedback, and back-in-stock notifications.
+
+### Pharmacy Intelligence Dashboard
+- **Non-Invasive Integration:** Connects to existing pharmacy software via REST APIs, multi-format CSV/Excel adapters, or the lightweight Windows Sync Agent without replacing existing POS systems.
+- **Shortage and Expiry Alerts:** Automated detection of low days-of-cover stockouts and batch-level FEFO expiry risks with duplicate alert prevention and lifecycle tracking (`open`, `acknowledged`, `dismissed`, `resolved`).
+- **Reorder Recommendations:** Lead-time demand, safety stock, MOQ, and pack-size-rounded order suggestions with clear explanations and human-in-the-loop accept/reject audit logging.
+- **Inter-Pharmacy Surplus Sharing:** Pharmacies can list near-expiry or excess batches and discover or request surplus stock from nearby pharmacies within a configurable radius (default 5 km).
+- **Unmet-Demand Analytics:** Aggregated insights on unavailable medicine searches with a strict minimum search threshold (`>= 3` searches) to preserve patient privacy.
+
+---
+
+## System Architecture
+
+```
++-------------------+        HTTPS / REST        +---------------------------+
+|   Patient Web UI  | <------------------------> |                           |
+|  (React + Vite)   |                            |      FastAPI Backend      |
++-------------------+                            |    Modular Monolith       |
+                                                 |  (/api/v1/* + OpenAPI)    |
++-------------------+        HTTPS / REST        |                           |
+| Pharmacy Dashboard| <------------------------> |  - Auth & Tenant Isolation|
+|  (React + Vite)   |                            |  - APScheduler Jobs       |
++-------------------+                            |  - Alembic Migrations     |
+                                                 +-------------+-------------+
++-------------------+      CSV / API Key Sync                  |
+|   Windows Sync    | -----------------------------------------+
+|  Agent (Python)   |                                          |
++-------------------+                                          v
+                                                 +---------------------------+
++-------------------+     Offline / Scheduled    |    PostgreSQL + PostGIS   |
+|   AI/ML Engine    | -------------------------> |  (Supabase / Local PG16)  |
+| (XGBoost + Rules) |                            +---------------------------+
++-------------------+
 ```
 
-## Individual CLI Commands
+---
 
-| Step | Command | Purpose |
+## Technology Stack
+
+| Layer | Technologies |
+| --- | --- |
+| **Backend** | Python, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic v2, APScheduler, SlowAPI |
+| **Database** | PostgreSQL 16, PostGIS (`geoalchemy2`), `psycopg` / `psycopg2-binary` |
+| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS v4, Zustand, React Router, Recharts, Leaflet |
+| **AI / ML** | XGBoost, scikit-learn, pandas, NumPy, SciPy, RapidFuzz, joblib |
+| **Desktop Sync** | Python local folder-watching uploader (`sync_agent/`) |
+| **Auth & Security** | JWT (`python-jose` / `PyJWT`), Argon2/Bcrypt (`passlib`), Resend email OTP verification |
+| **Containers** | Docker, Docker Compose (`postgis/postgis:16-3.4`) |
+
+---
+
+## Repository Structure
+
+```text
+MediSyn/
+├── backend/                  # FastAPI modular monolith
+│   ├── alembic/              # Database migrations (0001_initial through 0005_frontend_integration)
+│   ├── app/
+│   │   ├── core/             # Security, exceptions, dependencies, auth helpers
+│   │   ├── models/           # SQLAlchemy ORM models
+│   │   ├── routers/          # Modular REST API routers (16 modules)
+│   │   ├── schemas/          # Pydantic request/response contracts
+│   │   ├── services/         # Business logic, scheduler, OTP, prescription, surplus, reorder
+│   │   ├── config.py         # Environment-backed application settings
+│   │   ├── database.py       # Engine and session management
+│   │   └── main.py           # FastAPI application entrypoint and lifespan
+│   ├── tests/                # Backend unit and integration tests (pytest)
+│   ├── Dockerfile
+│   └── requirements.txt
+├── frontend/                 # Unified React + TypeScript application (Patient + Pharmacy UI)
+│   ├── src/                  # Mobile-responsive screens, stores, API clients, shared UI
+│   ├── package.json
+│   └── vite.config.ts
+├── model/                    # AI/ML forecasting, risk scoring, and evaluation package
+│   ├── data/                 # Synthetic data generator and sample billing CSV exports
+│   ├── ml/                   # M1-M5 modules, matcher, stock estimator, backtest, pipeline
+│   ├── models/               # Serialized model artifacts (e.g., m1_xgb_v1.joblib)
+│   ├── outputs/              # Generated inference payloads
+│   ├── reports/              # Backtest metrics and evaluation charts
+│   ├── tests/                # AI/ML unit and invariant tests
+│   └── worker_hook_example.py
+├── sync_agent/               # Local Windows folder-monitoring CSV sync agent
+│   ├── agent.py
+│   ├── README.md
+│   └── requirements.txt
+└── docker-compose.yml        # Local PostgreSQL/PostGIS + Backend stack
+```
+
+---
+
+## Quick Start
+
+### 1. Prerequisites
+- Python 3.11+
+- Node.js 18+ and npm
+- PostgreSQL 16 with PostGIS (or Docker Desktop)
+
+### 2. Run with Docker Compose (Database + Backend)
+
+Create or update `backend/.env` with your database URL, JWT secret, and optional API keys (Gemini, Resend), then run:
+
+```bash
+docker compose up --build
+```
+
+The FastAPI service will be available at `http://localhost:8000` and interactive OpenAPI documentation at `http://localhost:8000/docs`.
+
+### 3. Run Backend Locally
+
+```bash
+cd backend
+python -m venv .venv
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+# macOS / Linux:
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+alembic upgrade head
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+### 4. Run Frontend Locally
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+For a production build:
+
+```bash
+cd frontend
+npm run build
+```
+
+---
+
+## Backend API Overview
+
+All API endpoints are mounted under `/api/v1`:
+
+| Module | Router | Purpose |
 | --- | --- | --- |
-| 1. Generate data | `python data/synth_generator.py` | Creates `pharmacies.csv`, `suppliers.csv`, 18-month `data/generated/*`, `demo_manifest.json`, and two messy CSV exports |
-| 2. Run pipeline | `python ml/pipeline.py` | Matches messy CSVs, trains/saves `models/m1_xgb/m1_xgb_v1.joblib`, runs M1–M5 + surplus match, writes `outputs/*.json` & `*.csv` |
-| 3. Run backtest | `python ml/backtest.py` | Runs 10 weekly rolling-origin folds, M2 P/R tuning, 12-month policy simulation, patient fulfillment share, writes `reports/*` |
-| 4. Run tests | `pytest tests/ -v` | Executes 47 unit & integration tests (matcher, 34 M5 cases, all 5 demo scenarios, privacy & invariants) |
-| 5. Scheduler hook | `python worker_hook_example.py --once` | Minimal APScheduler wrapper (`hourly`, `nightly 02:00 IST`, `weekly Sun 03:00 IST`) |
+| Health | `health.py` | Service and database health checks |
+| Authentication | `auth.py` | Registration, email OTP verification, login, JWT tokens |
+| Pharmacies | `pharmacies.py` | Pharmacy onboarding, profiles, licence metadata, locations |
+| Medicines | `medicines.py` | Medicine master catalogue, aliases, fuzzy matching, review queue |
+| Data Ingestion | `ingest.py` | CSV/Excel billing imports, adapters, sync logs |
+| Inventory | `inventory.py` | Stock batches, ledger transactions, daily sales |
+| Patient Search | `patient.py` | Multi-medicine search, prescription parsing, ranking, substitutes, feedback |
+| Alerts | `alerts.py` | Shortage and expiry alert retrieval, acknowledge, dismiss, resolve |
+| Reorder | `reorder.py` | Rule-based reorder suggestions, generation, accept/reject |
+| Surplus Sharing | `surplus.py` | Surplus listings, nearby matching, requests, exchange lifecycle |
+| Reservations | `reservations.py` | Patient holds, pharmacy confirm/reject/cancel, expiry handling |
+| Notifications | `notifications.py` | Back-in-stock subscriptions and in-app notifications |
+| Insights | `insights.py` | Privacy-preserving unmet-demand analytics and summaries |
+| Dashboard | `dashboard.py` | Aggregated pharmacy intelligence metrics |
+| Suppliers | `suppliers.py` | Supplier lead times, MOQs, and medicine-specific overrides |
+| Audit | `audit.py` | Operational and compliance audit logs |
 
-## Teammate Handoff Contracts
+---
 
-### 1. Backend Teammate
-Seed your PostgreSQL tables directly from `outputs/*.json` (or `*.csv`). All schemas mirror `ml/schemas.py`.
+## AI/ML Pipeline
 
-**Required Schema Gap Fixes included in `ml/schemas.py`:**
-1. `forecast_error` table (`pharmacy_id, medicine_id, date, horizon_days, predicted_p50, actual, abs_error, wape_4w, used_fallback, model_version`)
-2. `pending_orders` table (`id, pharmacy_id, medicine_id, qty, expected_date, status`)
-3. `review_queue` table (`id, raw_name, extracted_strength, extracted_form, candidate_medicine_id, score, status, source_file`)
-4. Nullable `batch_no` on `alert` so M3 expiry alerts preserve uniqueness on `(pharmacy_id, medicine_id, type, batch_no)`
-5. Nullable `medicine_id` override on `supplier` (NULL = pharmacy default, non-NULL = medicine-specific lead time/MOQ)
+The `model/` directory contains the standalone forecasting, risk, and evaluation pipeline:
 
-**Parity Helpers (`ml/stock_estimator.py`):**
-- `estimate_stock(last_qty, avg_7d_daily_sales, days_since_as_of, pack_size, manual_out)`
-- `compute_confidence(age_hours, sync_mode, recent_neg_feedback_48h, recent_pos_feedback_48h)`
-- `rank_pharmacies(basket_items, pharmacy_states, radius_km)`
-- `score_surplus_matches(listing, shortage_alerts, pharmacies_coords, max_km=5.0)`
+- **M1 (Demand Forecasting):** Moving-average baseline and XGBoost (`m1_xgb_v1.joblib`) producing 7-day and 30-day `P10`/`P50`/`P90` demand forecasts with cold-start fallback and rolling-origin backtesting.
+- **M2 (Shortage Prediction):** Days-to-stockout and shortage risk scoring using estimated current stock, forecast demand, supplier lead time, and pending incoming orders.
+- **M3 (Expiry Risk):** Batch-level FEFO simulation identifying units at risk of expiry before consumption.
+- **M4 (Reorder Optimization):** Pack-size-rounded and MOQ-enforced order quantities with `order_by_date` calculations.
+- **M5 (Medicine Substitution):** Deterministic exact-salt, exact-strength, exact-dosage-form matching with hard exclusion of restricted medicines.
 
-### 2. Connector Teammate
-- Test CSV parsers against both distinct messy layouts in `data/sample_exports/`:
-  - `billing_a_export.csv`: `ITEM_DESC, BATCH_NO, BAL_QTY, EXP_DT, SALE_QTY, BILL_DT` (`DD-MM-YY`)
-  - `billing_b_export.csv`: `Product Name, Batch, CurrentStock, Expiry, UnitsSold, Date` (`YYYY/MM/DD`)
-- Pass raw medicine names into `MedicineMatcher.match(raw_name, source_file)`:
-  - `>= 90`: `accept`
-  - `75–90`: `review` (write to `review_queue`)
-  - `< 75`: `reject`
-- Call `matcher.confirm_review(raw_name, medicine_id)` after pharmacist review to append into the alias table.
+Run the full synthetic pipeline and evaluation suite:
 
-### 3. Frontend Teammate
-- Ready-to-render demo payloads live in `outputs/`:
-  - `alerts.json` (M2 shortage + M3 expiry alerts with plain-word `reason_text`)
-  - `reorder_suggestions.json` (M4 pack-rounded, MOQ-enforced order quantities + `order_by_date`)
-  - `substitutes_demo.json` (M5 demo Rx: `MED013` returns exact same-salt matches; `MED069` is restricted & returns `[]`, always labeled `"confirm with pharmacist"`)
-  - `surplus_matches_demo.json` (`PH002` near-expiry `MED013` matched to `PH001` open shortage within 1.09 km)
-  - `reports/*.png` (5 light-background charts ready for pitch slides)
+```bash
+cd model
+pip install -r requirements.txt
+python data/synth_generator.py
+python ml/pipeline.py
+python ml/backtest.py
+```
 
-## Explicit Modeling Assumptions
+*Note: Synthetic datasets generated by `synth_generator.py` represent modeled pharmacy clusters for development and testing. No real patient PII is included.*
 
-- **Horizon Bridge (`ml.forecast.scale_horizon`):** M1 outputs 7-day and 30-day forward sums (`P10/P50/P90`). Arbitrary lead time `L` and review period `R` horizons are mapped via:
-  - `days <= 7`: linear in `mu`, `sqrt(days / 7)` in `sigma` (where `sigma = (P90 - P10) / 2.56`)
-  - `7 < days <= 30`: piecewise linear interpolation in `mu` and `sigma` between 7d and 30d
-  - `days > 30`: linear extrapolation in `mu`, `sqrt(days / 30)` in `sigma`
-- **Privacy Floor:** Anonymous unmet-demand insights are suppressed whenever `total_searches < 3` (`MIN_SEARCHES_PRIVACY`).
-- **Restricted Substitution:** Insulin variants, anti-epileptics, and narrow-therapeutic-index medicines (`restricted_substitution=True`) are hard-excluded from M5 auto-substitution.
+---
+
+## Windows Desktop Sync Agent
+
+Pharmacies can automate inventory and sales synchronization from existing billing exports without manual uploads:
+
+```bash
+cd sync_agent
+pip install -r requirements.txt
+python agent.py --help
+```
+
+See [sync_agent/README.md](sync_agent/README.md) for folder-monitoring configuration, pharmacy API key setup, and retry behavior.
+
+---
+
+## Testing
+
+### Backend Test Suite
+
+```bash
+cd backend
+pytest -v
+```
+
+### AI/ML Test Suite
+
+```bash
+cd model
+pytest tests/ -v
+```
+
+---
+
+## Security and Privacy
+
+- **Tenant Isolation:** Every pharmacy-scoped endpoint enforces `pharmacy_id` authorization so pharmacies cannot read or mutate another pharmacy's inventory, alerts, reorders, or reservations.
+- **Patient Privacy:** Search events and back-in-stock subscriptions use anonymous identifiers. Unmet-demand analytics enforce a strict minimum threshold of `>= 3` searches before exposing aggregated metrics.
+- **Inventory Integrity:** Stock changes, reservations, and surplus exchanges execute inside database transactions with audit logging and non-negative stock validation.
+- **Substitution Safety:** Narrow-therapeutic-index and restricted medicines are excluded from substitute suggestions, and all substitute results require pharmacist confirmation.

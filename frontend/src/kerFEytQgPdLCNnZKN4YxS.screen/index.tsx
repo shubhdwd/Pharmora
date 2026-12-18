@@ -34,7 +34,7 @@ export default function AreaMap(props: Props) {
               aria-label="Filter by medicine"
               value={medicineId}
               onChange={(e) => setMedicineId(e.target.value)}
-              className={inputCls + ' w-64'}
+              className={inputCls + ' w-full sm:w-64'}
             >
               <option value="">All pharmacies</option>
               {MEDICINES.map((m) => (

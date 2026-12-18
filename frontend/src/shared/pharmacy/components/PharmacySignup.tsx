@@ -396,7 +396,7 @@ export function PharmacySignup({ onLogin, onRegistered }: Props) {
               <div className="space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <FormLabel label="Email" required htmlFor="su-email">
-                    <div className="flex gap-2">
+                    <div className="flex flex-col gap-2 sm:flex-row">
                       <input
                         id="su-email"
                         type="email"
@@ -526,11 +526,11 @@ export function PharmacySignup({ onLogin, onRegistered }: Props) {
               </p>
             )}
 
-            <div className="mt-9 flex items-center gap-4">
+            <div className="mt-9 flex items-center gap-3 sm:gap-4">
               <button
                 type="button"
                 onClick={() => (step === 1 ? onLogin?.() : setStep((s) => (s - 1) as 1 | 2))}
-                className="h-14 min-w-36 rounded-xl bg-primary-tint px-8 text-base font-semibold text-primary-dark transition-colors hover:bg-primary/15"
+                className="h-14 flex-1 rounded-xl bg-primary-tint px-4 text-base font-semibold text-primary-dark transition-colors hover:bg-primary/15 sm:flex-none sm:min-w-36 sm:px-8"
               >
                 {step === 1 ? 'Back' : 'BACK'}
               </button>
@@ -540,7 +540,7 @@ export function PharmacySignup({ onLogin, onRegistered }: Props) {
                   type="button"
                   onClick={handleNext}
                   className={cn(
-                    'h-14 min-w-36 rounded-xl px-8 text-base font-semibold text-white transition-colors',
+                    'h-14 flex-1 rounded-xl px-4 text-base font-semibold text-white transition-colors sm:flex-none sm:min-w-36 sm:px-8',
                     (step === 1 ? step1Ok : step2Ok) ? 'bg-primary hover:bg-primary-dark' : 'bg-muted/70 hover:bg-muted',
                   )}
                 >
@@ -551,7 +551,7 @@ export function PharmacySignup({ onLogin, onRegistered }: Props) {
                   type="submit"
                   disabled={busy}
                   className={cn(
-                    'inline-flex h-14 min-w-40 items-center justify-center gap-2 rounded-xl px-8 text-base font-semibold text-white transition-colors disabled:opacity-60',
+                    'inline-flex h-14 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-base font-semibold text-white transition-colors disabled:opacity-60 sm:flex-none sm:min-w-40 sm:px-8',
                     step3Ok ? 'bg-primary hover:bg-primary-dark' : 'bg-muted/70 hover:bg-muted',
                   )}
                 >

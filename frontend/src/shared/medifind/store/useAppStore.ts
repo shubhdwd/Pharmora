@@ -112,7 +112,10 @@ const SEED_ALERTS: Alert[] = [
 
 const savedSession = readShared<{ email?: string; name?: string; signedIn?: boolean } | null>(STORAGE_KEYS.patientSession, null)
 const initialEmail = savedSession?.email ?? 'patient@pharmora.in'
-const isDemoPatient = initialEmail.trim().toLowerCase() === 'patient@pharmora.in' && !savedSession?.signedIn
+const isDemoPatient = initialEmail.trim().toLowerCase() === 'patient@pharmora.in'
+
+const DEMO_RECENT_SEARCHES = ['Glycomet 500', 'Dolo 650', 'Telma 40', 'Asthalin Inhaler']
+const DEMO_RX_HISTORY = [{ id: 'RX-2024-1001', issuedBy: 'Dr. Meera Kulkarni', loadedAt: ago(60 * 48) }]
 
 const initial = {
   lang: 'en' as Lang,
@@ -123,9 +126,9 @@ const initial = {
   savedAddresses: [
     { tag: 'Home', ...DEFAULT_LOCATION },
   ],
-  recentSearches: isDemoPatient ? ['Glycomet 500', 'Dolo 650', 'Telma 40', 'Asthalin Inhaler'] : ([] as string[]),
+  recentSearches: isDemoPatient ? DEMO_RECENT_SEARCHES : ([] as string[]),
   prescriptionHistory: isDemoPatient
-    ? [{ id: 'RX-2024-1001', issuedBy: 'Dr. Meera Kulkarni', loadedAt: ago(60 * 48) }]
+    ? DEMO_RX_HISTORY
     : ([] as { id: string; issuedBy: string; loadedAt: string }[]),
   items: isDemoPatient ? PRESCRIPTIONS[0].items : ([] as PrescriptionItem[]),
   reservations: isDemoPatient ? loadInitialReservations() : ([] as Reservation[]),
@@ -146,9 +149,21 @@ export const useAppStore = create<AppState>((set, get) => ({
     const name = nameFromEmail(clean)
     const prev = readShared<Record<string, unknown> | null>(STORAGE_KEYS.patientSession, null) ?? {}
     const prevEmail = String(prev.email ?? get().email ?? '').trim().toLowerCase()
+    const isDemo = clean.toLowerCase() === 'patient@pharmora.in'
     const isNewAccount = clean.toLowerCase() !== prevEmail || !prev.signedIn
     writeShared(STORAGE_KEYS.patientSession, { ...prev, signedIn: true, email: clean, name })
-    if (isNewAccount) {
+    if (isDemo) {
+      set({
+        email: clean,
+        name,
+        recentSearches: DEMO_RECENT_SEARCHES,
+        prescriptionHistory: DEMO_RX_HISTORY,
+        items: PRESCRIPTIONS[0].items,
+        reservations: loadInitialReservations(),
+        alerts: SEED_ALERTS,
+        feedback: [],
+      })
+    } else if (isNewAccount) {
       try {
         localStorage.removeItem('medifind.patient.anon_id')
         writeShared(STORAGE_KEYS.reservations, [])
