@@ -9,6 +9,7 @@ import { FeedbackSheet } from '../shared/medifind/components/FeedbackSheet'
 import { ReservationTimeline } from '../shared/medifind/components/ReservationTimeline'
 import { Skeleton } from '../shared/medifind/components/Skeleton'
 import { StatusBadge } from '../shared/medifind/components/StatusBadge'
+import { localizeBrand, localizePharmacyName } from '../shared/medifind/i18n/medicineLocale'
 import { useT } from '../shared/medifind/i18n/useT'
 import { useAsync, type LoadState } from '../shared/medifind/lib/useAsync'
 import type { Navigate } from '../shared/medifind/nav'
@@ -97,7 +98,7 @@ export default function Reserve(props: Props) {
               {reservation.items.map((i) => (
                 <li key={i.medicineId} className="flex items-center gap-2 text-base text-ink">
                   <Check className="size-4 text-primary" aria-hidden />
-                  {i.name}
+                  {localizeBrand(i.name, useAppStore.getState().lang)}
                 </li>
               ))}
             </ul>
@@ -149,7 +150,7 @@ export default function Reserve(props: Props) {
 
       {res.state === 'ready' && res.data && (
         <div className="space-y-6 px-4 pb-6 pt-4">
-          <h2 className="text-xl font-bold text-ink">{res.data.pharmacy.name}</h2>
+          <h2 className="text-xl font-bold text-ink">{localizePharmacyName(res.data.pharmacy.name, useAppStore.getState().lang)}</h2>
 
           <fieldset>
             <legend className="mb-2 text-base font-semibold text-ink">{t('selectItems')}</legend>
@@ -167,7 +168,7 @@ export default function Reserve(props: Props) {
                         onChange={() => setSelected((s) => (on ? s.filter((x) => x !== i.medicineId) : [...s, i.medicineId]))}
                         className="size-5 shrink-0 accent-[var(--color-primary)]"
                       />
-                      <span className="min-w-0 flex-1 text-base font-medium text-ink">{i.name}</span>
+                      <span className="min-w-0 flex-1 text-base font-medium text-ink">{localizeBrand(i.name, useAppStore.getState().lang)}</span>
                       <StatusBadge status={i.stock?.status ?? 'out'} size="sm" />
                     </label>
                   </li>

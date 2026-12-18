@@ -5,6 +5,7 @@ import { format } from 'date-fns'
 import { AppShell } from '../shared/medifind/components/AppShell'
 import { BottomSheet } from '../shared/medifind/components/BottomSheet'
 import { Button } from '../shared/medifind/components/Button'
+import { localizeAddressTag, localizeBrand, localizeLocation } from '../shared/medifind/i18n/medicineLocale'
 import { LANGS } from '../shared/medifind/i18n/strings'
 import { useT } from '../shared/medifind/i18n/useT'
 import type { Navigate } from '../shared/medifind/nav'
@@ -42,7 +43,7 @@ export default function Profile(props: Props) {
 
         <Section title={t('savedAddresses')}>
           {s.savedAddresses.map((a) => (
-            <Item key={a.tag} icon={<MapPin className="size-5" aria-hidden />} label={a.tag} sub={a.label} onClick={() => onNavigate?.('location')} />
+            <Item key={a.tag} icon={<MapPin className="size-5" aria-hidden />} label={localizeAddressTag(a.tag, s.lang)} sub={localizeLocation(a.label, s.lang)} onClick={() => onNavigate?.('location')} />
           ))}
         </Section>
 
@@ -81,7 +82,7 @@ export default function Profile(props: Props) {
               <History className="size-4" aria-hidden />
               {t('searchHistory')}
             </p>
-            <p className="mt-1 text-base text-ink">{s.recentSearches.length ? s.recentSearches.join(', ') : '—'}</p>
+            <p className="mt-1 text-base text-ink">{s.recentSearches.length ? s.recentSearches.map((r) => localizeBrand(r, s.lang)).join(', ') : '—'}</p>
             <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-muted">
               <FileText className="size-4" aria-hidden />
               {t('rxHistory')}

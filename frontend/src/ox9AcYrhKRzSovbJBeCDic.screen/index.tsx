@@ -5,6 +5,7 @@ import { AppShell } from '../shared/medifind/components/AppShell'
 import { BottomSheet } from '../shared/medifind/components/BottomSheet'
 import { Button } from '../shared/medifind/components/Button'
 import { EmptyState } from '../shared/medifind/components/EmptyState'
+import { localizeBrand, localizePharmacyName, localizeSalt } from '../shared/medifind/i18n/medicineLocale'
 import { timeAgo, useT } from '../shared/medifind/i18n/useT'
 import type { Navigate } from '../shared/medifind/nav'
 import { markNotificationRead, medicineById, pharmacyById, removeAlert, saveAlert, suggestMedicines } from '../shared/medifind/services/api'
@@ -85,8 +86,8 @@ export default function Alerts(props: Props) {
                   <PackageCheck className="size-5" aria-hidden />
                   {t('backInStock')} · {timeAgo(a.triggered!.at, t)}
                 </p>
-                <p className="mt-1.5 text-lg font-semibold text-ink">{t('backInStockBody', { n: a.medicineName })}</p>
-                <p className="text-base text-muted">{p?.name}</p>
+                <p className="mt-1.5 text-lg font-semibold text-ink">{t('backInStockBody', { n: localizeBrand(a.medicineName, useAppStore.getState().lang) })}</p>
+                <p className="text-base text-muted">{p ? localizePharmacyName(p.name, useAppStore.getState().lang) : ''}</p>
                 <div className="mt-3 flex gap-2">
                   <Button className="flex-1" onClick={() => onNavigate?.('pharmacy', { id: a.triggered!.pharmacyId })}>
                     {t('viewDetails')}
@@ -114,7 +115,7 @@ export default function Alerts(props: Props) {
                   {a.triggered ? <BellRing className="size-5" aria-hidden /> : <Bell className="size-5" aria-hidden />}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-base font-semibold text-ink">{a.medicineName}</span>
+                  <span className="block text-base font-semibold text-ink">{localizeBrand(a.medicineName, useAppStore.getState().lang)}</span>
                   <span className="block text-sm text-muted">{t('watching', { n: a.radiusKm })}</span>
                 </span>
                 <button
@@ -154,12 +155,12 @@ export default function Alerts(props: Props) {
                 <button
                   onClick={() => {
                     setPicked(m.id)
-                    setQuery(m.brand)
+                    setQuery(localizeBrand(m.brand, useAppStore.getState().lang))
                   }}
                   className="flex min-h-12 w-full flex-col justify-center px-3 text-left hover:bg-soft"
                 >
-                  <span className="text-base font-medium text-ink">{m.brand}</span>
-                  <span className="text-sm text-muted">{m.salt} · {m.strength}</span>
+                  <span className="text-base font-medium text-ink">{localizeBrand(m.brand, useAppStore.getState().lang)}</span>
+                  <span className="text-sm text-muted">{localizeSalt(m.salt, useAppStore.getState().lang)} · {m.strength}</span>
                 </button>
               </li>
             ))}

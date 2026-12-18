@@ -29,6 +29,7 @@ Pharmora is an intelligence and medicine-discovery platform built alongside exis
 - **Nearby Pharmacy Discovery:** PostGIS-backed geospatial search and ranking based on stock availability, confidence score, last-sync freshness, and distance, with external Google Maps navigation links.
 - **Safe Medicine Substitutes:** Rule-based matching requiring exact active salt combination, strength, and dosage form, while strictly excluding restricted categories (such as insulin variants, anti-epileptics, and narrow-therapeutic-index drugs) and surfacing pharmacist confirmation warnings.
 - **Patient Engagement:** Medicine reservations with pharmacy confirmation and automatic hold expiration, availability feedback, and back-in-stock notifications.
+- **Multilingual & Installable PWA:** Full English, Hindi, and Marathi localization (including Devanagari medicine search, locations, and pharmacy names) with mobile-responsive layouts and Progressive Web App (`manifest.webmanifest` + `sw.js`) support.
 
 ### Pharmacy Intelligence Dashboard
 - **Non-Invasive Integration:** Connects to existing pharmacy software via REST APIs, multi-format CSV/Excel adapters, or the lightweight Windows Sync Agent without replacing existing POS systems.
@@ -227,6 +228,24 @@ python agent.py --help
 ```
 
 See [sync_agent/README.md](sync_agent/README.md) for folder-monitoring configuration, pharmacy API key setup, and retry behavior.
+
+---
+
+## Deployment
+
+### Backend (Render / Railway / Docker)
+- **Root Directory:** `backend`
+- **Build Command:** `pip install -r requirements.txt`
+- **Migration Command:** `alembic upgrade head`
+- **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}`
+- **Required Env Vars:** `APP_ENV=production`, `DEBUG=false`, `REQUIRE_SECURE_CONFIG=true`, `SECRET_KEY`, `DATABASE_URL`, `DIRECT_URL`, `CORS_ORIGINS`, plus optional `GEMINI_API_KEY` and `RESEND_API_KEY`.
+
+### Frontend & PWA (Vercel / Netlify)
+- **Root Directory:** `frontend`
+- **Build Command:** `npm install && npm run build`
+- **Output Directory:** `dist`
+- **Env Var:** `VITE_API_BASE_URL=https://<your-backend-domain>`
+- **HTTPS:** Required for Service Worker (`/sw.js`) registration and mobile PWA installation.
 
 ---
 

@@ -5,11 +5,12 @@ import { ErrorState, EmptyState } from '../shared/medifind/components/EmptyState
 import { LanguageSwitcher } from '../shared/medifind/components/LanguageSwitcher'
 import { Skeleton } from '../shared/medifind/components/Skeleton'
 import { StatusBadge } from '../shared/medifind/components/StatusBadge'
+import { localizeBrand, localizePharmacyName } from '../shared/medifind/i18n/medicineLocale'
 import { useT } from '../shared/medifind/i18n/useT'
 import { formatKm, mapsLink, telLink } from '../shared/medifind/lib/geo'
 import { useAsync, type LoadState } from '../shared/medifind/lib/useAsync'
 import { MEDICINES } from '../shared/medifind/mock/medicines'
-import { findEmergency, medicineById } from '../shared/medifind/services/api'
+import { findEmergency, getCriticalMedicines, medicineById } from '../shared/medifind/services/api'
 import { fuzzySearch } from '../shared/medifind/lib/fuzzy'
 import { useAppStore } from '../shared/medifind/store/useAppStore'
 
@@ -19,8 +20,13 @@ type Props = Partial<typeof args> & { onExit?: () => void }
 export default function Emergency(props: Props) {
   const { medicineId: initial, state, onExit } = { ...args, ...props }
   const t = useT()
+  const lang = useAppStore((s) => s.lang)
   const location = useAppStore((s) => s.location)
-  const critical = useMemo(() => MEDICINES.filter((m) => m.critical), [])
+  const criticalAsync = useAsync(getCriticalMedicines, [])
+  const critical = useMemo(
+    () => (criticalAsync.state === 'ready' && criticalAsync.data?.length ? criticalAsync.data : MEDICINES.filter((m) => m.critical)),
+    [criticalAsync.state, criticalAsync.data],
+  )
   const [query, setQuery] = useState('')
   const [medicineId, setMedicineId] = useState<string | null>(initial || null)
   const med = medicineById(medicineId)
@@ -50,7 +56,7 @@ export default function Emergency(props: Props) {
               id="em-search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Insulin, inhaler, Levipil…"
+              placeholder={t('emergencyPlaceholder')}
               className="min-h-16 min-w-0 flex-1 bg-transparent text-xl text-ink placeholder:text-faint focus:outline-none"
             />
           </div>
@@ -64,7 +70,7 @@ export default function Emergency(props: Props) {
                   medicineId === m.id ? 'bg-alert text-white ring-alert' : 'bg-surface text-ink ring-line hover:bg-alert-soft'
                 }`}
               >
-                {m.brand}
+                {localizeBrand(m.brand, lang)}
               </button>
             ))}
           </div>
@@ -91,7 +97,7 @@ export default function Emergency(props: Props) {
                   <article key={r.pharmacy.id} className="rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-line/70">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <h2 className="text-lg font-semibold text-ink">{r.pharmacy.name}</h2>
+                        <h2 className="text-lg font-semibold text-ink">{localizePharmacyName(r.pharmacy.name, lang)}</h2>
                         <p className="text-base text-muted">
                           {formatKm(r.distanceKm)} · <span className="font-semibold text-ok">{t('open')}</span>
                         </p>

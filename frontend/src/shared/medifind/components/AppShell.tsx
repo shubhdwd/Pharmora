@@ -12,6 +12,7 @@ import {
   User,
   X,
 } from 'lucide-react'
+import { localizeLocation } from '../i18n/medicineLocale'
 import { useT } from '../i18n/useT'
 import { BrandLogo } from '../../BrandLogo'
 import { useAppStore } from '../store/useAppStore'
@@ -48,6 +49,7 @@ export function AppShell({
   headerAction?: React.ReactNode
 }) {
   const t = useT()
+  const lang = useAppStore((s) => s.lang)
   const location = useAppStore((s) => s.location)
   const [drawer, setDrawer] = useState(false)
   const showSidebar = !!onNavigate
@@ -98,7 +100,7 @@ export function AppShell({
                 className="flex min-h-11 min-w-0 items-center gap-2 rounded-full bg-surface px-3 text-left ring-1 ring-line hover:bg-soft"
               >
                 <MapPin className="size-5 shrink-0 text-primary" aria-hidden />
-                <span className="truncate text-base font-semibold text-ink">{location.label}</span>
+                <span className="truncate text-base font-semibold text-ink">{localizeLocation(location.label, lang)}</span>
                 <ChevronDown className="size-4 shrink-0 text-muted" aria-hidden />
               </button>
             </div>
@@ -160,6 +162,7 @@ function SidebarBody({
   onClose?: () => void
 }) {
   const t = useT()
+  const lang = useAppStore((s) => s.lang)
   const location = useAppStore((s) => s.location)
   const patientName = useAppStore((s) => s.name)
   const alerts = useAppStore((s) => s.alerts.filter((a) => a.triggered).length)
@@ -233,7 +236,7 @@ function SidebarBody({
         >
           <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-semibold text-ink">{location.label}</span>
+            <span className="block truncate text-sm font-semibold text-ink">{localizeLocation(location.label, useAppStore.getState().lang)}</span>
             <span className="block text-xs text-primary">{t('changeLocation')}</span>
           </span>
         </button>

@@ -7,6 +7,7 @@ import { Button, LinkButton } from '../shared/medifind/components/Button'
 import { EmptyState } from '../shared/medifind/components/EmptyState'
 import { FeedbackSheet } from '../shared/medifind/components/FeedbackSheet'
 import { ReservationTimeline } from '../shared/medifind/components/ReservationTimeline'
+import { localizeBrand, localizePharmacyName } from '../shared/medifind/i18n/medicineLocale'
 import { useT } from '../shared/medifind/i18n/useT'
 import { telLink } from '../shared/medifind/lib/geo'
 import type { Navigate } from '../shared/medifind/nav'
@@ -85,6 +86,7 @@ export const argTypes = {
 
 function Card({ r, onFeedback }: { r: Reservation; onFeedback: () => void }) {
   const t = useT()
+  const lang = useAppStore((s) => s.lang)
   const cancel = useAppStore((s) => s.cancelReservation)
   const [open, setOpen] = useState(r.status !== 'expired' && r.status !== 'cancelled')
   const p = pharmacyById(r.pharmacyId)
@@ -95,9 +97,9 @@ function Card({ r, onFeedback }: { r: Reservation; onFeedback: () => void }) {
     <article className="rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-line/70">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-base font-semibold text-ink">{p?.name}</h3>
+          <h3 className="text-base font-semibold text-ink">{p ? localizePharmacyName(p.name, lang) : ''}</h3>
           <p className="text-sm text-muted">
-            {r.items.map((i) => i.name).join(', ')}
+            {r.items.map((i) => localizeBrand(i.name, lang)).join(', ')}
           </p>
           {live && (
             <p className="mt-0.5 text-sm text-muted">

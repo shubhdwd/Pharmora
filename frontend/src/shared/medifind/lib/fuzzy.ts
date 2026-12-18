@@ -1,3 +1,4 @@
+import { normalizeMedicineQuery } from '../i18n/medicineLocale'
 import type { Medicine } from '../types'
 
 /**
@@ -43,7 +44,7 @@ function scoreField(query: string, field: string) {
 }
 
 export function fuzzySearch(query: string, list: Medicine[], limit = 8) {
-  const q = norm(query)
+  const q = norm(normalizeMedicineQuery(query))
   if (q.length < 2) return []
   return list
     .map((m) => ({ m, s: Math.max(scoreField(q, m.brand), scoreField(q, m.salt) - 5) }))

@@ -8,6 +8,7 @@ import { EmptyState, ErrorState } from '../shared/medifind/components/EmptyState
 import { PharmacyCard } from '../shared/medifind/components/PharmacyCard'
 import { PharmacyMap } from '../shared/medifind/components/PharmacyMap'
 import { LoadingList } from '../shared/medifind/components/Skeleton'
+import { localizeBrand } from '../shared/medifind/i18n/medicineLocale'
 import { useT } from '../shared/medifind/i18n/useT'
 import { useAsync, type LoadState } from '../shared/medifind/lib/useAsync'
 import type { Navigate } from '../shared/medifind/nav'
@@ -34,7 +35,7 @@ export default function Results(props: Props) {
   const forced: LoadState | null = state === 'loading' || state === 'error' || state === 'offline' ? state : null
   const res = useAsync(() => findPharmacies(medicineIds, location, filters), [medicineIds.join(), location, JSON.stringify(filters)], forced)
   const rows = res.data ?? []
-  const title = medicineIds.length === 1 ? storeItems.find((i) => i.medicineId === medicineIds[0])?.name ?? 'Moxikind-CV 625' : t('medicinesCount', { n: medicineIds.length })
+  const title = medicineIds.length === 1 ? localizeBrand(storeItems.find((i) => i.medicineId === medicineIds[0])?.name ?? 'Moxikind-CV 625', useAppStore.getState().lang) : t('medicinesCount', { n: medicineIds.length })
   const firstMissing = medicineIds[0]
   const selectedMatch = rows.find((r) => r.pharmacy.id === selected) ?? null
   const activeCount = [filters.openNow, filters.hasAll, filters.radiusKm, filters.sortBy !== 'best'].filter(Boolean).length

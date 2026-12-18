@@ -3,6 +3,7 @@ import { LocateFixed, MapPin } from 'lucide-react'
 
 import { AppShell } from '../shared/medifind/components/AppShell'
 import { Button } from '../shared/medifind/components/Button'
+import { localizeAddressTag, localizeLocation } from '../shared/medifind/i18n/medicineLocale'
 import { useT } from '../shared/medifind/i18n/useT'
 import { resolveArea } from '../shared/medifind/services/api'
 import { DEFAULT_LOCATION } from '../shared/medifind/mock/pharmacies'
@@ -14,6 +15,7 @@ type Props = Partial<typeof args> & { onDone?: () => void; onBack?: () => void; 
 export default function Location(props: Props) {
   const { area: initialArea, onDone, onBack, onNavigate } = { ...args, ...props }
   const t = useT()
+  const lang = useAppStore((s) => s.lang)
   const setLocation = useAppStore((s) => s.setLocation)
   const saved = useAppStore((s) => s.savedAddresses)
   const [area, setArea] = useState(initialArea)
@@ -98,8 +100,8 @@ export default function Location(props: Props) {
                   >
                     <MapPin className="size-5 text-muted" aria-hidden />
                     <span className="min-w-0">
-                      <span className="block text-base font-semibold text-ink">{a.tag}</span>
-                      <span className="block truncate text-sm text-muted">{a.label}</span>
+                      <span className="block text-base font-semibold text-ink">{localizeAddressTag(a.tag, lang)}</span>
+                      <span className="block truncate text-sm text-muted">{localizeLocation(a.label, lang)}</span>
                     </span>
                   </button>
                 </li>

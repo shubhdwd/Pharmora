@@ -1,6 +1,8 @@
 import React from 'react'
 import { ChevronRight, Clock } from 'lucide-react'
+import { localizeBrand, localizeLocation, localizePharmacyName } from '../i18n/medicineLocale'
 import { useT } from '../i18n/useT'
+import { useAppStore } from '../store/useAppStore'
 import { formatKm } from '../lib/geo'
 import type { PharmacyMatch } from '../types'
 import { ConfidenceTag } from './ConfidenceTag'
@@ -8,6 +10,7 @@ import { StatusDot } from './StatusBadge'
 
 export function PharmacyCard({ match, onOpen }: { match: PharmacyMatch; onOpen?: () => void }) {
   const t = useT()
+  const lang = useAppStore((s) => s.lang)
   const { pharmacy, distanceKm, isOpen, items, availableCount, totalCount } = match
   const all = availableCount === totalCount
   return (
@@ -17,7 +20,7 @@ export function PharmacyCard({ match, onOpen }: { match: PharmacyMatch; onOpen?:
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-base font-semibold leading-snug text-ink">{pharmacy.name}</h3>
+          <h3 className="text-base font-semibold leading-snug text-ink">{localizePharmacyName(pharmacy.name, lang)}</h3>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm text-muted">
             <span>{formatKm(distanceKm)}</span>
             <span aria-hidden>·</span>
@@ -26,7 +29,7 @@ export function PharmacyCard({ match, onOpen }: { match: PharmacyMatch; onOpen?:
               {isOpen ? t('open') : t('closed')}
             </span>
             <span aria-hidden>·</span>
-            <span className="truncate">{pharmacy.area}</span>
+            <span className="truncate">{localizeLocation(pharmacy.area, lang)}</span>
           </p>
         </div>
         <ChevronRight className="mt-1 size-5 shrink-0 text-faint" aria-hidden />
@@ -40,7 +43,7 @@ export function PharmacyCard({ match, onOpen }: { match: PharmacyMatch; onOpen?:
         </span>
         <span className="flex flex-wrap gap-1" aria-label={t('yourMedicines')}>
           {items.map((i) => (
-            <StatusDot key={i.medicineId} status={i.stock?.status ?? 'out'} label={i.name} />
+            <StatusDot key={i.medicineId} status={i.stock?.status ?? 'out'} label={localizeBrand(i.name, lang)} />
           ))}
         </span>
       </div>

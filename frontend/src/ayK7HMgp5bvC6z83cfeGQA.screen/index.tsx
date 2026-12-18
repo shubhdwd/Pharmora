@@ -3,6 +3,7 @@ import { ChevronRight, FileText, History, Search, Siren, X } from 'lucide-react'
 
 import { AppShell } from '../shared/medifind/components/AppShell'
 import { Skeleton } from '../shared/medifind/components/Skeleton'
+import { localizeBrand, localizeForm, localizeSalt } from '../shared/medifind/i18n/medicineLocale'
 import { useT } from '../shared/medifind/i18n/useT'
 import { useAsync } from '../shared/medifind/lib/useAsync'
 import type { Navigate } from '../shared/medifind/nav'
@@ -15,6 +16,7 @@ type Props = Partial<typeof args> & { onNavigate?: Navigate }
 export default function Home(props: Props) {
   const { query: initialQuery, onNavigate } = { ...args, ...props }
   const t = useT()
+  const lang = useAppStore((s) => s.lang)
   const listId = useId()
   const [query, setQuery] = useState(initialQuery)
   const [active, setActive] = useState(0)
@@ -101,9 +103,9 @@ export default function Home(props: Props) {
                     className={`flex min-h-14 w-full items-center justify-between gap-3 px-4 py-2 text-left ${i === active ? 'bg-primary-soft' : ''}`}
                   >
                     <span className="min-w-0">
-                      <span className="block truncate text-base font-semibold text-ink">{m.brand}</span>
+                      <span className="block truncate text-base font-semibold text-ink">{localizeBrand(m.brand, lang)}</span>
                       <span className="block truncate text-sm text-muted">
-                        {m.salt} · {m.strength} · {m.form}
+                        {localizeSalt(m.salt, lang)} · {m.strength} · {localizeForm(m.form, lang)}
                       </span>
                     </span>
                     <ChevronRight className="size-5 shrink-0 text-faint" aria-hidden />
@@ -166,7 +168,7 @@ export default function Home(props: Props) {
                   onClick={() => searchText(r)}
                   className="min-h-11 rounded-full bg-surface px-4 text-base text-ink ring-1 ring-line hover:bg-soft"
                 >
-                  {r}
+                  {localizeBrand(r, lang)}
                 </button>
               ))}
             </div>
@@ -199,7 +201,7 @@ export default function Home(props: Props) {
                   onClick={() => pick(m)}
                   className="min-h-11 rounded-full bg-primary-soft px-4 text-base font-medium text-primary-strong hover:bg-[#d2ebe8]"
                 >
-                  {m.brand}
+                  {localizeBrand(m.brand, lang)}
                 </button>
               ))}
             </div>

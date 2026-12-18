@@ -7,6 +7,7 @@ import { ConfidenceTag } from '../shared/medifind/components/ConfidenceTag'
 import { ErrorState } from '../shared/medifind/components/EmptyState'
 import { Skeleton } from '../shared/medifind/components/Skeleton'
 import { StatusBadge } from '../shared/medifind/components/StatusBadge'
+import { localizeBrand, localizePharmacyName } from '../shared/medifind/i18n/medicineLocale'
 import { useT } from '../shared/medifind/i18n/useT'
 import { formatKm } from '../shared/medifind/lib/geo'
 import { useAsync, type LoadState } from '../shared/medifind/lib/useAsync'
@@ -47,7 +48,7 @@ export default function BestPharmacy(props: Props) {
                 <Award className="size-4" aria-hidden />
                 {best.availableCount === best.totalCount ? t('bestAll') : t('hasXofY', { n: `${best.availableCount}/${best.totalCount}` })}
               </p>
-              <h2 className="mt-1 text-2xl font-bold leading-tight">{best.pharmacy.name}</h2>
+              <h2 className="mt-1 text-2xl font-bold leading-tight">{localizePharmacyName(best.pharmacy.name, useAppStore.getState().lang)}</h2>
               <p className="mt-1 flex flex-wrap items-center gap-x-2 text-base text-white/90">
                 <span>{formatKm(best.distanceKm)}</span>
                 <span aria-hidden>·</span>
@@ -60,7 +61,7 @@ export default function BestPharmacy(props: Props) {
             <ul className="divide-y divide-line px-5">
               {best.items.map((i) => (
                 <li key={i.medicineId} className="flex flex-wrap items-center justify-between gap-2 py-3">
-                  <span className="text-base font-medium text-ink">{i.name}</span>
+                  <span className="text-base font-medium text-ink">{localizeBrand(i.name, useAppStore.getState().lang)}</span>
                   <StatusBadge status={i.stock?.status ?? 'out'} size="sm" />
                 </li>
               ))}
@@ -90,7 +91,7 @@ export default function BestPharmacy(props: Props) {
                   <div key={m.medicineId}>
                     <p className="mb-2 flex items-center gap-2 text-base font-semibold text-ink">
                       <XCircle className="size-5 text-out" aria-hidden />
-                      {m.name}
+                      {localizeBrand(m.name, useAppStore.getState().lang)}
                     </p>
                     {m.elsewhere.length === 0 ? (
                       <div className="rounded-2xl bg-soft p-4">
@@ -113,7 +114,7 @@ export default function BestPharmacy(props: Props) {
                               className="flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left hover:bg-soft"
                             >
                               <span className="min-w-0 flex-1">
-                                <span className="block text-base font-semibold text-ink">{match.pharmacy.name}</span>
+                                <span className="block text-base font-semibold text-ink">{localizePharmacyName(match.pharmacy.name, useAppStore.getState().lang)}</span>
                                 <span className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted">
                                   {formatKm(match.distanceKm)}
                                   {stock && <StatusBadge status={stock.status} size="sm" />}

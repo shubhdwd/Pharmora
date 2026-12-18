@@ -5,6 +5,7 @@ import { AppShell } from '../shared/medifind/components/AppShell'
 import { Button } from '../shared/medifind/components/Button'
 import { EmptyState, ErrorState } from '../shared/medifind/components/EmptyState'
 import { Skeleton } from '../shared/medifind/components/Skeleton'
+import { localizeBrand, localizeForm, localizeSalt } from '../shared/medifind/i18n/medicineLocale'
 import { useT } from '../shared/medifind/i18n/useT'
 import { formatKm } from '../shared/medifind/lib/geo'
 import { useAsync, type LoadState } from '../shared/medifind/lib/useAsync'
@@ -22,6 +23,7 @@ type Props = Partial<typeof args> & { onNavigate?: Navigate; onBack?: () => void
 export default function Substitutes(props: Props) {
   const { medicineId, state, onNavigate, onBack } = { ...args, ...props }
   const t = useT()
+  const lang = useAppStore((s) => s.lang)
   const location = useAppStore((s) => s.location)
   const setItems = useAppStore((s) => s.setItems)
   const forced: LoadState | null = state === 'default' ? null : (state as LoadState)
@@ -52,9 +54,9 @@ export default function Substitutes(props: Props) {
           {/* What they searched */}
           <div className="rounded-2xl bg-surface p-4 ring-1 ring-line/70">
             <p className="text-sm text-muted">{t('originalMedicine')}</p>
-            <p className="text-lg font-semibold text-ink">{data.original.brand}</p>
+            <p className="text-lg font-semibold text-ink">{localizeBrand(data.original.brand, lang)}</p>
             <p className="text-base text-muted">
-              {data.original.salt} · {data.original.strength} · {data.original.form}
+              {localizeSalt(data.original.salt, lang)} · {data.original.strength} · {localizeForm(data.original.form, lang)}
             </p>
           </div>
 
@@ -80,11 +82,11 @@ export default function Substitutes(props: Props) {
                 <ul className="space-y-3">
                   {data.options.map((o) => (
                     <li key={o.medicine.id} className="rounded-2xl bg-surface p-4 ring-1 ring-line/70">
-                      <p className="text-lg font-semibold text-ink">{o.medicine.brand}</p>
+                      <p className="text-lg font-semibold text-ink">{localizeBrand(o.medicine.brand, lang)}</p>
                       <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-base">
-                        <Field label="Salt" value={o.medicine.salt} />
+                        <Field label="Salt" value={localizeSalt(o.medicine.salt, lang)} />
                         <Field label={t('strength')} value={o.medicine.strength} />
-                        <Field label={t('form')} value={o.medicine.form} />
+                        <Field label={t('form')} value={localizeForm(o.medicine.form, lang)} />
                         <Field label="Maker" value={o.medicine.manufacturer} />
                       </dl>
                       <p className={`mt-3 flex items-center gap-2 text-base font-medium ${o.nearbyInStock ? 'text-ok' : 'text-out'}`}>

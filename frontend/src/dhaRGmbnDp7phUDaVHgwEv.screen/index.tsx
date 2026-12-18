@@ -8,6 +8,7 @@ import { ConfidenceTag } from '../shared/medifind/components/ConfidenceTag'
 import { EmptyState, ErrorState } from '../shared/medifind/components/EmptyState'
 import { Skeleton } from '../shared/medifind/components/Skeleton'
 import { StatusBadge } from '../shared/medifind/components/StatusBadge'
+import { localizeBrand, localizeLocation, localizePharmacyName } from '../shared/medifind/i18n/medicineLocale'
 import { useT } from '../shared/medifind/i18n/useT'
 import { formatKm, formatTime, mapsLink, telLink } from '../shared/medifind/lib/geo'
 import { useAsync, type LoadState } from '../shared/medifind/lib/useAsync'
@@ -71,7 +72,7 @@ export default function PharmacyDetail(props: Props) {
         <div className="space-y-5 px-4 pb-6 pt-4">
           {/* Identity */}
           <section>
-            <h2 className="text-2xl font-bold leading-tight text-ink">{m.pharmacy.name}</h2>
+            <h2 className="text-2xl font-bold leading-tight text-ink">{localizePharmacyName(m.pharmacy.name, useAppStore.getState().lang)}</h2>
             <p className="mt-1 flex flex-wrap items-center gap-x-2 text-base text-muted">
               <span className={`inline-flex items-center gap-1 font-semibold ${m.isOpen ? 'text-ok' : 'text-out'}`}>
                 <Clock className="size-4" aria-hidden />
@@ -81,7 +82,7 @@ export default function PharmacyDetail(props: Props) {
               <span>{formatKm(m.distanceKm)}</span>
             </p>
             <dl className="mt-4 divide-y divide-line rounded-2xl bg-surface px-4 ring-1 ring-line/70">
-              <Row icon={<MapPin className="size-5" aria-hidden />} label={m.pharmacy.area}>
+              <Row icon={<MapPin className="size-5" aria-hidden />} label={localizeLocation(m.pharmacy.area, useAppStore.getState().lang)}>
                 {m.pharmacy.address}
               </Row>
               <Row icon={<Clock className="size-5" aria-hidden />} label={t('timings')}>
@@ -107,7 +108,7 @@ export default function PharmacyDetail(props: Props) {
               {m.items.map((i) => (
                 <li key={i.medicineId} className="px-4 py-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-base font-semibold text-ink">{i.name}</span>
+                    <span className="text-base font-semibold text-ink">{localizeBrand(i.name, useAppStore.getState().lang)}</span>
                     <StatusBadge status={i.stock?.status ?? 'out'} size="sm" />
                   </div>
                   {i.stock && (
@@ -147,7 +148,7 @@ export default function PharmacyDetail(props: Props) {
         <ul className="divide-y divide-line">
           {m?.items.map((i) => (
             <li key={i.medicineId} className="flex flex-wrap items-center justify-between gap-2 py-3">
-              <span className="text-base font-medium text-ink">{i.name}</span>
+              <span className="text-base font-medium text-ink">{localizeBrand(i.name, useAppStore.getState().lang)}</span>
               <span className="flex gap-2">
                 {(['in_stock', 'out'] as const).map((s) => (
                   <button

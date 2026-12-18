@@ -7,6 +7,7 @@ import { apiFetch, getOrCreateAnonId, HttpError, setPatientToken } from '../../a
 import { fuzzySearch } from '../lib/fuzzy'
 import { distanceKm, isOpenNow } from '../lib/geo'
 import { MEDICINES, medicineById, upsertMedicinesCache } from '../mock/medicines'
+import { normalizeMedicineQuery } from '../i18n/medicineLocale'
 import { DEFAULT_LOCATION, PHARMACIES, upsertPharmaciesCache } from '../mock/pharmacies'
 import { PRESCRIPTIONS } from '../mock/prescriptions'
 import { STOCK, confidenceFor } from '../mock/stock'
@@ -129,7 +130,7 @@ if (typeof window !== 'undefined') {
 /** GET /api/v1/medicines/suggest?q= */
 export async function searchMedicines(q: string): Promise<Medicine[]> {
   assertOnline()
-  const needle = q.trim()
+  const needle = normalizeMedicineQuery(q)
   try {
     if (!needle) {
       const rows = await apiFetch<BackendMedicine[]>('/api/v1/medicines?limit=40')
@@ -602,15 +603,22 @@ export async function getBestPharmacy(medicineIds: string[], origin: LatLng) {
 export async function findEmergency(medicineId: string | null, origin: LatLng): Promise<PharmacyMatch[]> {
   assertOnline()
   const ids = medicineId ? [medicineId] : []
-  let rows: PharmacyMatch[]
-  try {
-    rows = await searchBackendMatches(ids, origin, 15)
-  } catch (err) {
-    if (err instanceof ApiError) throw err
+  let rows: PharmacyMatch[] = []
+  if (ids.length > 0) {
+    try {
+      rows = await searchBackendMatches(ids, origin, 15)
+    } catch (err) {
+      if (err instanceof ApiError) throw err
+    }
+  }
+  if (rows.length === 0 && PHARMACIES.length > 0) {
     rows = PHARMACIES.map((p) => buildMatchLocal(p.id, ids, origin))
   }
   let filtered = rows.filter((r) => r.isOpen)
-  if (medicineId) filtered = filtered.filter((r) => r.availableCount > 0)
+  if (medicineId) {
+    const inStockOpen = filtered.filter((r) => r.availableCount > 0)
+    filtered = inStockOpen.length > 0 ? inStockOpen : filtered
+  }
   filtered.sort((a, b) => a.distanceKm - b.distanceKm)
   return filtered
 }
