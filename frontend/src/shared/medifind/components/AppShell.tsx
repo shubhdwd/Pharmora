@@ -256,7 +256,7 @@ function BottomNav({ active, onNavigate }: { active: Tab | null; onNavigate?: Na
     { id: 'profile', label: t('navProfile'), Icon: User },
   ]
   return (
-    <nav aria-label="Main" className="grid grid-cols-4 border-t border-line bg-surface pb-1 lg:hidden">
+    <nav aria-label="Main" className="grid grid-cols-4 border-t border-line bg-surface pb-[max(0.25rem,env(safe-area-inset-bottom))] lg:hidden">
       {items.map(({ id, label, Icon, badge }) => {
         const on = active === id
         return (

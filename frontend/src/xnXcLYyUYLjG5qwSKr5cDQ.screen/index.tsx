@@ -42,7 +42,7 @@ export default function Onboarding(props: Props) {
         </div>
 
         {step <= 4 && (
-          <ol className="mb-6 grid grid-cols-4 gap-2" aria-label="Setup steps">
+          <ol className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Setup steps">
             {STEPS.map((label, i) => {
               const n = i + 1
               const done = n < step

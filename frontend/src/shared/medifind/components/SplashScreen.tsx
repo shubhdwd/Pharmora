@@ -16,7 +16,7 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
   }, [onDone])
 
   return (
-    <div className="flex h-screen w-full flex-col items-center justify-center bg-canvas px-6 text-center">
+    <div className="flex h-[100dvh] w-full flex-col items-center justify-center bg-canvas px-6 text-center">
       <BrandLogo size={80} radius={22} shadow />
       <h1 className="mt-6 text-3xl font-bold tracking-tight text-ink">{t('appName')}</h1>
       <p className="mt-2 max-w-md text-base leading-relaxed text-muted">{t('tagline')}</p>

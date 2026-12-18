@@ -35,12 +35,12 @@ export default function Emergency(props: Props) {
   const options = query.trim().length >= 2 ? fuzzySearch(query, critical, 6) : critical.slice(0, 6)
 
   return (
-    <div className="relative flex h-screen w-full flex-col overflow-hidden bg-canvas">
-      <header className="flex items-center gap-2 bg-alert px-4 py-3 text-white sm:px-6">
+    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-canvas">
+      <header className="flex items-center gap-2 bg-alert px-3 py-3 text-white sm:px-6">
           <Siren className="size-6 shrink-0" aria-hidden />
-          <h1 className="flex-1 text-xl font-bold">{t('emergencyTitle')}</h1>
+          <h1 className="min-w-0 flex-1 truncate text-base font-bold sm:text-xl">{t('emergencyTitle')}</h1>
           <LanguageSwitcher />
-          <button onClick={onExit} className="flex min-h-11 items-center gap-1 rounded-full bg-white/15 px-3 text-base font-semibold hover:bg-white/25">
+          <button onClick={onExit} className="flex min-h-11 shrink-0 items-center gap-1 rounded-full bg-white/15 px-3 text-sm font-semibold hover:bg-white/25 sm:text-base">
             <X className="size-5" aria-hidden />
             {t('exitEmergency')}
           </button>

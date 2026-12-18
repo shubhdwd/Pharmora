@@ -25,7 +25,7 @@ export function LanguageSwitcher() {
   }, [open])
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative shrink-0">
       <button
         aria-haspopup="listbox"
         aria-expanded={open}

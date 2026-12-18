@@ -143,7 +143,7 @@ export default function Results(props: Props) {
       <BottomSheet open={sheet} onClose={() => setSheet(false)} title={t('filters')}>
         <fieldset className="mb-5">
           <legend className="mb-2 text-base font-semibold text-ink">{t('sortDistance')}</legend>
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {([null, 1, 3, 5] as const).map((km) => (
               <Radio key={String(km)} on={filters.radiusKm === km} onClick={() => setFilters((f) => ({ ...f, radiusKm: km }))}>
                 {km ? `${km} km` : '—'}
