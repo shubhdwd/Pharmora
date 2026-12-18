@@ -1,0 +1,9 @@
+id,name,area_cell,lat,lng,store_size,sync_mode,billing_software,open_time,close_time,consent,last_sync_at
+PH001,Shree Sai Medical & General,CELL_A,19.2403,73.1305,large,connector,BillingA,08:00,23:00,True,2026-12-18T13:30:00
+PH002,Apollo Care Kalyan West,CELL_A,19.2485,73.1362,large,connector,BillingB,07:30,23:30,True,2026-12-18T13:45:00
+PH003,MedPlus Khadakpada,CELL_B,19.2542,73.1418,medium,connector,BillingA,08:30,22:30,True,2026-12-18T12:15:00
+PH004,Mahalaxmi Chemist,CELL_B,19.2335,73.1241,medium,manual,BillingB,09:00,22:00,True,2026-12-18T09:00:00
+PH005,Noble Pharmacy Shivaji Chowk,CELL_A,19.2391,73.1292,medium,connector,BillingA,08:00,23:00,True,2026-12-18T13:10:00
+PH006,Arogya Kendra Medicals,CELL_C,19.261,73.148,small,manual,BillingB,09:30,21:30,True,2026-12-17T20:00:00
+PH007,Janseva Generic Pharmacy,CELL_C,19.229,73.1195,small,connector,BillingA,08:30,22:00,True,2026-12-18T11:40:00
+PH008,LifeCare 24x7 Pharmacy,CELL_B,19.246,73.122,large,connector,BillingB,00:00,23:59,True,2026-12-18T14:00:00

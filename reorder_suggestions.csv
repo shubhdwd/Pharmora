@@ -1,0 +1,641 @@
+pharmacy_id,medicine_id,as_of_date,current_stock,pending_qty,lead_time_days,review_period_days,pack_size,moq,mu_l,sigma_l,safety_stock,reorder_point,order_up_to,recommended_qty,order_by_date,shelf_life_capped,accepted,reason_text
+PH001,MED001,2026-12-18,5.0,379,4,7,15,20,40.27,73.79,121.75,162.03,235.83,0,,False,False,No order needed: stock 5 + pending 379 covers reorder point 162 (4d lead time).
+PH001,MED002,2026-12-18,225.0,0,4,7,15,20,76.26,27.71,45.71,121.98,248.67,30,2026-12-26,False,False,Order 30 units (multiples of pack 15): stock 225 + pending 0 vs reorder point 122 (4d lead time).
+PH001,MED003,2026-12-18,268.0,0,4,7,15,20,61.48,41.7,68.81,130.28,233.16,0,,False,False,No order needed: stock 268 + pending 0 covers reorder point 130 (4d lead time).
+PH001,MED004,2026-12-18,118.0,0,4,7,15,20,33.04,14.19,23.41,56.45,115.22,0,,False,False,No order needed: stock 118 + pending 0 covers reorder point 56 (4d lead time).
+PH001,MED005,2026-12-18,120.0,0,4,7,15,20,61.5,23.64,39.01,100.51,207.55,90,2026-12-21,False,False,Order 90 units (multiples of pack 15): stock 120 + pending 0 vs reorder point 101 (4d lead time).
+PH001,MED006,2026-12-18,122.0,0,4,7,20,20,32.38,18.95,31.27,63.65,125.0,20,2026-12-28,False,False,Order 20 units (multiples of pack 20): stock 122 + pending 0 vs reorder point 64 (4d lead time).
+PH001,MED007,2026-12-18,60.0,354,4,7,20,20,40.13,18.48,30.5,70.63,145.43,0,,False,False,No order needed: stock 60 + pending 354 covers reorder point 71 (4d lead time).
+PH001,MED008,2026-12-18,286.0,0,4,7,15,20,63.47,26.14,43.12,106.6,222.73,0,,False,False,No order needed: stock 286 + pending 0 covers reorder point 107 (4d lead time).
+PH001,MED009,2026-12-18,436.0,0,4,7,10,20,71.31,27.44,45.28,116.58,236.49,0,,False,False,No order needed: stock 436 + pending 0 covers reorder point 117 (4d lead time).
+PH001,MED010,2026-12-18,204.0,0,4,7,1,20,86.95,166.84,388.73,475.68,626.52,423,2026-12-23,False,False,Order 423 units (multiples of pack 1): stock 204 + pending 0 vs reorder point 476 (4d lead time).
+PH001,MED011,2026-12-18,145.0,0,4,7,1,20,50.49,22.96,53.49,103.99,194.35,50,2026-12-25,False,False,Order 50 units (multiples of pack 1): stock 145 + pending 0 vs reorder point 104 (4d lead time).
+PH001,MED012,2026-12-18,72.0,704,4,7,1,20,72.87,25.08,41.39,114.26,235.48,0,,False,False,No order needed: stock 72 + pending 704 covers reorder point 114 (4d lead time).
+PH001,MED013,2026-12-18,17.0,0,5,7,10,20,49.8,20.11,46.85,96.65,169.88,160,2026-12-18,False,False,Order 160 units (multiples of pack 10): stock 17 + pending 0 vs reorder point 97 (5d lead time).
+PH001,MED014,2026-12-18,124.0,0,4,7,10,20,46.77,26.41,61.53,108.3,192.09,70,2026-12-24,False,False,Order 70 units (multiples of pack 10): stock 124 + pending 0 vs reorder point 108 (4d lead time).
+PH001,MED015,2026-12-18,134.0,0,4,7,10,20,46.21,19.65,45.79,92.01,177.56,50,2026-12-25,False,False,Order 50 units (multiples of pack 10): stock 134 + pending 0 vs reorder point 92 (4d lead time).
+PH001,MED016,2026-12-18,153.0,0,4,7,5,20,40.48,38.64,90.03,130.51,205.12,55,2026-12-28,False,False,Order 55 units (multiples of pack 5): stock 153 + pending 0 vs reorder point 131 (4d lead time).
+PH001,MED017,2026-12-18,231.0,0,4,7,5,20,66.94,45.37,105.71,172.65,290.27,60,2026-12-27,False,False,Order 60 units (multiples of pack 5): stock 231 + pending 0 vs reorder point 173 (4d lead time).
+PH001,MED018,2026-12-18,119.0,259,4,7,10,20,73.2,46.19,107.63,180.82,311.06,0,,False,False,No order needed: stock 119 + pending 259 covers reorder point 181 (4d lead time).
+PH001,MED019,2026-12-18,129.0,0,4,7,10,20,46.8,21.47,50.02,96.82,183.65,60,2026-12-24,False,False,Order 60 units (multiples of pack 10): stock 129 + pending 0 vs reorder point 97 (4d lead time).
+PH001,MED020,2026-12-18,22.0,1248,4,7,10,20,74.64,93.37,154.05,228.69,356.83,0,,False,False,No order needed: stock 22 + pending 1248 covers reorder point 229 (4d lead time).
+PH001,MED021,2026-12-18,289.0,0,4,7,10,20,44.65,38.01,62.72,107.37,186.74,0,,False,False,No order needed: stock 289 + pending 0 covers reorder point 107 (4d lead time).
+PH001,MED022,2026-12-18,120.0,0,4,7,1,20,56.71,21.56,35.57,92.27,190.86,71,2026-12-22,False,False,Order 71 units (multiples of pack 1): stock 120 + pending 0 vs reorder point 92 (4d lead time).
+PH001,MED023,2026-12-18,212.0,0,4,7,1,20,69.01,26.81,44.23,113.24,230.55,20,2026-12-26,False,False,Order 20 units (multiples of pack 1): stock 212 + pending 0 vs reorder point 113 (4d lead time).
+PH001,MED024,2026-12-18,102.0,733,4,7,20,20,64.7,24.22,39.96,104.66,214.78,0,,False,False,No order needed: stock 102 + pending 733 covers reorder point 105 (4d lead time).
+PH001,MED025,2026-12-18,206.0,0,4,7,10,20,35.04,27.69,45.68,80.72,143.94,0,,False,False,No order needed: stock 206 + pending 0 covers reorder point 81 (4d lead time).
+PH001,MED026,2026-12-18,117.0,0,4,7,10,20,55.06,20.37,33.61,88.67,184.98,70,2026-12-22,False,False,Order 70 units (multiples of pack 10): stock 117 + pending 0 vs reorder point 89 (4d lead time).
+PH001,MED027,2026-12-18,98.0,0,4,7,10,20,62.71,24.76,40.85,103.56,216.49,120,2026-12-20,False,False,Order 120 units (multiples of pack 10): stock 98 + pending 0 vs reorder point 104 (4d lead time).
+PH001,MED028,2026-12-18,6.0,393,4,7,10,20,76.31,33.18,54.74,131.05,266.41,0,,False,False,No order needed: stock 6 + pending 393 covers reorder point 131 (4d lead time).
+PH001,MED029,2026-12-18,19.0,558,4,7,10,20,131.19,63.26,104.38,235.57,465.16,0,,False,False,No order needed: stock 19 + pending 558 covers reorder point 236 (4d lead time).
+PH001,MED030,2026-12-18,19.0,1276,4,7,10,20,97.81,43.5,71.78,169.59,339.86,0,,False,False,No order needed: stock 19 + pending 1276 covers reorder point 170 (4d lead time).
+PH001,MED031,2026-12-18,92.0,271,4,7,10,20,96.64,58.29,96.17,192.81,357.7,0,,False,False,No order needed: stock 92 + pending 271 covers reorder point 193 (4d lead time).
+PH001,MED032,2026-12-18,197.0,0,4,7,10,20,63.72,25.13,41.47,105.19,221.49,30,2026-12-25,False,False,Order 30 units (multiples of pack 10): stock 197 + pending 0 vs reorder point 105 (4d lead time).
+PH001,MED033,2026-12-18,94.0,0,4,7,10,20,65.94,27.68,45.67,111.61,233.24,140,2026-12-19,False,False,Order 140 units (multiples of pack 10): stock 94 + pending 0 vs reorder point 112 (4d lead time).
+PH001,MED034,2026-12-18,0.0,369,4,7,1,20,51.21,37.67,62.16,113.36,204.74,0,,False,False,No order needed: stock 0 + pending 369 covers reorder point 113 (4d lead time).
+PH001,MED035,2026-12-18,133.0,0,4,7,1,20,67.73,26.94,44.45,112.18,235.81,103,2026-12-21,False,False,Order 103 units (multiples of pack 1): stock 133 + pending 0 vs reorder point 112 (4d lead time).
+PH001,MED036,2026-12-18,64.0,214,4,7,1,20,75.88,29.5,48.67,124.56,259.53,0,,False,False,No order needed: stock 64 + pending 214 covers reorder point 125 (4d lead time).
+PH001,MED037,2026-12-18,104.0,0,4,7,1,20,68.14,27.47,45.32,113.46,239.28,136,2026-12-20,False,False,Order 136 units (multiples of pack 1): stock 104 + pending 0 vs reorder point 113 (4d lead time).
+PH001,MED038,2026-12-18,0.0,476,4,7,1,20,74.64,44.7,73.76,148.4,279.92,0,,False,False,No order needed: stock 0 + pending 476 covers reorder point 148 (4d lead time).
+PH001,MED039,2026-12-18,107.0,0,4,7,1,20,76.94,41.82,97.44,174.38,308.23,202,2026-12-19,False,False,Order 202 units (multiples of pack 1): stock 107 + pending 0 vs reorder point 174 (4d lead time).
+PH001,MED040,2026-12-18,22.0,114,4,7,1,20,49.05,21.67,50.49,99.55,192.05,57,2026-12-18,False,False,Order 57 units (multiples of pack 1): stock 22 + pending 114 vs reorder point 100 (4d lead time).
+PH001,MED041,2026-12-18,0.0,611,4,7,30,20,97.77,34.54,80.48,178.25,349.34,0,,False,False,No order needed: stock 0 + pending 611 covers reorder point 178 (4d lead time).
+PH001,MED042,2026-12-18,121.0,0,4,7,20,20,43.96,31.42,73.22,117.18,194.89,80,2026-12-24,False,False,Order 80 units (multiples of pack 20): stock 121 + pending 0 vs reorder point 117 (4d lead time).
+PH001,MED043,2026-12-18,155.0,0,4,7,20,20,34.53,11.9,27.73,62.26,122.17,0,,False,False,No order needed: stock 155 + pending 0 covers reorder point 62 (4d lead time).
+PH001,MED044,2026-12-18,177.0,0,4,7,15,20,45.42,15.93,37.12,82.54,164.08,0,,False,False,No order needed: stock 177 + pending 0 covers reorder point 83 (4d lead time).
+PH001,MED045,2026-12-18,121.0,0,4,7,15,20,62.86,22.54,52.53,115.39,225.31,105,2026-12-21,False,False,Order 105 units (multiples of pack 15): stock 121 + pending 0 vs reorder point 115 (4d lead time).
+PH001,MED046,2026-12-18,228.0,0,4,7,15,20,69.39,25.46,59.32,128.71,253.58,30,2026-12-26,False,False,Order 30 units (multiples of pack 15): stock 228 + pending 0 vs reorder point 129 (4d lead time).
+PH001,MED047,2026-12-18,152.0,0,4,7,15,20,57.37,20.71,48.25,105.61,204.19,60,2026-12-24,False,False,Order 60 units (multiples of pack 15): stock 152 + pending 0 vs reorder point 106 (4d lead time).
+PH001,MED048,2026-12-18,61.0,666,4,7,15,20,49.01,18.85,43.93,92.94,182.28,0,,False,False,No order needed: stock 61 + pending 666 covers reorder point 93 (4d lead time).
+PH001,MED049,2026-12-18,156.0,0,4,7,10,20,52.32,40.06,93.34,145.67,235.79,80,2026-12-26,False,False,Order 80 units (multiples of pack 10): stock 156 + pending 0 vs reorder point 146 (4d lead time).
+PH001,MED050,2026-12-18,82.0,0,4,7,10,20,34.48,12.23,28.49,62.97,123.53,50,2026-12-23,False,False,Order 50 units (multiples of pack 10): stock 82 + pending 0 vs reorder point 63 (4d lead time).
+PH001,MED051,2026-12-18,17.0,402,4,7,15,20,33.56,13.96,23.04,56.6,114.8,0,,False,False,No order needed: stock 17 + pending 402 covers reorder point 57 (4d lead time).
+PH001,MED052,2026-12-18,135.0,0,4,7,15,20,55.45,19.53,32.23,87.68,185.11,60,2026-12-23,False,False,Order 60 units (multiples of pack 15): stock 135 + pending 0 vs reorder point 88 (4d lead time).
+PH001,MED053,2026-12-18,4.0,639,4,7,15,20,35.85,23.67,39.05,74.9,137.63,0,,False,False,No order needed: stock 4 + pending 639 covers reorder point 75 (4d lead time).
+PH001,MED054,2026-12-18,84.0,0,4,7,15,20,39.73,31.72,52.34,92.06,159.87,90,2026-12-22,False,False,Order 90 units (multiples of pack 15): stock 84 + pending 0 vs reorder point 92 (4d lead time).
+PH001,MED055,2026-12-18,186.0,0,4,7,15,20,52.44,20.26,33.42,85.86,179.93,0,,False,False,No order needed: stock 186 + pending 0 covers reorder point 86 (4d lead time).
+PH001,MED056,2026-12-18,111.0,0,4,7,15,20,68.02,24.08,39.73,107.76,222.62,120,2026-12-20,False,False,Order 120 units (multiples of pack 15): stock 111 + pending 0 vs reorder point 108 (4d lead time).
+PH001,MED057,2026-12-18,13.0,1241,4,7,15,20,50.01,19.75,32.58,82.59,170.92,0,,False,False,No order needed: stock 13 + pending 1241 covers reorder point 83 (4d lead time).
+PH001,MED058,2026-12-18,8.0,793,4,7,14,20,37.7,15.29,35.62,73.32,142.51,0,,False,False,No order needed: stock 8 + pending 793 covers reorder point 73 (4d lead time).
+PH001,MED059,2026-12-18,123.0,0,4,7,14,20,58.98,22.27,51.9,110.88,215.91,98,2026-12-22,False,False,Order 98 units (multiples of pack 14): stock 123 + pending 0 vs reorder point 111 (4d lead time).
+PH001,MED060,2026-12-18,22.0,524,4,7,15,20,40.22,41.53,68.53,108.75,180.98,0,,False,False,No order needed: stock 22 + pending 524 covers reorder point 109 (4d lead time).
+PH001,MED061,2026-12-18,222.0,0,4,7,20,20,58.87,21.14,34.88,93.76,197.32,0,,False,False,No order needed: stock 222 + pending 0 covers reorder point 94 (4d lead time).
+PH001,MED062,2026-12-18,17.0,0,5,7,1,5,64.68,20.62,48.04,112.72,200.5,184,2026-12-18,False,False,Order 184 units (multiples of pack 1): stock 17 + pending 0 vs reorder point 113 (5d lead time).
+PH001,MED063,2026-12-18,7.0,341,4,7,1,20,23.72,20.9,48.69,72.42,115.07,0,,False,False,No order needed: stock 7 + pending 341 covers reorder point 72 (4d lead time).
+PH001,MED064,2026-12-18,58.0,129,4,7,1,20,23.23,14.39,33.53,56.76,98.99,0,,False,False,No order needed: stock 58 + pending 129 covers reorder point 57 (4d lead time).
+PH001,MED065,2026-12-18,9.0,293,4,7,100,20,14.69,9.27,21.6,36.28,61.79,0,,False,False,No order needed: stock 9 + pending 293 covers reorder point 36 (4d lead time).
+PH001,MED066,2026-12-18,81.0,0,4,7,10,20,31.4,11.31,26.36,57.75,111.74,40,2026-12-24,False,False,Order 40 units (multiples of pack 10): stock 81 + pending 0 vs reorder point 58 (4d lead time).
+PH001,MED067,2026-12-18,80.0,0,4,7,15,20,24.65,9.84,22.92,47.57,91.72,30,2026-12-26,False,False,Order 30 units (multiples of pack 15): stock 80 + pending 0 vs reorder point 48 (4d lead time).
+PH001,MED068,2026-12-18,46.0,0,4,7,15,20,22.27,10.13,23.61,45.88,84.89,45,2026-12-22,False,False,Order 45 units (multiples of pack 15): stock 46 + pending 0 vs reorder point 46 (4d lead time).
+PH001,MED069,2026-12-18,0.0,0,4,7,100,20,32.47,12.98,30.24,62.71,122.47,200,2026-12-18,False,False,Order 200 units (multiples of pack 100): stock 0 + pending 0 vs reorder point 63 (4d lead time).
+PH001,MED070,2026-12-18,70.0,0,4,7,100,20,22.28,9.67,22.53,44.81,84.9,100,2026-12-26,False,False,Order 100 units (multiples of pack 100): stock 70 + pending 0 vs reorder point 45 (4d lead time).
+PH001,MED071,2026-12-18,32.0,356,4,7,30,20,37.65,48.3,112.53,150.18,216.05,0,,False,False,No order needed: stock 32 + pending 356 covers reorder point 150 (4d lead time).
+PH001,MED072,2026-12-18,61.0,0,4,7,30,20,25.26,12.5,29.13,54.38,99.71,60,2026-12-23,False,False,Order 60 units (multiples of pack 30): stock 61 + pending 0 vs reorder point 54 (4d lead time).
+PH001,MED073,2026-12-18,8.0,0,4,7,10,20,2.95,41.35,96.34,99.29,104.46,100,2026-12-24,False,False,Order 100 units (multiples of pack 10): stock 8 + pending 0 vs reorder point 99 (4d lead time).
+PH001,MED074,2026-12-18,6.0,0,4,7,1,20,1.71,40.29,66.48,68.19,71.19,66,2026-12-28,False,False,Order 66 units (multiples of pack 1): stock 6 + pending 0 vs reorder point 68 (4d lead time).
+PH001,MED075,2026-12-18,4.0,0,4,7,1,20,1.16,44.8,73.92,75.08,77.12,74,2026-12-27,False,False,Order 74 units (multiples of pack 1): stock 4 + pending 0 vs reorder point 75 (4d lead time).
+PH001,MED076,2026-12-18,8.0,0,4,7,1,20,0.93,56.38,93.02,93.95,95.57,88,2027-01-17,False,False,Order 88 units (multiples of pack 1): stock 8 + pending 0 vs reorder point 94 (4d lead time).
+PH001,MED077,2026-12-18,6.0,0,4,7,1,20,1.86,50.91,84.0,85.85,89.1,84,2026-12-26,False,False,Order 84 units (multiples of pack 1): stock 6 + pending 0 vs reorder point 86 (4d lead time).
+PH001,MED078,2026-12-18,5.0,0,4,7,1,20,1.57,56.42,93.09,94.66,97.42,93,2026-12-26,False,False,Order 93 units (multiples of pack 1): stock 5 + pending 0 vs reorder point 95 (4d lead time).
+PH001,MED079,2026-12-18,3.0,34,4,7,15,20,1.51,67.49,111.36,112.87,115.52,90,2026-12-21,False,False,Order 90 units (multiples of pack 15): stock 3 + pending 34 vs reorder point 113 (4d lead time).
+PH001,MED080,2026-12-18,9.0,0,4,7,10,20,1.48,41.22,68.01,69.5,72.09,70,2027-01-07,False,False,Order 70 units (multiples of pack 10): stock 9 + pending 0 vs reorder point 69 (4d lead time).
+PH002,MED001,2026-12-18,141.0,0,3,7,15,25,24.9,13.46,22.21,47.1,106.79,0,,False,False,No order needed: stock 141 + pending 0 covers reorder point 47 (3d lead time).
+PH002,MED002,2026-12-18,146.0,0,3,7,15,25,37.55,17.75,29.29,66.84,155.48,30,2026-12-26,False,False,Order 30 units (multiples of pack 15): stock 146 + pending 0 vs reorder point 67 (3d lead time).
+PH002,MED003,2026-12-18,183.0,0,3,7,15,25,54.26,32.17,53.08,107.35,230.69,60,2026-12-25,False,False,Order 60 units (multiples of pack 15): stock 183 + pending 0 vs reorder point 107 (3d lead time).
+PH002,MED004,2026-12-18,60.0,521,3,7,15,25,41.7,21.18,34.94,76.64,175.13,0,,False,False,No order needed: stock 60 + pending 521 covers reorder point 77 (3d lead time).
+PH002,MED005,2026-12-18,125.0,0,3,7,15,25,52.05,29.74,49.07,101.12,221.29,105,2026-12-22,False,False,Order 105 units (multiples of pack 15): stock 125 + pending 0 vs reorder point 101 (3d lead time).
+PH002,MED006,2026-12-18,232.0,0,3,7,20,25,55.2,22.91,37.8,93.0,217.68,0,,False,False,No order needed: stock 232 + pending 0 covers reorder point 93 (3d lead time).
+PH002,MED007,2026-12-18,144.0,0,3,7,20,25,38.26,21.13,34.87,73.12,163.8,40,2026-12-26,False,False,Order 40 units (multiples of pack 20): stock 144 + pending 0 vs reorder point 73 (3d lead time).
+PH002,MED008,2026-12-18,12.0,1125,3,7,15,25,62.23,72.69,119.93,182.17,329.12,0,,False,False,No order needed: stock 12 + pending 1125 covers reorder point 182 (3d lead time).
+PH002,MED009,2026-12-18,76.0,0,3,7,10,25,22.38,14.0,23.1,45.48,98.65,30,2026-12-25,False,False,Order 30 units (multiples of pack 10): stock 76 + pending 0 vs reorder point 45 (3d lead time).
+PH002,MED010,2026-12-18,146.0,0,3,7,1,25,43.84,36.4,84.81,128.65,231.85,86,2026-12-24,False,False,Order 86 units (multiples of pack 1): stock 146 + pending 0 vs reorder point 129 (3d lead time).
+PH002,MED011,2026-12-18,68.0,695,3,7,1,25,42.52,19.54,45.52,88.04,188.34,0,,False,False,No order needed: stock 68 + pending 695 covers reorder point 88 (3d lead time).
+PH002,MED012,2026-12-18,171.0,0,3,7,1,25,31.85,15.83,26.12,57.96,133.48,0,,False,False,No order needed: stock 171 + pending 0 covers reorder point 58 (3d lead time).
+PH002,MED013,2026-12-18,974.0,640,3,7,10,25,61.93,45.82,106.76,168.7,316.51,0,,False,False,No order needed: stock 974 + pending 640 covers reorder point 169 (3d lead time).
+PH002,MED014,2026-12-18,286.0,0,3,7,10,25,33.1,28.79,67.08,100.17,177.03,0,,False,False,No order needed: stock 286 + pending 0 covers reorder point 100 (3d lead time).
+PH002,MED015,2026-12-18,293.0,0,3,7,10,25,49.98,43.45,101.24,151.22,269.01,0,,False,False,No order needed: stock 293 + pending 0 covers reorder point 151 (3d lead time).
+PH002,MED016,2026-12-18,171.0,0,3,7,5,25,24.54,15.95,37.17,61.71,121.94,0,,False,False,No order needed: stock 171 + pending 0 covers reorder point 62 (3d lead time).
+PH002,MED017,2026-12-18,67.0,212,3,7,5,25,40.39,27.53,64.15,104.54,199.72,0,,False,False,No order needed: stock 67 + pending 212 covers reorder point 105 (3d lead time).
+PH002,MED018,2026-12-18,317.0,0,3,7,10,25,45.74,38.52,89.76,135.5,244.56,0,,False,False,No order needed: stock 317 + pending 0 covers reorder point 135 (3d lead time).
+PH002,MED019,2026-12-18,128.0,0,3,7,10,25,49.1,23.18,54.01,103.11,220.85,100,2026-12-22,False,False,Order 100 units (multiples of pack 10): stock 128 + pending 0 vs reorder point 103 (3d lead time).
+PH002,MED020,2026-12-18,136.0,0,3,7,10,25,22.63,11.35,18.72,41.35,95.17,0,,False,False,No order needed: stock 136 + pending 0 covers reorder point 41 (3d lead time).
+PH002,MED021,2026-12-18,147.0,0,3,7,10,25,60.22,41.54,68.54,128.75,271.33,130,2026-12-22,False,False,Order 130 units (multiples of pack 10): stock 147 + pending 0 vs reorder point 129 (3d lead time).
+PH002,MED022,2026-12-18,355.0,0,3,7,1,25,56.31,24.43,40.3,96.62,224.72,0,,False,False,No order needed: stock 355 + pending 0 covers reorder point 97 (3d lead time).
+PH002,MED023,2026-12-18,321.0,0,3,7,1,25,59.4,43.49,71.75,131.15,266.97,0,,False,False,No order needed: stock 321 + pending 0 covers reorder point 131 (3d lead time).
+PH002,MED024,2026-12-18,438.0,0,3,7,20,25,52.09,21.51,35.5,87.59,205.79,0,,False,False,No order needed: stock 438 + pending 0 covers reorder point 88 (3d lead time).
+PH002,MED025,2026-12-18,74.0,0,3,7,10,25,39.99,18.07,29.81,69.8,161.06,90,2026-12-20,False,False,Order 90 units (multiples of pack 10): stock 74 + pending 0 vs reorder point 70 (3d lead time).
+PH002,MED026,2026-12-18,134.0,0,3,7,10,25,64.34,48.12,79.4,143.74,292.96,160,2026-12-21,False,False,Order 160 units (multiples of pack 10): stock 134 + pending 0 vs reorder point 144 (3d lead time).
+PH002,MED027,2026-12-18,95.0,0,3,7,10,25,53.58,23.54,38.85,92.43,218.44,130,2026-12-20,False,False,Order 130 units (multiples of pack 10): stock 95 + pending 0 vs reorder point 92 (3d lead time).
+PH002,MED028,2026-12-18,95.0,0,3,7,10,25,41.24,23.58,38.91,80.15,174.97,80,2026-12-21,False,False,Order 80 units (multiples of pack 10): stock 95 + pending 0 vs reorder point 80 (3d lead time).
+PH002,MED029,2026-12-18,107.0,0,3,7,10,25,47.07,39.08,64.48,111.56,225.32,120,2026-12-21,False,False,Order 120 units (multiples of pack 10): stock 107 + pending 0 vs reorder point 112 (3d lead time).
+PH002,MED030,2026-12-18,16.0,298,3,7,10,25,41.51,23.8,39.26,80.78,178.08,0,,False,False,No order needed: stock 16 + pending 298 covers reorder point 81 (3d lead time).
+PH002,MED031,2026-12-18,350.0,0,3,7,10,25,62.02,44.66,73.69,135.71,280.42,0,,False,False,No order needed: stock 350 + pending 0 covers reorder point 136 (3d lead time).
+PH002,MED032,2026-12-18,257.0,0,3,7,10,25,56.27,24.28,40.07,96.34,227.03,0,,False,False,No order needed: stock 257 + pending 0 covers reorder point 96 (3d lead time).
+PH002,MED033,2026-12-18,17.0,482,3,7,10,25,65.77,28.68,47.32,113.09,267.33,0,,False,False,No order needed: stock 17 + pending 482 covers reorder point 113 (3d lead time).
+PH002,MED034,2026-12-18,100.0,356,3,7,1,25,78.57,35.47,58.53,137.1,317.93,0,,False,False,No order needed: stock 100 + pending 356 covers reorder point 137 (3d lead time).
+PH002,MED035,2026-12-18,120.0,0,3,7,1,25,62.8,31.08,51.28,114.08,260.81,141,2026-12-20,False,False,Order 141 units (multiples of pack 1): stock 120 + pending 0 vs reorder point 114 (3d lead time).
+PH002,MED036,2026-12-18,33.0,0,3,7,1,25,67.93,40.04,66.07,134.0,289.91,257,2026-12-18,False,False,Order 257 units (multiples of pack 1): stock 33 + pending 0 vs reorder point 134 (3d lead time).
+PH002,MED037,2026-12-18,207.0,0,3,7,1,25,63.83,30.74,50.72,114.54,263.09,57,2026-12-24,False,False,Order 57 units (multiples of pack 1): stock 207 + pending 0 vs reorder point 115 (3d lead time).
+PH002,MED038,2026-12-18,103.0,0,3,7,1,25,59.35,26.16,43.17,102.52,243.23,141,2026-12-20,False,False,Order 141 units (multiples of pack 1): stock 103 + pending 0 vs reorder point 103 (3d lead time).
+PH002,MED039,2026-12-18,24.0,93,3,7,1,25,28.21,14.67,34.18,62.39,131.64,25,2026-12-18,False,False,Order 25 units (multiples of pack 1): stock 24 + pending 93 vs reorder point 62 (3d lead time).
+PH002,MED040,2026-12-18,63.0,241,3,7,1,25,55.03,25.81,60.14,115.16,246.92,0,,False,False,No order needed: stock 63 + pending 241 covers reorder point 115 (3d lead time).
+PH002,MED041,2026-12-18,183.0,0,3,7,30,25,69.12,32.82,76.48,145.6,309.01,150,2026-12-22,False,False,Order 150 units (multiples of pack 30): stock 183 + pending 0 vs reorder point 146 (3d lead time).
+PH002,MED042,2026-12-18,79.0,0,3,7,20,25,39.69,33.03,76.95,116.64,207.18,140,2026-12-20,False,False,Order 140 units (multiples of pack 20): stock 79 + pending 0 vs reorder point 117 (3d lead time).
+PH002,MED043,2026-12-18,208.0,0,3,7,20,25,42.06,16.65,38.79,80.85,178.28,0,,False,False,No order needed: stock 208 + pending 0 covers reorder point 81 (3d lead time).
+PH002,MED044,2026-12-18,209.0,0,3,7,15,25,49.23,26.18,60.99,110.22,226.11,30,2026-12-27,False,False,Order 30 units (multiples of pack 15): stock 209 + pending 0 vs reorder point 110 (3d lead time).
+PH002,MED045,2026-12-18,123.0,0,3,7,15,25,34.3,38.71,90.18,124.48,206.52,90,2026-12-25,False,False,Order 90 units (multiples of pack 15): stock 123 + pending 0 vs reorder point 124 (3d lead time).
+PH002,MED046,2026-12-18,126.0,0,3,7,15,25,28.29,34.63,80.68,108.97,174.94,60,2026-12-28,False,False,Order 60 units (multiples of pack 15): stock 126 + pending 0 vs reorder point 109 (3d lead time).
+PH002,MED047,2026-12-18,45.0,272,3,7,15,25,25.24,11.73,27.33,52.56,112.34,0,,False,False,No order needed: stock 45 + pending 272 covers reorder point 53 (3d lead time).
+PH002,MED048,2026-12-18,119.0,0,3,7,15,25,51.72,18.38,42.83,94.55,214.47,105,2026-12-21,False,False,Order 105 units (multiples of pack 15): stock 119 + pending 0 vs reorder point 95 (3d lead time).
+PH002,MED049,2026-12-18,57.0,206,3,7,10,25,34.2,16.38,38.17,72.37,151.91,0,,False,False,No order needed: stock 57 + pending 206 covers reorder point 72 (3d lead time).
+PH002,MED050,2026-12-18,248.0,0,3,7,10,25,52.07,30.39,70.82,122.89,245.08,0,,False,False,No order needed: stock 248 + pending 0 covers reorder point 123 (3d lead time).
+PH002,MED051,2026-12-18,208.0,0,3,7,15,25,45.54,20.59,33.98,79.52,187.45,0,,False,False,No order needed: stock 208 + pending 0 covers reorder point 80 (3d lead time).
+PH002,MED052,2026-12-18,225.0,0,3,7,15,25,46.24,20.53,33.88,80.12,190.72,0,,False,False,No order needed: stock 225 + pending 0 covers reorder point 80 (3d lead time).
+PH002,MED053,2026-12-18,197.0,0,3,7,15,25,36.16,15.7,25.9,62.05,148.16,0,,False,False,No order needed: stock 197 + pending 0 covers reorder point 62 (3d lead time).
+PH002,MED054,2026-12-18,241.0,0,3,7,15,25,53.71,19.92,32.87,86.58,208.24,0,,False,False,No order needed: stock 241 + pending 0 covers reorder point 87 (3d lead time).
+PH002,MED055,2026-12-18,57.0,556,3,7,15,25,51.04,20.34,33.57,84.61,202.68,0,,False,False,No order needed: stock 57 + pending 556 covers reorder point 85 (3d lead time).
+PH002,MED056,2026-12-18,272.0,0,3,7,15,25,36.55,15.22,25.12,61.66,147.09,0,,False,False,No order needed: stock 272 + pending 0 covers reorder point 62 (3d lead time).
+PH002,MED057,2026-12-18,176.0,0,3,7,15,25,52.89,20.48,33.79,86.68,208.64,45,2026-12-25,False,False,Order 45 units (multiples of pack 15): stock 176 + pending 0 vs reorder point 87 (3d lead time).
+PH002,MED058,2026-12-18,40.0,744,3,7,14,25,46.83,18.65,43.46,90.3,203.03,0,,False,False,No order needed: stock 40 + pending 744 covers reorder point 90 (3d lead time).
+PH002,MED059,2026-12-18,7.0,377,3,7,14,25,26.75,18.8,43.81,70.56,133.23,0,,False,False,No order needed: stock 7 + pending 377 covers reorder point 71 (3d lead time).
+PH002,MED060,2026-12-18,90.0,0,3,7,15,25,28.97,19.71,32.51,61.48,130.86,45,2026-12-24,False,False,Order 45 units (multiples of pack 15): stock 90 + pending 0 vs reorder point 61 (3d lead time).
+PH002,MED061,2026-12-18,133.0,0,3,7,20,25,54.57,18.76,30.96,85.53,210.8,80,2026-12-22,False,False,Order 80 units (multiples of pack 20): stock 133 + pending 0 vs reorder point 86 (3d lead time).
+PH002,MED062,2026-12-18,47.0,0,3,7,1,25,20.55,14.56,33.93,54.48,101.9,55,2026-12-21,False,False,Order 55 units (multiples of pack 1): stock 47 + pending 0 vs reorder point 54 (3d lead time).
+PH002,MED063,2026-12-18,92.0,0,3,7,1,25,17.47,8.54,19.9,37.37,79.01,0,,False,False,No order needed: stock 92 + pending 0 covers reorder point 37 (3d lead time).
+PH002,MED064,2026-12-18,6.0,248,4,7,1,4,21.09,8.38,19.54,40.63,77.17,0,,False,False,No order needed: stock 6 + pending 248 covers reorder point 41 (4d lead time).
+PH002,MED065,2026-12-18,120.0,0,3,7,100,25,34.34,15.42,35.93,70.27,150.74,100,2026-12-25,False,False,Order 100 units (multiples of pack 100): stock 120 + pending 0 vs reorder point 70 (3d lead time).
+PH002,MED066,2026-12-18,0.0,238,3,7,10,25,13.75,5.98,13.94,27.69,59.78,0,,False,False,No order needed: stock 0 + pending 238 covers reorder point 28 (3d lead time).
+PH002,MED067,2026-12-18,55.0,178,3,7,15,25,23.36,10.8,25.17,48.53,102.55,0,,False,False,No order needed: stock 55 + pending 178 covers reorder point 49 (3d lead time).
+PH002,MED068,2026-12-18,133.0,0,3,7,15,25,19.45,10.0,23.3,42.75,89.42,0,,False,False,No order needed: stock 133 + pending 0 covers reorder point 43 (3d lead time).
+PH002,MED069,2026-12-18,90.0,0,3,7,100,25,25.18,18.91,44.05,69.23,127.98,100,2026-12-25,False,False,Order 100 units (multiples of pack 100): stock 90 + pending 0 vs reorder point 69 (3d lead time).
+PH002,MED070,2026-12-18,50.0,0,3,7,100,25,11.22,6.4,14.92,26.14,52.81,100,2026-12-28,False,False,Order 100 units (multiples of pack 100): stock 50 + pending 0 vs reorder point 26 (3d lead time).
+PH002,MED071,2026-12-18,15.0,556,3,7,30,25,23.89,11.36,26.47,50.36,107.62,0,,False,False,No order needed: stock 15 + pending 556 covers reorder point 50 (3d lead time).
+PH002,MED072,2026-12-18,103.0,0,3,7,30,25,22.39,21.88,50.98,73.37,126.5,30,2026-12-28,False,False,Order 30 units (multiples of pack 30): stock 103 + pending 0 vs reorder point 73 (3d lead time).
+PH002,MED073,2026-12-18,3.0,0,3,7,10,25,0.61,55.25,128.74,129.35,130.77,110,2026-12-29,True,False,Order 110 units (multiples of pack 10) (capped by shelf-life rule): stock 3 + pending 0 vs reorder point 129 (3d lead time).
+PH002,MED074,2026-12-18,3.0,20,3,7,1,25,1.55,37.16,61.32,62.87,66.49,44,2026-12-20,False,False,Order 44 units (multiples of pack 1): stock 3 + pending 20 vs reorder point 63 (3d lead time).
+PH002,MED075,2026-12-18,10.0,0,3,7,1,25,1.27,26.8,44.22,45.49,48.46,39,2027-01-07,False,False,Order 39 units (multiples of pack 1): stock 10 + pending 0 vs reorder point 45 (3d lead time).
+PH002,MED076,2026-12-18,11.0,0,3,7,1,25,2.09,32.58,53.76,55.86,60.74,50,2026-12-30,False,False,Order 50 units (multiples of pack 1): stock 11 + pending 0 vs reorder point 56 (3d lead time).
+PH002,MED077,2026-12-18,9.0,0,3,7,1,25,0.88,47.67,78.66,79.54,81.6,73,2027-01-14,False,False,Order 73 units (multiples of pack 1): stock 9 + pending 0 vs reorder point 80 (3d lead time).
+PH002,MED078,2026-12-18,3.0,0,3,7,1,25,0.86,45.94,75.81,76.66,78.66,76,2026-12-25,False,False,Order 76 units (multiples of pack 1): stock 3 + pending 0 vs reorder point 77 (3d lead time).
+PH002,MED079,2026-12-18,5.0,0,3,7,15,25,1.59,56.63,93.44,95.03,98.73,105,2026-12-24,False,False,Order 105 units (multiples of pack 15): stock 5 + pending 0 vs reorder point 95 (3d lead time).
+PH002,MED080,2026-12-18,1.0,10,3,7,10,25,1.62,45.67,75.36,76.98,80.75,70,2026-12-18,False,False,Order 70 units (multiples of pack 10): stock 1 + pending 10 vs reorder point 77 (3d lead time).
+PH003,MED001,2026-12-18,109.0,0,5,7,15,15,38.05,16.75,27.63,65.68,121.23,15,2026-12-26,False,False,Order 15 units (multiples of pack 15): stock 109 + pending 0 vs reorder point 66 (5d lead time).
+PH003,MED002,2026-12-18,73.0,0,5,7,15,15,22.01,9.58,15.8,37.81,70.95,0,,False,False,No order needed: stock 73 + pending 0 covers reorder point 38 (5d lead time).
+PH003,MED003,2026-12-18,79.0,401,5,7,15,15,43.21,19.95,32.92,76.13,138.15,0,,False,False,No order needed: stock 79 + pending 401 covers reorder point 76 (5d lead time).
+PH003,MED004,2026-12-18,212.0,0,5,7,15,15,69.92,24.09,39.75,109.68,203.36,0,,False,False,No order needed: stock 212 + pending 0 covers reorder point 110 (5d lead time).
+PH003,MED005,2026-12-18,84.0,0,5,7,15,15,33.52,14.48,23.9,57.42,107.64,30,2026-12-25,False,False,Order 30 units (multiples of pack 15): stock 84 + pending 0 vs reorder point 57 (5d lead time).
+PH003,MED006,2026-12-18,99.0,0,5,7,20,15,25.36,10.05,16.58,41.94,80.0,0,,False,False,No order needed: stock 99 + pending 0 covers reorder point 42 (5d lead time).
+PH003,MED007,2026-12-18,142.0,0,5,7,20,15,49.48,19.25,31.76,81.23,155.04,20,2026-12-26,False,False,Order 20 units (multiples of pack 20): stock 142 + pending 0 vs reorder point 81 (5d lead time).
+PH003,MED008,2026-12-18,101.0,286,5,7,15,15,59.09,20.84,34.38,93.47,172.65,0,,False,False,No order needed: stock 101 + pending 286 covers reorder point 93 (5d lead time).
+PH003,MED009,2026-12-18,178.0,0,5,7,10,15,27.21,21.2,34.98,62.19,104.09,0,,False,False,No order needed: stock 178 + pending 0 covers reorder point 62 (5d lead time).
+PH003,MED010,2026-12-18,71.0,0,5,7,1,15,33.02,18.36,42.77,75.79,125.37,55,2026-12-23,False,False,Order 55 units (multiples of pack 1): stock 71 + pending 0 vs reorder point 76 (5d lead time).
+PH003,MED011,2026-12-18,130.0,0,5,7,1,15,42.12,16.8,39.15,81.26,142.22,15,2026-12-28,False,False,Order 15 units (multiples of pack 1): stock 130 + pending 0 vs reorder point 81 (5d lead time).
+PH003,MED012,2026-12-18,102.0,0,5,7,1,15,24.22,9.74,16.08,40.3,77.64,0,,False,False,No order needed: stock 102 + pending 0 covers reorder point 40 (5d lead time).
+PH003,MED013,2026-12-18,17.0,510,5,7,10,15,24.22,10.01,23.32,47.54,83.63,0,,False,False,No order needed: stock 17 + pending 510 covers reorder point 48 (5d lead time).
+PH003,MED014,2026-12-18,173.0,0,5,7,10,15,54.26,20.43,47.61,101.87,179.91,20,2026-12-28,False,False,Order 20 units (multiples of pack 10): stock 173 + pending 0 vs reorder point 102 (5d lead time).
+PH003,MED015,2026-12-18,89.0,0,5,7,10,15,46.8,18.19,42.37,89.17,155.43,70,2026-12-22,False,False,Order 70 units (multiples of pack 10): stock 89 + pending 0 vs reorder point 89 (5d lead time).
+PH003,MED016,2026-12-18,265.0,0,5,7,5,15,50.97,19.24,44.83,95.8,171.22,0,,False,False,No order needed: stock 265 + pending 0 covers reorder point 96 (5d lead time).
+PH003,MED017,2026-12-18,176.0,0,5,7,5,15,39.14,16.65,38.79,77.93,134.35,0,,False,False,No order needed: stock 176 + pending 0 covers reorder point 78 (5d lead time).
+PH003,MED018,2026-12-18,47.0,238,5,7,10,15,52.27,18.59,43.32,95.59,172.41,0,,False,False,No order needed: stock 47 + pending 238 covers reorder point 96 (5d lead time).
+PH003,MED019,2026-12-18,69.0,0,5,7,10,15,30.53,12.84,29.93,60.46,106.08,40,2026-12-23,False,False,Order 40 units (multiples of pack 10): stock 69 + pending 0 vs reorder point 60 (5d lead time).
+PH003,MED020,2026-12-18,112.0,0,5,7,10,15,36.77,16.11,26.58,63.35,120.1,20,2026-12-27,False,False,Order 20 units (multiples of pack 10): stock 112 + pending 0 vs reorder point 63 (5d lead time).
+PH003,MED021,2026-12-18,158.0,0,5,7,10,15,61.19,21.37,35.27,96.45,179.9,30,2026-12-26,False,False,Order 30 units (multiples of pack 10): stock 158 + pending 0 vs reorder point 96 (5d lead time).
+PH003,MED022,2026-12-18,78.0,352,5,7,1,15,56.78,19.39,32.0,88.77,167.24,0,,False,False,No order needed: stock 78 + pending 352 covers reorder point 89 (5d lead time).
+PH003,MED023,2026-12-18,49.0,171,5,7,1,15,33.82,13.78,22.74,56.56,107.28,0,,False,False,No order needed: stock 49 + pending 171 covers reorder point 57 (5d lead time).
+PH003,MED024,2026-12-18,72.0,0,5,7,20,15,25.95,11.99,19.79,45.74,87.26,20,2026-12-25,False,False,Order 20 units (multiples of pack 20): stock 72 + pending 0 vs reorder point 46 (5d lead time).
+PH003,MED025,2026-12-18,109.0,0,5,7,10,15,45.3,21.84,36.04,81.34,147.46,40,2026-12-24,False,False,Order 40 units (multiples of pack 10): stock 109 + pending 0 vs reorder point 81 (5d lead time).
+PH003,MED026,2026-12-18,339.0,165,5,7,10,15,70.45,53.61,88.46,158.91,254.44,0,,False,False,No order needed: stock 339 + pending 165 covers reorder point 159 (5d lead time).
+PH003,MED027,2026-12-18,42.0,0,5,7,10,15,77.39,23.66,39.04,116.43,226.76,190,2026-12-18,False,False,Order 190 units (multiples of pack 10): stock 42 + pending 0 vs reorder point 116 (5d lead time).
+PH003,MED028,2026-12-18,120.0,0,5,7,10,15,83.21,27.47,45.32,128.53,242.38,130,2026-12-20,False,False,Order 130 units (multiples of pack 10): stock 120 + pending 0 vs reorder point 129 (5d lead time).
+PH003,MED029,2026-12-18,87.0,0,5,7,10,15,80.97,97.29,160.53,241.51,349.92,270,2026-12-18,False,False,Order 270 units (multiples of pack 10): stock 87 + pending 0 vs reorder point 242 (5d lead time).
+PH003,MED030,2026-12-18,0.0,466,5,7,10,15,54.02,19.96,32.94,86.96,162.82,0,,False,False,No order needed: stock 0 + pending 466 covers reorder point 87 (5d lead time).
+PH003,MED031,2026-12-18,86.0,0,5,7,10,15,41.11,15.33,25.29,66.4,126.43,50,2026-12-23,False,False,Order 50 units (multiples of pack 10): stock 86 + pending 0 vs reorder point 66 (5d lead time).
+PH003,MED032,2026-12-18,58.0,0,5,7,10,15,43.05,17.55,28.96,72.01,135.21,80,2026-12-19,False,False,Order 80 units (multiples of pack 10): stock 58 + pending 0 vs reorder point 72 (5d lead time).
+PH003,MED033,2026-12-18,37.0,235,5,7,10,15,42.29,17.25,28.46,70.75,133.09,0,,False,False,No order needed: stock 37 + pending 235 covers reorder point 71 (5d lead time).
+PH003,MED034,2026-12-18,99.0,0,5,7,1,15,45.97,18.82,31.05,77.02,143.91,45,2026-12-23,False,False,Order 45 units (multiples of pack 1): stock 99 + pending 0 vs reorder point 77 (5d lead time).
+PH003,MED035,2026-12-18,26.0,159,5,7,1,15,41.1,16.05,26.48,67.58,128.15,0,,False,False,No order needed: stock 26 + pending 159 covers reorder point 68 (5d lead time).
+PH003,MED036,2026-12-18,22.0,556,5,7,1,15,74.83,26.1,43.07,117.89,220.54,0,,False,False,No order needed: stock 22 + pending 556 covers reorder point 118 (5d lead time).
+PH003,MED037,2026-12-18,188.0,0,5,7,1,15,68.81,32.29,53.29,122.09,218.39,31,2026-12-26,False,False,Order 31 units (multiples of pack 1): stock 188 + pending 0 vs reorder point 122 (5d lead time).
+PH003,MED038,2026-12-18,50.0,0,5,7,1,15,45.17,17.86,29.46,74.64,140.02,91,2026-12-18,False,False,Order 91 units (multiples of pack 1): stock 50 + pending 0 vs reorder point 75 (5d lead time).
+PH003,MED039,2026-12-18,68.0,0,5,7,1,15,71.41,63.95,149.0,220.41,318.23,251,2026-12-18,False,False,Order 251 units (multiples of pack 1): stock 68 + pending 0 vs reorder point 220 (5d lead time).
+PH003,MED040,2026-12-18,123.0,0,5,7,1,15,68.61,25.19,58.69,127.3,220.47,98,2026-12-22,False,False,Order 98 units (multiples of pack 1): stock 123 + pending 0 vs reorder point 127 (5d lead time).
+PH003,MED041,2026-12-18,88.0,0,5,7,30,15,58.14,64.47,150.21,208.35,291.69,210,2026-12-20,False,False,Order 210 units (multiples of pack 30): stock 88 + pending 0 vs reorder point 208 (5d lead time).
+PH003,MED042,2026-12-18,163.0,0,5,7,20,15,38.94,14.83,34.56,73.5,130.23,0,,False,False,No order needed: stock 163 + pending 0 covers reorder point 74 (5d lead time).
+PH003,MED043,2026-12-18,46.0,475,5,7,20,15,26.84,10.64,24.79,51.63,92.24,0,,False,False,No order needed: stock 46 + pending 475 covers reorder point 52 (5d lead time).
+PH003,MED044,2026-12-18,76.0,0,5,7,15,15,22.29,8.16,19.01,41.3,72.72,0,,False,False,No order needed: stock 76 + pending 0 covers reorder point 41 (5d lead time).
+PH003,MED045,2026-12-18,106.0,0,5,7,15,15,47.88,26.61,62.01,109.89,175.37,75,2026-12-24,False,False,Order 75 units (multiples of pack 15): stock 106 + pending 0 vs reorder point 110 (5d lead time).
+PH003,MED046,2026-12-18,135.0,0,5,7,15,15,28.27,14.65,34.12,62.39,103.53,0,,False,False,No order needed: stock 135 + pending 0 covers reorder point 62 (5d lead time).
+PH003,MED047,2026-12-18,41.0,0,5,7,15,15,23.68,9.16,21.35,45.03,76.79,45,2026-12-21,False,False,Order 45 units (multiples of pack 15): stock 41 + pending 0 vs reorder point 45 (5d lead time).
+PH003,MED048,2026-12-18,102.0,0,5,7,15,15,37.21,37.45,87.25,124.46,177.61,90,2026-12-26,False,False,Order 90 units (multiples of pack 15): stock 102 + pending 0 vs reorder point 124 (5d lead time).
+PH003,MED049,2026-12-18,166.0,0,5,7,10,15,56.64,17.93,41.77,98.42,176.27,20,2026-12-27,False,False,Order 20 units (multiples of pack 10): stock 166 + pending 0 vs reorder point 98 (5d lead time).
+PH003,MED050,2026-12-18,189.0,0,5,7,10,15,48.0,16.56,38.58,86.58,151.91,0,,False,False,No order needed: stock 189 + pending 0 covers reorder point 87 (5d lead time).
+PH003,MED051,2026-12-18,93.0,0,5,7,15,15,39.88,14.91,24.59,64.47,120.96,30,2026-12-24,False,False,Order 30 units (multiples of pack 15): stock 93 + pending 0 vs reorder point 64 (5d lead time).
+PH003,MED052,2026-12-18,127.0,0,5,7,15,15,51.65,17.23,28.43,80.08,150.93,30,2026-12-25,False,False,Order 30 units (multiples of pack 15): stock 127 + pending 0 vs reorder point 80 (5d lead time).
+PH003,MED053,2026-12-18,96.0,0,5,7,15,15,32.4,11.97,19.74,52.14,97.24,15,2026-12-27,False,False,Order 15 units (multiples of pack 15): stock 96 + pending 0 vs reorder point 52 (5d lead time).
+PH003,MED054,2026-12-18,165.0,0,5,7,15,15,41.07,16.04,26.47,67.54,128.79,0,,False,False,No order needed: stock 165 + pending 0 covers reorder point 68 (5d lead time).
+PH003,MED055,2026-12-18,258.0,0,5,7,15,15,55.72,16.58,27.36,83.09,155.56,0,,False,False,No order needed: stock 258 + pending 0 covers reorder point 83 (5d lead time).
+PH003,MED056,2026-12-18,31.0,231,5,7,15,15,27.14,7.11,11.73,38.87,76.87,0,,False,False,No order needed: stock 31 + pending 231 covers reorder point 39 (5d lead time).
+PH003,MED057,2026-12-18,22.0,85,5,7,15,15,27.83,17.57,28.99,56.82,97.91,0,,False,False,No order needed: stock 22 + pending 85 covers reorder point 57 (5d lead time).
+PH003,MED058,2026-12-18,103.0,0,5,7,14,15,23.84,9.44,21.99,45.83,78.17,0,,False,False,No order needed: stock 103 + pending 0 covers reorder point 46 (5d lead time).
+PH003,MED059,2026-12-18,83.0,0,5,7,14,15,31.7,11.51,26.82,58.52,102.96,28,2026-12-26,False,False,Order 28 units (multiples of pack 14): stock 83 + pending 0 vs reorder point 59 (5d lead time).
+PH003,MED060,2026-12-18,188.0,0,5,7,15,15,45.33,16.69,27.54,72.86,138.43,0,,False,False,No order needed: stock 188 + pending 0 covers reorder point 73 (5d lead time).
+PH003,MED061,2026-12-18,83.0,0,5,7,20,15,33.42,13.08,21.57,55.0,103.27,40,2026-12-25,False,False,Order 40 units (multiples of pack 20): stock 83 + pending 0 vs reorder point 55 (5d lead time).
+PH003,MED062,2026-12-18,37.0,0,5,7,1,15,18.21,7.63,17.79,36.0,61.5,25,2026-12-23,False,False,Order 25 units (multiples of pack 1): stock 37 + pending 0 vs reorder point 36 (5d lead time).
+PH003,MED063,2026-12-18,29.0,0,5,7,1,15,8.57,3.68,8.57,17.14,29.14,15,2026-12-29,False,False,Order 15 units (multiples of pack 1): stock 29 + pending 0 vs reorder point 17 (5d lead time).
+PH003,MED064,2026-12-18,64.0,0,5,7,1,15,14.32,8.78,20.46,34.78,55.89,0,,False,False,No order needed: stock 64 + pending 0 covers reorder point 35 (5d lead time).
+PH003,MED065,2026-12-18,26.0,194,5,7,100,15,16.04,7.48,17.44,33.47,57.77,0,,False,False,No order needed: stock 26 + pending 194 covers reorder point 33 (5d lead time).
+PH003,MED066,2026-12-18,68.0,0,5,7,10,15,25.15,10.22,23.82,48.97,85.57,20,2026-12-26,False,False,Order 20 units (multiples of pack 10): stock 68 + pending 0 vs reorder point 49 (5d lead time).
+PH003,MED067,2026-12-18,60.0,0,5,7,15,15,22.34,18.07,42.11,64.45,95.15,45,2026-12-26,False,False,Order 45 units (multiples of pack 15): stock 60 + pending 0 vs reorder point 64 (5d lead time).
+PH003,MED068,2026-12-18,51.0,0,5,7,15,15,14.73,6.82,15.9,30.63,52.21,15,2026-12-29,False,False,Order 15 units (multiples of pack 15): stock 51 + pending 0 vs reorder point 31 (5d lead time).
+PH003,MED069,2026-12-18,74.0,0,4,7,100,10,10.88,5.81,13.53,24.41,44.53,0,,False,False,No order needed: stock 74 + pending 0 covers reorder point 24 (4d lead time).
+PH003,MED070,2026-12-18,28.0,0,5,7,100,15,11.39,5.11,11.91,23.3,39.57,100,2026-12-25,False,False,Order 100 units (multiples of pack 100): stock 28 + pending 0 vs reorder point 23 (5d lead time).
+PH003,MED071,2026-12-18,32.0,0,5,7,30,15,12.22,5.46,12.72,24.93,42.98,30,2026-12-25,False,False,Order 30 units (multiples of pack 30): stock 32 + pending 0 vs reorder point 25 (5d lead time).
+PH003,MED072,2026-12-18,42.0,0,5,7,30,15,20.49,8.65,20.15,40.64,69.43,30,2026-12-23,False,False,Order 30 units (multiples of pack 30): stock 42 + pending 0 vs reorder point 41 (5d lead time).
+PH003,MED073,2026-12-18,7.0,0,5,7,10,15,1.26,39.68,92.46,93.72,95.48,90,2027-01-09,False,False,Order 90 units (multiples of pack 10): stock 7 + pending 0 vs reorder point 94 (5d lead time).
+PH003,MED074,2026-12-18,9.0,0,5,7,1,15,1.06,31.07,51.26,52.32,53.79,45,2027-01-24,False,False,Order 45 units (multiples of pack 1): stock 9 + pending 0 vs reorder point 52 (5d lead time).
+PH003,MED075,2026-12-18,3.0,0,5,7,1,15,0.75,29.9,49.34,50.09,51.15,49,2027-01-01,False,False,Order 49 units (multiples of pack 1): stock 3 + pending 0 vs reorder point 50 (5d lead time).
+PH003,MED076,2026-12-18,2.0,0,5,7,1,15,1.5,39.23,64.74,66.23,68.33,67,2026-12-19,False,False,Order 67 units (multiples of pack 1): stock 2 + pending 0 vs reorder point 66 (5d lead time).
+PH003,MED077,2026-12-18,11.0,0,5,7,1,15,0.99,41.19,67.96,68.95,70.34,60,2027-02-06,False,False,Order 60 units (multiples of pack 1): stock 11 + pending 0 vs reorder point 69 (5d lead time).
+PH003,MED078,2026-12-18,0.0,50,5,7,1,15,1.14,38.45,63.45,64.59,66.18,17,2026-12-18,False,False,Order 17 units (multiples of pack 1): stock 0 + pending 50 vs reorder point 65 (5d lead time).
+PH003,MED079,2026-12-18,1.0,30,5,7,15,15,1.09,46.32,76.42,77.52,79.04,60,2026-12-18,False,False,Order 60 units (multiples of pack 15): stock 1 + pending 30 vs reorder point 78 (5d lead time).
+PH003,MED080,2026-12-18,2.0,0,5,7,10,15,0.95,40.46,66.75,67.71,69.04,70,2026-12-23,False,False,Order 70 units (multiples of pack 10): stock 2 + pending 0 vs reorder point 68 (5d lead time).
+PH004,MED001,2026-12-18,110.0,0,4,7,15,15,28.62,28.65,47.27,75.89,128.88,30,2026-12-28,False,False,Order 30 units (multiples of pack 15): stock 110 + pending 0 vs reorder point 76 (4d lead time).
+PH004,MED002,2026-12-18,71.0,0,4,7,15,15,20.81,9.61,15.85,36.66,76.74,15,2026-12-26,False,False,Order 15 units (multiples of pack 15): stock 71 + pending 0 vs reorder point 37 (4d lead time).
+PH004,MED003,2026-12-18,193.0,0,4,7,15,15,30.6,15.04,24.81,55.41,111.53,0,,False,False,No order needed: stock 193 + pending 0 covers reorder point 55 (4d lead time).
+PH004,MED004,2026-12-18,171.0,0,4,7,15,15,37.5,17.13,28.27,65.77,133.32,0,,False,False,No order needed: stock 171 + pending 0 covers reorder point 66 (4d lead time).
+PH004,MED005,2026-12-18,91.0,0,4,7,15,15,37.87,17.19,28.36,66.23,135.82,45,2026-12-23,False,False,Order 45 units (multiples of pack 15): stock 91 + pending 0 vs reorder point 66 (4d lead time).
+PH004,MED006,2026-12-18,79.0,0,4,7,20,15,23.89,10.82,17.85,41.74,86.86,20,2026-12-26,False,False,Order 20 units (multiples of pack 20): stock 79 + pending 0 vs reorder point 42 (4d lead time).
+PH004,MED007,2026-12-18,41.0,278,4,7,20,15,29.85,15.54,25.65,55.5,111.4,0,,False,False,No order needed: stock 41 + pending 278 covers reorder point 55 (4d lead time).
+PH004,MED008,2026-12-18,48.0,557,4,7,15,15,35.21,24.99,41.24,76.45,140.9,0,,False,False,No order needed: stock 48 + pending 557 covers reorder point 76 (4d lead time).
+PH004,MED009,2026-12-18,240.0,0,4,7,10,15,35.23,32.54,53.7,88.93,152.77,0,,False,False,No order needed: stock 240 + pending 0 covers reorder point 89 (4d lead time).
+PH004,MED010,2026-12-18,218.0,0,4,7,1,15,37.11,21.11,49.18,86.3,152.89,0,,False,False,No order needed: stock 218 + pending 0 covers reorder point 86 (4d lead time).
+PH004,MED011,2026-12-18,172.0,0,4,7,1,15,35.02,16.12,37.56,72.58,134.28,0,,False,False,No order needed: stock 172 + pending 0 covers reorder point 73 (4d lead time).
+PH004,MED012,2026-12-18,236.0,0,4,7,1,15,43.05,17.05,28.13,71.18,147.57,0,,False,False,No order needed: stock 236 + pending 0 covers reorder point 71 (4d lead time).
+PH004,MED013,2026-12-18,64.0,0,4,7,10,15,29.92,22.92,53.4,83.32,136.37,80,2026-12-22,False,False,Order 80 units (multiples of pack 10): stock 64 + pending 0 vs reorder point 83 (4d lead time).
+PH004,MED014,2026-12-18,26.0,81,4,7,10,15,19.93,8.88,20.7,40.64,76.95,0,,False,False,No order needed: stock 26 + pending 81 covers reorder point 41 (4d lead time).
+PH004,MED015,2026-12-18,58.0,175,4,7,10,15,26.8,21.19,49.38,76.18,125.22,0,,False,False,No order needed: stock 58 + pending 175 covers reorder point 76 (4d lead time).
+PH004,MED016,2026-12-18,86.0,0,4,7,5,15,18.45,15.79,36.8,55.25,90.5,15,2026-12-31,False,False,Order 15 units (multiples of pack 5): stock 86 + pending 0 vs reorder point 55 (4d lead time).
+PH004,MED017,2026-12-18,23.0,388,4,7,5,15,27.24,12.57,29.29,56.53,106.69,0,,False,False,No order needed: stock 23 + pending 388 covers reorder point 57 (4d lead time).
+PH004,MED018,2026-12-18,166.0,0,4,7,10,15,37.35,17.11,39.87,77.22,146.01,0,,False,False,No order needed: stock 166 + pending 0 covers reorder point 77 (4d lead time).
+PH004,MED019,2026-12-18,94.0,0,4,7,10,15,19.11,8.63,20.12,39.22,75.59,0,,False,False,No order needed: stock 94 + pending 0 covers reorder point 39 (4d lead time).
+PH004,MED020,2026-12-18,109.0,0,4,7,10,15,32.69,14.98,24.71,57.41,115.29,20,2026-12-27,False,False,Order 20 units (multiples of pack 10): stock 109 + pending 0 vs reorder point 57 (4d lead time).
+PH004,MED021,2026-12-18,205.0,0,4,7,10,15,40.51,17.25,28.46,68.97,143.41,0,,False,False,No order needed: stock 205 + pending 0 covers reorder point 69 (4d lead time).
+PH004,MED022,2026-12-18,82.0,0,4,7,1,15,18.57,9.47,15.63,34.2,69.02,0,,False,False,No order needed: stock 82 + pending 0 covers reorder point 34 (4d lead time).
+PH004,MED023,2026-12-18,97.0,0,4,7,1,15,28.48,17.68,29.17,57.65,110.28,15,2026-12-27,False,False,Order 15 units (multiples of pack 1): stock 97 + pending 0 vs reorder point 58 (4d lead time).
+PH004,MED024,2026-12-18,67.0,0,4,7,20,15,31.78,21.61,35.65,67.43,124.26,60,2026-12-22,False,False,Order 60 units (multiples of pack 20): stock 67 + pending 0 vs reorder point 67 (4d lead time).
+PH004,MED025,2026-12-18,43.0,692,4,7,10,15,46.7,34.36,56.69,103.39,185.23,0,,False,False,No order needed: stock 43 + pending 692 covers reorder point 103 (4d lead time).
+PH004,MED026,2026-12-18,24.0,627,4,7,10,15,54.03,17.88,29.5,83.53,176.3,0,,False,False,No order needed: stock 24 + pending 627 covers reorder point 84 (4d lead time).
+PH004,MED027,2026-12-18,57.0,203,4,7,10,15,67.83,23.34,38.52,106.34,223.53,0,,False,False,No order needed: stock 57 + pending 203 covers reorder point 106 (4d lead time).
+PH004,MED028,2026-12-18,125.0,0,4,7,10,15,39.41,17.11,28.23,67.64,138.09,20,2026-12-26,False,False,Order 20 units (multiples of pack 10): stock 125 + pending 0 vs reorder point 68 (4d lead time).
+PH004,MED029,2026-12-18,10.0,262,4,7,10,15,38.32,15.51,25.6,63.92,130.44,0,,False,False,No order needed: stock 10 + pending 262 covers reorder point 64 (4d lead time).
+PH004,MED030,2026-12-18,60.0,0,4,7,10,15,40.64,17.13,28.26,68.9,141.44,90,2026-12-19,False,False,Order 90 units (multiples of pack 10): stock 60 + pending 0 vs reorder point 69 (4d lead time).
+PH004,MED031,2026-12-18,92.0,0,4,7,10,15,35.25,15.24,25.14,60.39,122.08,40,2026-12-24,False,False,Order 40 units (multiples of pack 10): stock 92 + pending 0 vs reorder point 60 (4d lead time).
+PH004,MED032,2026-12-18,28.0,241,4,7,10,15,43.09,18.0,29.71,72.79,150.69,0,,False,False,No order needed: stock 28 + pending 241 covers reorder point 73 (4d lead time).
+PH004,MED033,2026-12-18,15.0,699,4,7,10,15,67.29,22.14,36.53,103.82,220.42,0,,False,False,No order needed: stock 15 + pending 699 covers reorder point 104 (4d lead time).
+PH004,MED034,2026-12-18,81.0,0,4,7,1,15,53.52,31.93,52.69,106.21,196.63,116,2026-12-20,False,False,Order 116 units (multiples of pack 1): stock 81 + pending 0 vs reorder point 106 (4d lead time).
+PH004,MED035,2026-12-18,0.0,639,4,7,1,15,43.39,19.11,31.53,74.92,152.88,0,,False,False,No order needed: stock 0 + pending 639 covers reorder point 75 (4d lead time).
+PH004,MED036,2026-12-18,90.0,0,4,7,1,15,38.42,15.89,26.22,64.64,130.17,41,2026-12-23,False,False,Order 41 units (multiples of pack 1): stock 90 + pending 0 vs reorder point 65 (4d lead time).
+PH004,MED037,2026-12-18,24.0,568,4,7,1,15,56.2,22.99,37.93,94.13,189.72,0,,False,False,No order needed: stock 24 + pending 568 covers reorder point 94 (4d lead time).
+PH004,MED038,2026-12-18,47.0,115,4,7,1,15,57.59,23.76,39.21,96.8,197.2,36,2026-12-18,False,False,Order 36 units (multiples of pack 1): stock 47 + pending 115 vs reorder point 97 (4d lead time).
+PH004,MED039,2026-12-18,8.0,286,4,7,1,15,44.51,32.13,74.86,119.37,200.47,0,,False,False,No order needed: stock 8 + pending 286 covers reorder point 119 (4d lead time).
+PH004,MED040,2026-12-18,103.0,0,4,7,1,15,56.04,45.58,106.2,162.23,260.14,158,2026-12-21,False,False,Order 158 units (multiples of pack 1): stock 103 + pending 0 vs reorder point 162 (4d lead time).
+PH004,MED041,2026-12-18,116.0,0,4,7,30,15,57.31,20.42,47.59,104.9,205.24,90,2026-12-22,False,False,Order 90 units (multiples of pack 30): stock 116 + pending 0 vs reorder point 105 (4d lead time).
+PH004,MED042,2026-12-18,23.0,313,4,7,20,15,22.81,12.22,28.46,51.28,93.35,0,,False,False,No order needed: stock 23 + pending 313 covers reorder point 51 (4d lead time).
+PH004,MED043,2026-12-18,49.0,0,4,7,20,15,17.41,9.47,22.06,39.47,70.08,40,2026-12-25,False,False,Order 40 units (multiples of pack 20): stock 49 + pending 0 vs reorder point 39 (4d lead time).
+PH004,MED044,2026-12-18,103.0,0,4,7,15,15,25.66,11.28,26.29,51.95,97.37,0,,False,False,No order needed: stock 103 + pending 0 covers reorder point 52 (4d lead time).
+PH004,MED045,2026-12-18,114.0,0,4,7,15,15,19.55,8.66,20.17,39.72,74.12,0,,False,False,No order needed: stock 114 + pending 0 covers reorder point 40 (4d lead time).
+PH004,MED046,2026-12-18,46.0,0,4,7,15,15,25.47,11.73,27.34,52.8,98.06,60,2026-12-21,False,False,Order 60 units (multiples of pack 15): stock 46 + pending 0 vs reorder point 53 (4d lead time).
+PH004,MED047,2026-12-18,67.0,0,4,7,15,15,22.21,9.71,22.62,44.83,84.95,30,2026-12-25,False,False,Order 30 units (multiples of pack 15): stock 67 + pending 0 vs reorder point 45 (4d lead time).
+PH004,MED048,2026-12-18,58.0,139,4,7,15,15,39.54,40.44,94.23,133.77,202.54,15,2026-12-19,False,False,Order 15 units (multiples of pack 15): stock 58 + pending 139 vs reorder point 134 (4d lead time).
+PH004,MED049,2026-12-18,94.0,0,4,7,10,15,34.93,24.79,57.76,92.69,154.96,70,2026-12-24,False,False,Order 70 units (multiples of pack 10): stock 94 + pending 0 vs reorder point 93 (4d lead time).
+PH004,MED050,2026-12-18,65.0,0,4,7,10,15,20.3,9.57,22.3,42.61,77.87,20,2026-12-26,False,False,Order 20 units (multiples of pack 10): stock 65 + pending 0 vs reorder point 43 (4d lead time).
+PH004,MED051,2026-12-18,106.0,0,4,7,15,15,32.23,13.15,21.69,53.92,109.79,15,2026-12-27,False,False,Order 15 units (multiples of pack 15): stock 106 + pending 0 vs reorder point 54 (4d lead time).
+PH004,MED052,2026-12-18,50.0,0,4,7,15,15,18.68,7.98,13.17,31.84,63.7,15,2026-12-24,False,False,Order 15 units (multiples of pack 15): stock 50 + pending 0 vs reorder point 32 (4d lead time).
+PH004,MED053,2026-12-18,158.0,0,4,7,15,15,27.41,12.34,20.36,47.77,96.52,0,,False,False,No order needed: stock 158 + pending 0 covers reorder point 48 (4d lead time).
+PH004,MED054,2026-12-18,920.0,457,4,7,15,15,33.27,13.8,22.77,56.04,116.07,0,,False,False,No order needed: stock 920 + pending 457 covers reorder point 56 (4d lead time).
+PH004,MED055,2026-12-18,53.0,0,4,7,15,15,27.66,11.61,19.16,46.82,96.76,45,2026-12-21,False,False,Order 45 units (multiples of pack 15): stock 53 + pending 0 vs reorder point 47 (4d lead time).
+PH004,MED056,2026-12-18,66.0,0,4,7,15,15,25.2,11.27,18.6,43.79,90.51,30,2026-12-24,False,False,Order 30 units (multiples of pack 15): stock 66 + pending 0 vs reorder point 44 (4d lead time).
+PH004,MED057,2026-12-18,75.0,0,4,7,15,15,28.1,22.21,36.65,64.76,116.41,45,2026-12-24,False,False,Order 45 units (multiples of pack 15): stock 75 + pending 0 vs reorder point 65 (4d lead time).
+PH004,MED058,2026-12-18,52.0,182,4,7,14,15,31.84,13.41,31.24,63.07,120.34,0,,False,False,No order needed: stock 52 + pending 182 covers reorder point 63 (4d lead time).
+PH004,MED059,2026-12-18,21.0,390,4,7,14,15,38.04,15.27,35.57,73.61,141.01,0,,False,False,No order needed: stock 21 + pending 390 covers reorder point 74 (4d lead time).
+PH004,MED060,2026-12-18,103.0,0,4,7,15,15,30.11,13.13,21.67,51.77,105.48,15,2026-12-27,False,False,Order 15 units (multiples of pack 15): stock 103 + pending 0 vs reorder point 52 (4d lead time).
+PH004,MED061,2026-12-18,50.0,0,4,7,20,15,21.09,9.06,14.95,36.05,73.57,40,2026-12-23,False,False,Order 40 units (multiples of pack 20): stock 50 + pending 0 vs reorder point 36 (4d lead time).
+PH004,MED062,2026-12-18,24.0,194,4,7,1,15,20.14,9.01,21.0,41.14,77.73,0,,False,False,No order needed: stock 24 + pending 194 covers reorder point 41 (4d lead time).
+PH004,MED063,2026-12-18,24.0,0,4,7,1,15,11.73,6.21,14.48,26.2,47.17,24,2026-12-22,False,False,Order 24 units (multiples of pack 1): stock 24 + pending 0 vs reorder point 26 (4d lead time).
+PH004,MED064,2026-12-18,65.0,0,4,7,1,15,17.11,20.48,47.73,64.83,95.11,31,2026-12-29,False,False,Order 31 units (multiples of pack 1): stock 65 + pending 0 vs reorder point 65 (4d lead time).
+PH004,MED065,2026-12-18,2.0,102,4,7,100,15,9.66,5.27,12.28,21.94,39.16,0,,False,False,No order needed: stock 2 + pending 102 covers reorder point 22 (4d lead time).
+PH004,MED066,2026-12-18,21.0,297,4,7,10,15,25.0,9.9,23.07,48.07,91.82,0,,False,False,No order needed: stock 21 + pending 297 covers reorder point 48 (4d lead time).
+PH004,MED067,2026-12-18,17.0,222,4,7,15,15,9.3,4.74,11.05,20.35,37.5,0,,False,False,No order needed: stock 17 + pending 222 covers reorder point 20 (4d lead time).
+PH004,MED068,2026-12-18,18.0,302,4,7,15,15,16.11,7.84,18.27,34.38,63.03,0,,False,False,No order needed: stock 18 + pending 302 covers reorder point 34 (4d lead time).
+PH004,MED069,2026-12-18,2.0,427,4,7,100,15,16.0,12.33,28.73,44.73,74.06,0,,False,False,No order needed: stock 2 + pending 427 covers reorder point 45 (4d lead time).
+PH004,MED070,2026-12-18,72.0,0,4,7,100,15,20.72,9.4,21.9,42.62,79.55,100,2026-12-27,False,False,Order 100 units (multiples of pack 100): stock 72 + pending 0 vs reorder point 43 (4d lead time).
+PH004,MED071,2026-12-18,30.0,0,4,7,30,15,11.35,5.74,13.36,24.71,44.89,30,2026-12-24,False,False,Order 30 units (multiples of pack 30): stock 30 + pending 0 vs reorder point 25 (4d lead time).
+PH004,MED072,2026-12-18,9.0,242,4,7,30,15,9.48,4.62,10.76,20.24,36.75,0,,False,False,No order needed: stock 9 + pending 242 covers reorder point 20 (4d lead time).
+PH004,MED073,2026-12-18,2.0,30,4,7,10,15,1.11,35.56,82.87,83.98,85.92,60,2026-12-21,False,False,Order 60 units (multiples of pack 10): stock 2 + pending 30 vs reorder point 84 (4d lead time).
+PH004,MED074,2026-12-18,0.0,40,4,7,1,15,1.91,23.39,38.6,40.51,43.86,15,2026-12-18,False,False,Order 15 units (multiples of pack 1): stock 0 + pending 40 vs reorder point 41 (4d lead time).
+PH004,MED075,2026-12-18,10.0,0,4,7,1,15,1.05,27.69,45.69,46.74,48.57,39,2027-01-21,False,False,Order 39 units (multiples of pack 1): stock 10 + pending 0 vs reorder point 47 (4d lead time).
+PH004,MED076,2026-12-18,6.0,0,4,7,1,15,0.84,36.01,59.42,60.25,61.72,56,2027-01-11,False,False,Order 56 units (multiples of pack 1): stock 6 + pending 0 vs reorder point 60 (4d lead time).
+PH004,MED077,2026-12-18,6.0,0,4,7,1,15,1.51,32.91,54.3,55.8,58.43,53,2026-12-29,False,False,Order 53 units (multiples of pack 1): stock 6 + pending 0 vs reorder point 56 (4d lead time).
+PH004,MED078,2026-12-18,8.0,0,4,7,1,15,1.7,31.68,52.28,53.98,56.96,49,2027-01-01,False,False,Order 49 units (multiples of pack 1): stock 8 + pending 0 vs reorder point 54 (4d lead time).
+PH004,MED079,2026-12-18,3.0,0,4,7,15,15,1.11,41.41,68.32,69.44,71.39,75,2026-12-24,False,False,Order 75 units (multiples of pack 15): stock 3 + pending 0 vs reorder point 69 (4d lead time).
+PH004,MED080,2026-12-18,9.0,0,4,7,10,15,1.13,34.41,56.77,57.91,59.89,60,2027-01-14,False,False,Order 60 units (multiples of pack 10): stock 9 + pending 0 vs reorder point 58 (4d lead time).
+PH005,MED001,2026-12-18,17.0,0,2,7,15,30,17.49,11.02,18.18,35.67,97.76,90,2026-12-18,False,False,Order 90 units (multiples of pack 15): stock 17 + pending 0 vs reorder point 36 (2d lead time).
+PH005,MED002,2026-12-18,174.0,0,3,7,15,20,29.04,18.73,30.9,59.94,127.69,0,,False,False,No order needed: stock 174 + pending 0 covers reorder point 60 (3d lead time).
+PH005,MED003,2026-12-18,59.0,0,3,7,15,20,22.25,23.66,39.03,61.28,114.39,60,2026-12-22,False,False,Order 60 units (multiples of pack 15): stock 59 + pending 0 vs reorder point 61 (3d lead time).
+PH005,MED004,2026-12-18,125.0,0,3,7,15,20,34.4,13.78,22.73,57.14,134.83,30,2026-12-26,False,False,Order 30 units (multiples of pack 15): stock 125 + pending 0 vs reorder point 57 (3d lead time).
+PH005,MED005,2026-12-18,89.0,0,3,7,15,20,35.86,23.13,38.17,74.03,154.83,75,2026-12-22,False,False,Order 75 units (multiples of pack 15): stock 89 + pending 0 vs reorder point 74 (3d lead time).
+PH005,MED006,2026-12-18,90.0,0,3,7,20,20,22.34,13.0,21.45,43.79,99.26,20,2026-12-26,False,False,Order 20 units (multiples of pack 20): stock 90 + pending 0 vs reorder point 44 (3d lead time).
+PH005,MED007,2026-12-18,48.0,562,3,7,20,20,28.75,15.31,25.26,54.01,124.5,0,,False,False,No order needed: stock 48 + pending 562 covers reorder point 54 (3d lead time).
+PH005,MED008,2026-12-18,201.0,0,3,7,15,20,28.82,20.6,33.99,62.8,131.17,0,,False,False,No order needed: stock 201 + pending 0 covers reorder point 63 (3d lead time).
+PH005,MED009,2026-12-18,165.0,0,3,7,10,20,29.5,21.59,35.62,65.11,134.87,0,,False,False,No order needed: stock 165 + pending 0 covers reorder point 65 (3d lead time).
+PH005,MED010,2026-12-18,87.0,0,3,7,1,20,26.41,28.37,66.11,92.52,155.67,69,2026-12-24,False,False,Order 69 units (multiples of pack 1): stock 87 + pending 0 vs reorder point 93 (3d lead time).
+PH005,MED011,2026-12-18,46.0,0,3,7,1,20,21.35,15.53,36.18,57.53,110.01,65,2026-12-21,False,False,Order 65 units (multiples of pack 1): stock 46 + pending 0 vs reorder point 58 (3d lead time).
+PH005,MED012,2026-12-18,153.0,0,3,7,1,20,16.29,9.9,16.33,32.63,73.52,0,,False,False,No order needed: stock 153 + pending 0 covers reorder point 33 (3d lead time).
+PH005,MED013,2026-12-18,137.0,0,3,7,10,20,20.12,11.42,26.61,46.73,96.61,0,,False,False,No order needed: stock 137 + pending 0 covers reorder point 47 (3d lead time).
+PH005,MED014,2026-12-18,58.0,0,3,7,10,20,17.47,9.74,22.69,40.16,83.32,30,2026-12-24,False,False,Order 30 units (multiples of pack 10): stock 58 + pending 0 vs reorder point 40 (3d lead time).
+PH005,MED015,2026-12-18,120.0,0,3,7,10,20,15.29,7.44,17.33,32.62,71.3,0,,False,False,No order needed: stock 120 + pending 0 covers reorder point 33 (3d lead time).
+PH005,MED016,2026-12-18,103.0,0,3,7,5,20,17.6,9.97,23.22,40.82,83.9,0,,False,False,No order needed: stock 103 + pending 0 covers reorder point 41 (3d lead time).
+PH005,MED017,2026-12-18,98.0,0,3,7,5,20,15.49,8.69,20.25,35.74,74.2,0,,False,False,No order needed: stock 98 + pending 0 covers reorder point 36 (3d lead time).
+PH005,MED018,2026-12-18,83.0,0,3,7,10,20,20.45,18.87,43.97,64.42,113.83,40,2026-12-26,False,False,Order 40 units (multiples of pack 10): stock 83 + pending 0 vs reorder point 64 (3d lead time).
+PH005,MED019,2026-12-18,81.0,0,3,7,10,20,21.14,11.19,26.07,47.21,99.75,20,2026-12-25,False,False,Order 20 units (multiples of pack 10): stock 81 + pending 0 vs reorder point 47 (3d lead time).
+PH005,MED020,2026-12-18,80.0,0,3,7,10,20,35.26,15.95,26.32,61.58,142.41,70,2026-12-21,False,False,Order 70 units (multiples of pack 10): stock 80 + pending 0 vs reorder point 62 (3d lead time).
+PH005,MED021,2026-12-18,170.0,0,3,7,10,20,28.77,14.9,24.59,53.36,123.07,0,,False,False,No order needed: stock 170 + pending 0 covers reorder point 53 (3d lead time).
+PH005,MED022,2026-12-18,151.0,0,3,7,1,20,27.39,14.43,23.81,51.21,116.92,0,,False,False,No order needed: stock 151 + pending 0 covers reorder point 51 (3d lead time).
+PH005,MED023,2026-12-18,136.0,0,3,7,1,20,21.37,23.74,39.17,60.54,111.65,0,,False,False,No order needed: stock 136 + pending 0 covers reorder point 61 (3d lead time).
+PH005,MED024,2026-12-18,63.0,0,3,7,20,20,22.06,11.94,19.7,41.76,96.51,40,2026-12-23,False,False,Order 40 units (multiples of pack 20): stock 63 + pending 0 vs reorder point 42 (3d lead time).
+PH005,MED025,2026-12-18,186.0,0,3,7,10,20,33.81,15.27,25.2,59.01,137.32,0,,False,False,No order needed: stock 186 + pending 0 covers reorder point 59 (3d lead time).
+PH005,MED026,2026-12-18,30.0,0,3,7,10,20,22.39,11.26,18.58,40.97,93.85,70,2026-12-19,False,False,Order 70 units (multiples of pack 10): stock 30 + pending 0 vs reorder point 41 (3d lead time).
+PH005,MED027,2026-12-18,90.0,0,3,7,10,20,44.43,16.53,27.28,71.7,172.17,90,2026-12-21,False,False,Order 90 units (multiples of pack 10): stock 90 + pending 0 vs reorder point 72 (3d lead time).
+PH005,MED028,2026-12-18,54.0,0,3,7,10,20,24.19,13.08,21.59,45.78,105.39,60,2026-12-21,False,False,Order 60 units (multiples of pack 10): stock 54 + pending 0 vs reorder point 46 (3d lead time).
+PH005,MED029,2026-12-18,23.0,88,3,7,10,20,27.7,13.61,22.45,50.15,117.28,20,2026-12-18,False,False,Order 20 units (multiples of pack 10): stock 23 + pending 88 vs reorder point 50 (3d lead time).
+PH005,MED030,2026-12-18,20.0,122,3,7,10,20,35.24,29.1,48.02,83.26,164.72,30,2026-12-18,False,False,Order 30 units (multiples of pack 10): stock 20 + pending 122 vs reorder point 83 (3d lead time).
+PH005,MED031,2026-12-18,16.0,158,3,7,10,20,24.88,12.6,20.79,45.68,105.36,0,,False,False,No order needed: stock 16 + pending 158 covers reorder point 46 (3d lead time).
+PH005,MED032,2026-12-18,35.0,0,3,7,10,20,22.68,11.29,18.64,41.32,95.23,70,2026-12-19,False,False,Order 70 units (multiples of pack 10): stock 35 + pending 0 vs reorder point 41 (3d lead time).
+PH005,MED033,2026-12-18,210.0,0,3,7,10,20,46.37,18.46,30.46,76.83,184.39,0,,False,False,No order needed: stock 210 + pending 0 covers reorder point 77 (3d lead time).
+PH005,MED034,2026-12-18,65.0,0,3,7,1,20,31.58,14.37,23.71,55.29,130.19,66,2026-12-21,False,False,Order 66 units (multiples of pack 1): stock 65 + pending 0 vs reorder point 55 (3d lead time).
+PH005,MED035,2026-12-18,79.0,0,3,7,1,20,20.49,12.13,20.02,40.51,90.01,20,2026-12-26,False,False,Order 20 units (multiples of pack 1): stock 79 + pending 0 vs reorder point 41 (3d lead time).
+PH005,MED036,2026-12-18,89.0,0,3,7,1,20,24.17,12.27,20.24,44.41,101.82,20,2026-12-25,False,False,Order 20 units (multiples of pack 1): stock 89 + pending 0 vs reorder point 44 (3d lead time).
+PH005,MED037,2026-12-18,78.0,0,3,7,1,20,40.85,15.36,25.35,66.21,158.56,81,2026-12-20,False,False,Order 81 units (multiples of pack 1): stock 78 + pending 0 vs reorder point 66 (3d lead time).
+PH005,MED038,2026-12-18,0.0,548,3,7,1,20,34.18,15.86,26.16,60.34,140.77,0,,False,False,No order needed: stock 0 + pending 548 covers reorder point 60 (3d lead time).
+PH005,MED039,2026-12-18,20.0,653,3,7,1,20,40.27,17.88,41.66,81.93,173.51,0,,False,False,No order needed: stock 20 + pending 653 covers reorder point 82 (3d lead time).
+PH005,MED040,2026-12-18,64.0,0,3,7,1,20,40.08,17.13,39.9,79.98,173.3,110,2026-12-19,False,False,Order 110 units (multiples of pack 1): stock 64 + pending 0 vs reorder point 80 (3d lead time).
+PH005,MED041,2026-12-18,0.0,353,3,7,30,20,39.1,18.85,43.91,83.02,172.87,0,,False,False,No order needed: stock 0 + pending 353 covers reorder point 83 (3d lead time).
+PH005,MED042,2026-12-18,14.0,228,3,7,20,20,16.55,8.17,19.03,35.59,74.9,0,,False,False,No order needed: stock 14 + pending 228 covers reorder point 36 (3d lead time).
+PH005,MED043,2026-12-18,40.0,0,3,7,20,20,19.02,10.21,23.79,42.81,87.89,60,2026-12-21,False,False,Order 60 units (multiples of pack 20): stock 40 + pending 0 vs reorder point 43 (3d lead time).
+PH005,MED044,2026-12-18,140.0,0,3,7,15,20,25.62,16.0,37.28,62.9,125.27,0,,False,False,No order needed: stock 140 + pending 0 covers reorder point 63 (3d lead time).
+PH005,MED045,2026-12-18,33.0,262,3,7,15,20,19.41,10.12,23.58,42.99,88.8,0,,False,False,No order needed: stock 33 + pending 262 covers reorder point 43 (3d lead time).
+PH005,MED046,2026-12-18,100.0,0,3,7,15,20,16.03,22.52,52.48,68.51,106.39,30,2027-01-02,False,False,Order 30 units (multiples of pack 15): stock 100 + pending 0 vs reorder point 69 (3d lead time).
+PH005,MED047,2026-12-18,118.0,0,3,7,15,20,20.87,15.68,36.53,57.4,107.38,0,,False,False,No order needed: stock 118 + pending 0 covers reorder point 57 (3d lead time).
+PH005,MED048,2026-12-18,26.0,175,3,7,15,20,15.51,8.14,18.97,34.48,71.23,0,,False,False,No order needed: stock 26 + pending 175 covers reorder point 34 (3d lead time).
+PH005,MED049,2026-12-18,39.0,0,3,7,10,20,14.47,16.79,39.11,53.58,86.31,50,2026-12-23,False,False,Order 50 units (multiples of pack 10): stock 39 + pending 0 vs reorder point 54 (3d lead time).
+PH005,MED050,2026-12-18,91.0,0,3,7,10,20,25.1,15.49,36.09,61.2,122.08,40,2026-12-25,False,False,Order 40 units (multiples of pack 10): stock 91 + pending 0 vs reorder point 61 (3d lead time).
+PH005,MED051,2026-12-18,242.0,0,3,7,15,20,27.11,19.45,32.1,59.21,122.93,0,,False,False,No order needed: stock 242 + pending 0 covers reorder point 59 (3d lead time).
+PH005,MED052,2026-12-18,101.0,0,3,7,15,20,23.71,15.54,25.64,49.35,105.87,30,2026-12-27,False,False,Order 30 units (multiples of pack 15): stock 101 + pending 0 vs reorder point 49 (3d lead time).
+PH005,MED053,2026-12-18,167.0,0,3,7,15,20,22.4,10.42,17.19,39.58,93.51,0,,False,False,No order needed: stock 167 + pending 0 covers reorder point 40 (3d lead time).
+PH005,MED054,2026-12-18,29.0,70,3,7,15,20,16.08,9.31,15.36,31.44,70.22,0,,False,False,No order needed: stock 29 + pending 70 covers reorder point 31 (3d lead time).
+PH005,MED055,2026-12-18,85.0,0,3,7,15,20,18.79,9.46,15.61,34.4,78.65,0,,False,False,No order needed: stock 85 + pending 0 covers reorder point 34 (3d lead time).
+PH005,MED056,2026-12-18,65.0,0,3,7,15,20,14.42,12.99,21.43,35.85,71.04,30,2026-12-27,False,False,Order 30 units (multiples of pack 15): stock 65 + pending 0 vs reorder point 36 (3d lead time).
+PH005,MED057,2026-12-18,41.0,0,3,7,15,20,17.17,8.31,13.71,30.88,71.87,45,2026-12-22,False,False,Order 45 units (multiples of pack 15): stock 41 + pending 0 vs reorder point 31 (3d lead time).
+PH005,MED058,2026-12-18,28.0,601,3,7,14,20,32.83,12.34,28.76,61.59,136.91,0,,False,False,No order needed: stock 28 + pending 601 covers reorder point 62 (3d lead time).
+PH005,MED059,2026-12-18,66.0,0,3,7,14,20,26.69,15.61,36.36,63.06,125.15,70,2026-12-22,False,False,Order 70 units (multiples of pack 14): stock 66 + pending 0 vs reorder point 63 (3d lead time).
+PH005,MED060,2026-12-18,240.0,0,3,7,15,20,35.98,15.28,25.21,61.2,144.56,0,,False,False,No order needed: stock 240 + pending 0 covers reorder point 61 (3d lead time).
+PH005,MED061,2026-12-18,40.0,0,3,7,20,20,16.8,9.64,15.91,32.72,71.99,40,2026-12-22,False,False,Order 40 units (multiples of pack 20): stock 40 + pending 0 vs reorder point 33 (3d lead time).
+PH005,MED062,2026-12-18,25.0,0,3,7,1,20,8.77,5.11,11.92,20.69,41.39,20,2026-12-23,False,False,Order 20 units (multiples of pack 1): stock 25 + pending 0 vs reorder point 21 (3d lead time).
+PH005,MED063,2026-12-18,28.0,68,3,7,1,20,9.16,5.16,12.01,21.17,43.45,0,,False,False,No order needed: stock 28 + pending 68 covers reorder point 21 (3d lead time).
+PH005,MED064,2026-12-18,25.0,0,3,7,1,20,10.79,6.04,14.07,24.86,50.42,26,2026-12-21,False,False,Order 26 units (multiples of pack 1): stock 25 + pending 0 vs reorder point 25 (3d lead time).
+PH005,MED065,2026-12-18,47.0,0,3,7,100,20,12.59,6.39,14.89,27.48,57.33,100,2026-12-26,False,False,Order 100 units (multiples of pack 100): stock 47 + pending 0 vs reorder point 27 (3d lead time).
+PH005,MED066,2026-12-18,25.0,0,3,7,10,20,6.7,3.72,8.66,15.36,31.23,20,2026-12-26,False,False,Order 20 units (multiples of pack 10): stock 25 + pending 0 vs reorder point 15 (3d lead time).
+PH005,MED067,2026-12-18,43.0,0,3,7,15,20,12.91,7.1,16.54,29.45,59.4,30,2026-12-25,False,False,Order 30 units (multiples of pack 15): stock 43 + pending 0 vs reorder point 29 (3d lead time).
+PH005,MED068,2026-12-18,1.0,223,3,7,15,20,11.08,6.19,14.42,25.5,52.62,0,,False,False,No order needed: stock 1 + pending 223 covers reorder point 26 (3d lead time).
+PH005,MED069,2026-12-18,65.0,0,3,7,100,20,14.74,10.16,23.67,38.41,74.34,100,2026-12-27,False,False,Order 100 units (multiples of pack 100): stock 65 + pending 0 vs reorder point 38 (3d lead time).
+PH005,MED070,2026-12-18,66.0,0,3,7,100,20,14.07,7.85,18.3,32.37,64.91,0,,False,False,No order needed: stock 66 + pending 0 covers reorder point 32 (3d lead time).
+PH005,MED071,2026-12-18,38.0,0,3,7,30,20,11.58,15.8,36.81,48.39,75.68,60,2026-12-24,False,False,Order 60 units (multiples of pack 30): stock 38 + pending 0 vs reorder point 48 (3d lead time).
+PH005,MED072,2026-12-18,38.0,0,3,7,30,20,7.69,8.17,19.05,26.74,45.35,30,2026-12-29,False,False,Order 30 units (multiples of pack 30): stock 38 + pending 0 vs reorder point 27 (3d lead time).
+PH005,MED073,2026-12-18,6.0,0,3,7,10,20,0.57,30.52,71.1,71.67,73.01,70,2027-01-15,False,False,Order 70 units (multiples of pack 10): stock 6 + pending 0 vs reorder point 72 (3d lead time).
+PH005,MED074,2026-12-18,9.0,0,3,7,1,20,0.64,22.47,37.08,37.73,39.23,31,2027-01-25,False,False,Order 31 units (multiples of pack 1): stock 9 + pending 0 vs reorder point 38 (3d lead time).
+PH005,MED075,2026-12-18,9.0,0,3,7,1,20,0.89,20.71,34.17,35.06,37.13,29,2027-01-14,False,False,Order 29 units (multiples of pack 1): stock 9 + pending 0 vs reorder point 35 (3d lead time).
+PH005,MED076,2026-12-18,11.0,0,3,7,1,20,1.25,29.5,48.67,49.92,52.83,42,2027-01-10,False,False,Order 42 units (multiples of pack 1): stock 11 + pending 0 vs reorder point 50 (3d lead time).
+PH005,MED077,2026-12-18,4.0,0,3,7,1,20,1.03,26.74,44.12,45.14,47.53,44,2026-12-26,False,False,Order 44 units (multiples of pack 1): stock 4 + pending 0 vs reorder point 45 (3d lead time).
+PH005,MED078,2026-12-18,4.0,0,3,7,1,20,0.99,31.77,52.42,53.42,55.73,52,2026-12-27,False,False,Order 52 units (multiples of pack 1): stock 4 + pending 0 vs reorder point 53 (3d lead time).
+PH005,MED079,2026-12-18,5.0,0,3,7,15,20,0.65,37.4,61.72,62.36,63.88,60,2027-01-07,False,False,Order 60 units (multiples of pack 15): stock 5 + pending 0 vs reorder point 62 (3d lead time).
+PH005,MED080,2026-12-18,6.0,0,3,7,10,20,0.53,31.19,51.46,51.99,53.23,50,2027-01-17,False,False,Order 50 units (multiples of pack 10): stock 6 + pending 0 vs reorder point 52 (3d lead time).
+PH006,MED001,2026-12-18,74.0,0,6,7,15,10,35.1,14.9,24.59,59.69,98.71,30,2026-12-24,False,False,Order 30 units (multiples of pack 15): stock 74 + pending 0 vs reorder point 60 (6d lead time).
+PH006,MED002,2026-12-18,96.0,0,6,7,15,10,25.07,9.92,16.38,41.45,70.7,0,,False,False,No order needed: stock 96 + pending 0 covers reorder point 41 (6d lead time).
+PH006,MED003,2026-12-18,17.0,275,6,7,15,10,31.02,18.18,29.99,61.01,97.55,0,,False,False,No order needed: stock 17 + pending 275 covers reorder point 61 (6d lead time).
+PH006,MED004,2026-12-18,126.0,0,6,7,15,10,35.29,11.72,19.33,54.62,95.79,0,,False,False,No order needed: stock 126 + pending 0 covers reorder point 55 (6d lead time).
+PH006,MED005,2026-12-18,56.0,133,6,7,15,10,34.27,12.96,21.38,55.65,95.52,0,,False,False,No order needed: stock 56 + pending 133 covers reorder point 56 (6d lead time).
+PH006,MED006,2026-12-18,26.0,652,6,7,20,10,28.42,10.96,18.08,46.5,79.79,0,,False,False,No order needed: stock 26 + pending 652 covers reorder point 47 (6d lead time).
+PH006,MED007,2026-12-18,18.0,442,6,7,20,10,18.59,8.26,13.63,32.22,57.48,0,,False,False,No order needed: stock 18 + pending 442 covers reorder point 32 (6d lead time).
+PH006,MED008,2026-12-18,41.0,0,6,7,15,10,16.54,10.05,16.58,33.12,53.28,15,2026-12-26,False,False,Order 15 units (multiples of pack 15): stock 41 + pending 0 vs reorder point 33 (6d lead time).
+PH006,MED009,2026-12-18,24.0,164,6,7,10,10,15.1,7.13,11.77,26.87,46.56,0,,False,False,No order needed: stock 24 + pending 164 covers reorder point 27 (6d lead time).
+PH006,MED010,2026-12-18,60.0,0,6,7,1,10,25.09,11.1,25.87,50.96,79.58,20,2026-12-26,False,False,Order 20 units (multiples of pack 1): stock 60 + pending 0 vs reorder point 51 (6d lead time).
+PH006,MED011,2026-12-18,46.0,0,6,7,1,10,22.69,9.72,22.65,45.34,72.17,27,2026-12-24,False,False,Order 27 units (multiples of pack 1): stock 46 + pending 0 vs reorder point 45 (6d lead time).
+PH006,MED012,2026-12-18,53.0,0,6,7,1,10,26.62,13.01,21.46,48.08,76.77,24,2026-12-24,False,False,Order 24 units (multiples of pack 1): stock 53 + pending 0 vs reorder point 48 (6d lead time).
+PH006,MED013,2026-12-18,64.0,0,6,7,10,10,26.74,9.69,22.58,49.32,80.27,20,2026-12-26,False,False,Order 20 units (multiples of pack 10): stock 64 + pending 0 vs reorder point 49 (6d lead time).
+PH006,MED014,2026-12-18,85.0,0,6,7,10,10,29.83,12.08,28.15,57.98,93.21,10,2026-12-28,False,False,Order 10 units (multiples of pack 10): stock 85 + pending 0 vs reorder point 58 (6d lead time).
+PH006,MED015,2026-12-18,31.0,634,6,7,10,10,33.61,11.86,27.63,61.25,100.75,0,,False,False,No order needed: stock 31 + pending 634 covers reorder point 61 (6d lead time).
+PH006,MED016,2026-12-18,66.0,0,6,7,5,10,18.29,11.02,25.68,43.97,65.87,0,,False,False,No order needed: stock 66 + pending 0 covers reorder point 44 (6d lead time).
+PH006,MED017,2026-12-18,19.0,229,6,7,5,10,17.2,7.23,16.85,34.05,55.26,0,,False,False,No order needed: stock 19 + pending 229 covers reorder point 34 (6d lead time).
+PH006,MED018,2026-12-18,48.0,0,6,7,10,10,17.13,6.7,15.6,32.73,54.38,10,2026-12-27,False,False,Order 10 units (multiples of pack 10): stock 48 + pending 0 vs reorder point 33 (6d lead time).
+PH006,MED019,2026-12-18,58.0,0,6,7,10,10,28.17,15.08,35.14,63.31,97.33,40,2026-12-24,False,False,Order 40 units (multiples of pack 10): stock 58 + pending 0 vs reorder point 63 (6d lead time).
+PH006,MED020,2026-12-18,146.0,0,6,7,10,10,22.9,11.84,19.54,42.44,74.14,0,,False,False,No order needed: stock 146 + pending 0 covers reorder point 42 (6d lead time).
+PH006,MED021,2026-12-18,37.0,90,6,7,10,10,32.57,17.11,28.24,60.81,101.61,0,,False,False,No order needed: stock 37 + pending 90 covers reorder point 61 (6d lead time).
+PH006,MED022,2026-12-18,98.0,0,6,7,1,10,28.57,11.22,18.52,47.09,79.71,0,,False,False,No order needed: stock 98 + pending 0 covers reorder point 47 (6d lead time).
+PH006,MED023,2026-12-18,13.0,186,6,7,1,10,17.45,6.77,11.18,28.63,48.85,0,,False,False,No order needed: stock 13 + pending 186 covers reorder point 29 (6d lead time).
+PH006,MED024,2026-12-18,127.0,0,6,7,20,10,22.6,8.86,14.61,37.21,64.23,0,,False,False,No order needed: stock 127 + pending 0 covers reorder point 37 (6d lead time).
+PH006,MED025,2026-12-18,59.0,0,6,7,10,10,26.62,22.48,37.09,63.7,95.98,40,2026-12-25,False,False,Order 40 units (multiples of pack 10): stock 59 + pending 0 vs reorder point 64 (6d lead time).
+PH006,MED026,2026-12-18,0.0,464,6,7,10,10,37.11,25.5,42.08,79.19,126.25,0,,False,False,No order needed: stock 0 + pending 464 covers reorder point 79 (6d lead time).
+PH006,MED027,2026-12-18,41.0,0,6,7,10,10,31.68,10.31,17.01,48.69,87.33,50,2026-12-19,False,False,Order 50 units (multiples of pack 10): stock 41 + pending 0 vs reorder point 49 (6d lead time).
+PH006,MED028,2026-12-18,0.0,346,6,7,10,10,37.59,12.71,20.98,58.57,104.44,0,,False,False,No order needed: stock 0 + pending 346 covers reorder point 59 (6d lead time).
+PH006,MED029,2026-12-18,2.0,174,6,7,10,10,18.43,6.38,10.52,28.95,50.45,0,,False,False,No order needed: stock 2 + pending 174 covers reorder point 29 (6d lead time).
+PH006,MED030,2026-12-18,33.0,53,6,7,10,10,29.68,10.66,17.59,47.27,84.62,0,,False,False,No order needed: stock 33 + pending 53 covers reorder point 47 (6d lead time).
+PH006,MED031,2026-12-18,43.0,0,6,7,10,10,28.89,15.35,25.33,54.21,92.07,50,2026-12-20,False,False,Order 50 units (multiples of pack 10): stock 43 + pending 0 vs reorder point 54 (6d lead time).
+PH006,MED032,2026-12-18,48.0,0,6,7,10,10,32.25,19.63,32.39,64.64,103.88,60,2026-12-20,False,False,Order 60 units (multiples of pack 10): stock 48 + pending 0 vs reorder point 65 (6d lead time).
+PH006,MED033,2026-12-18,13.0,360,6,7,10,10,38.12,11.72,19.33,57.46,104.79,0,,False,False,No order needed: stock 13 + pending 360 covers reorder point 57 (6d lead time).
+PH006,MED034,2026-12-18,30.0,0,6,7,1,10,39.7,18.75,30.95,70.64,119.03,90,2026-12-18,False,False,Order 90 units (multiples of pack 1): stock 30 + pending 0 vs reorder point 71 (6d lead time).
+PH006,MED035,2026-12-18,46.0,0,6,7,1,10,37.03,13.4,22.11,59.14,106.81,61,2026-12-19,False,False,Order 61 units (multiples of pack 1): stock 46 + pending 0 vs reorder point 59 (6d lead time).
+PH006,MED036,2026-12-18,15.0,500,6,7,1,10,37.88,11.8,19.47,57.35,102.19,0,,False,False,No order needed: stock 15 + pending 500 covers reorder point 57 (6d lead time).
+PH006,MED037,2026-12-18,9.0,192,6,7,1,10,34.03,22.62,37.32,71.34,114.33,0,,False,False,No order needed: stock 9 + pending 192 covers reorder point 71 (6d lead time).
+PH006,MED038,2026-12-18,21.0,54,6,7,1,10,32.23,11.12,18.35,50.59,90.82,16,2026-12-18,False,False,Order 16 units (multiples of pack 1): stock 21 + pending 54 vs reorder point 51 (6d lead time).
+PH006,MED039,2026-12-18,26.0,76,6,7,1,10,27.47,13.24,30.84,58.31,91.05,0,,False,False,No order needed: stock 26 + pending 76 covers reorder point 58 (6d lead time).
+PH006,MED040,2026-12-18,5.0,87,6,7,1,10,27.51,10.94,25.49,53.0,86.01,0,,False,False,No order needed: stock 5 + pending 87 covers reorder point 53 (6d lead time).
+PH006,MED041,2026-12-18,80.0,0,6,7,30,10,65.71,18.15,42.29,108.0,184.67,120,2026-12-19,False,False,Order 120 units (multiples of pack 30): stock 80 + pending 0 vs reorder point 108 (6d lead time).
+PH006,MED042,2026-12-18,63.0,0,6,7,20,10,29.23,9.85,22.94,52.17,87.01,40,2026-12-24,False,False,Order 40 units (multiples of pack 20): stock 63 + pending 0 vs reorder point 52 (6d lead time).
+PH006,MED043,2026-12-18,38.0,0,6,7,20,10,21.28,7.12,16.6,37.88,63.37,40,2026-12-22,False,False,Order 40 units (multiples of pack 20): stock 38 + pending 0 vs reorder point 38 (6d lead time).
+PH006,MED044,2026-12-18,10.0,324,6,7,15,10,25.08,8.38,19.52,44.6,74.22,0,,False,False,No order needed: stock 10 + pending 324 covers reorder point 45 (6d lead time).
+PH006,MED045,2026-12-18,45.0,441,6,7,15,10,31.97,11.01,25.66,57.63,94.81,0,,False,False,No order needed: stock 45 + pending 441 covers reorder point 58 (6d lead time).
+PH006,MED046,2026-12-18,26.0,0,6,7,15,10,16.14,5.68,13.23,29.36,47.38,30,2026-12-21,False,False,Order 30 units (multiples of pack 15): stock 26 + pending 0 vs reorder point 29 (6d lead time).
+PH006,MED047,2026-12-18,37.0,420,6,7,15,10,29.69,9.68,22.56,52.25,87.22,0,,False,False,No order needed: stock 37 + pending 420 covers reorder point 52 (6d lead time).
+PH006,MED048,2026-12-18,27.0,470,6,7,15,10,33.4,10.63,24.76,58.16,97.48,0,,False,False,No order needed: stock 27 + pending 470 covers reorder point 58 (6d lead time).
+PH006,MED049,2026-12-18,30.0,195,6,7,10,10,27.97,9.68,22.56,50.53,83.52,0,,False,False,No order needed: stock 30 + pending 195 covers reorder point 51 (6d lead time).
+PH006,MED050,2026-12-18,104.0,0,6,7,10,10,31.34,9.92,23.11,54.45,88.04,0,,False,False,No order needed: stock 104 + pending 0 covers reorder point 54 (6d lead time).
+PH006,MED051,2026-12-18,38.0,0,6,7,15,10,16.14,8.66,14.28,30.42,49.21,15,2026-12-26,False,False,Order 15 units (multiples of pack 15): stock 38 + pending 0 vs reorder point 30 (6d lead time).
+PH006,MED052,2026-12-18,51.0,0,6,7,15,10,27.48,15.24,25.14,52.62,84.39,45,2026-12-23,False,False,Order 45 units (multiples of pack 15): stock 51 + pending 0 vs reorder point 53 (6d lead time).
+PH006,MED053,2026-12-18,90.0,0,6,7,15,10,32.04,12.91,21.31,53.34,90.72,15,2026-12-28,False,False,Order 15 units (multiples of pack 15): stock 90 + pending 0 vs reorder point 53 (6d lead time).
+PH006,MED054,2026-12-18,50.0,0,6,7,15,10,20.98,9.07,14.96,35.94,59.87,15,2026-12-26,False,False,Order 15 units (multiples of pack 15): stock 50 + pending 0 vs reorder point 36 (6d lead time).
+PH006,MED055,2026-12-18,84.0,0,6,7,15,10,29.74,10.37,17.11,46.85,81.17,0,,False,False,No order needed: stock 84 + pending 0 covers reorder point 47 (6d lead time).
+PH006,MED056,2026-12-18,23.0,186,6,7,15,10,22.1,19.89,32.82,54.92,77.32,0,,False,False,No order needed: stock 23 + pending 186 covers reorder point 55 (6d lead time).
+PH006,MED057,2026-12-18,16.0,147,6,7,15,10,14.67,5.97,9.84,24.51,41.09,0,,False,False,No order needed: stock 16 + pending 147 covers reorder point 25 (6d lead time).
+PH006,MED058,2026-12-18,95.0,0,6,7,14,10,23.57,8.2,19.12,42.68,69.86,0,,False,False,No order needed: stock 95 + pending 0 covers reorder point 43 (6d lead time).
+PH006,MED059,2026-12-18,0.0,506,6,7,14,10,34.01,13.67,31.85,65.85,105.63,0,,False,False,No order needed: stock 0 + pending 506 covers reorder point 66 (6d lead time).
+PH006,MED060,2026-12-18,49.0,0,6,7,15,10,17.64,10.91,18.0,35.64,57.58,15,2026-12-27,False,False,Order 15 units (multiples of pack 15): stock 49 + pending 0 vs reorder point 36 (6d lead time).
+PH006,MED061,2026-12-18,8.0,79,6,7,20,10,23.94,19.25,31.77,55.71,80.0,0,,False,False,No order needed: stock 8 + pending 79 covers reorder point 56 (6d lead time).
+PH006,MED062,2026-12-18,45.0,0,6,7,1,10,12.68,5.1,11.89,24.57,39.42,0,,False,False,No order needed: stock 45 + pending 0 covers reorder point 25 (6d lead time).
+PH006,MED063,2026-12-18,6.0,290,6,7,1,10,17.14,6.31,14.71,31.85,51.85,0,,False,False,No order needed: stock 6 + pending 290 covers reorder point 32 (6d lead time).
+PH006,MED064,2026-12-18,28.0,0,6,7,1,10,9.53,4.12,9.61,19.14,31.25,10,2026-12-28,False,False,Order 10 units (multiples of pack 1): stock 28 + pending 0 vs reorder point 19 (6d lead time).
+PH006,MED065,2026-12-18,15.0,0,6,7,100,10,4.5,2.48,5.79,10.29,15.54,100,2027-01-01,False,False,Order 100 units (multiples of pack 100): stock 15 + pending 0 vs reorder point 10 (6d lead time).
+PH006,MED066,2026-12-18,26.0,0,6,7,10,10,9.3,4.2,9.77,19.07,30.94,10,2026-12-27,False,False,Order 10 units (multiples of pack 10): stock 26 + pending 0 vs reorder point 19 (6d lead time).
+PH006,MED067,2026-12-18,12.0,22,6,7,15,10,7.24,4.51,10.5,17.74,25.4,0,,False,False,No order needed: stock 12 + pending 22 covers reorder point 18 (6d lead time).
+PH006,MED068,2026-12-18,41.0,0,6,7,15,10,15.53,9.16,21.35,36.88,55.23,15,2026-12-27,False,False,Order 15 units (multiples of pack 15): stock 41 + pending 0 vs reorder point 37 (6d lead time).
+PH006,MED069,2026-12-18,30.0,0,6,7,100,10,11.34,5.34,12.44,23.78,37.02,100,2026-12-27,False,False,Order 100 units (multiples of pack 100): stock 30 + pending 0 vs reorder point 24 (6d lead time).
+PH006,MED070,2026-12-18,12.0,129,6,7,100,10,11.78,4.5,10.49,22.27,35.97,0,,False,False,No order needed: stock 12 + pending 129 covers reorder point 22 (6d lead time).
+PH006,MED071,2026-12-18,2.0,121,6,7,30,10,7.19,7.16,16.67,23.86,33.29,0,,False,False,No order needed: stock 2 + pending 121 covers reorder point 24 (6d lead time).
+PH006,MED072,2026-12-18,29.0,0,6,7,30,10,7.46,4.52,10.54,17.99,27.5,0,,False,False,No order needed: stock 29 + pending 0 covers reorder point 18 (6d lead time).
+PH006,MED073,2026-12-18,5.0,0,6,7,10,10,1.06,31.61,73.66,74.72,75.95,80,2027-01-09,False,False,Order 80 units (multiples of pack 10): stock 5 + pending 0 vs reorder point 75 (6d lead time).
+PH006,MED074,2026-12-18,5.0,0,6,7,1,10,0.69,15.53,25.63,26.32,27.12,23,2027-01-24,False,False,Order 23 units (multiples of pack 1): stock 5 + pending 0 vs reorder point 26 (6d lead time).
+PH006,MED075,2026-12-18,9.0,0,6,7,1,10,0.84,15.25,25.16,26.0,26.97,18,2027-02-14,False,False,Order 18 units (multiples of pack 1): stock 9 + pending 0 vs reorder point 26 (6d lead time).
+PH006,MED076,2026-12-18,10.0,0,6,7,1,10,0.59,20.68,34.12,34.71,35.4,26,2026-12-18,False,False,Order 26 units (multiples of pack 1): stock 10 + pending 0 vs reorder point 35 (6d lead time).
+PH006,MED077,2026-12-18,2.0,0,6,7,1,10,0.38,21.5,35.47,35.85,36.28,27,2027-01-12,True,False,Order 27 units (multiples of pack 1) (capped by shelf-life rule): stock 2 + pending 0 vs reorder point 36 (6d lead time).
+PH006,MED078,2026-12-18,11.0,0,6,7,1,10,1.34,21.5,35.47,36.81,38.37,28,2027-01-30,False,False,Order 28 units (multiples of pack 1): stock 11 + pending 0 vs reorder point 37 (6d lead time).
+PH006,MED079,2026-12-18,10.0,0,6,7,15,10,0.84,36.21,59.74,60.58,61.56,60,2027-02-21,False,False,Order 60 units (multiples of pack 15): stock 10 + pending 0 vs reorder point 61 (6d lead time).
+PH006,MED080,2026-12-18,2.0,0,6,7,10,10,0.59,20.34,33.56,34.15,34.83,40,2027-01-01,False,False,Order 40 units (multiples of pack 10): stock 2 + pending 0 vs reorder point 34 (6d lead time).
+PH007,MED001,2026-12-18,19.0,318,5,7,15,15,20.26,10.07,16.61,36.87,64.67,0,,False,False,No order needed: stock 19 + pending 318 covers reorder point 37 (5d lead time).
+PH007,MED002,2026-12-18,87.0,0,5,7,15,15,22.57,10.28,16.96,39.54,68.74,0,,False,False,No order needed: stock 87 + pending 0 covers reorder point 40 (5d lead time).
+PH007,MED003,2026-12-18,8.0,328,5,7,15,15,16.57,12.51,20.65,37.22,63.43,0,,False,False,No order needed: stock 8 + pending 328 covers reorder point 37 (5d lead time).
+PH007,MED004,2026-12-18,38.0,0,5,7,15,15,19.42,8.98,14.82,34.24,62.62,30,2026-12-22,False,False,Order 30 units (multiples of pack 15): stock 38 + pending 0 vs reorder point 34 (5d lead time).
+PH007,MED005,2026-12-18,27.0,159,5,7,15,15,20.52,12.29,20.27,40.79,68.73,0,,False,False,No order needed: stock 27 + pending 159 covers reorder point 41 (5d lead time).
+PH007,MED006,2026-12-18,20.0,547,5,7,20,15,27.74,22.48,37.09,64.84,103.37,0,,False,False,No order needed: stock 20 + pending 547 covers reorder point 65 (5d lead time).
+PH007,MED007,2026-12-18,57.0,0,5,7,20,15,15.24,6.88,11.35,26.59,48.86,0,,False,False,No order needed: stock 57 + pending 0 covers reorder point 27 (5d lead time).
+PH007,MED008,2026-12-18,55.0,0,5,7,15,15,25.9,38.78,63.99,89.88,130.08,90,2026-12-23,False,False,Order 90 units (multiples of pack 15): stock 55 + pending 0 vs reorder point 90 (5d lead time).
+PH007,MED009,2026-12-18,42.0,0,5,7,10,15,18.24,8.47,13.98,32.22,58.11,20,2026-12-24,False,False,Order 20 units (multiples of pack 10): stock 42 + pending 0 vs reorder point 32 (5d lead time).
+PH007,MED010,2026-12-18,76.0,0,5,7,1,15,22.16,10.61,24.73,46.89,78.42,15,2026-12-29,False,False,Order 15 units (multiples of pack 1): stock 76 + pending 0 vs reorder point 47 (5d lead time).
+PH007,MED011,2026-12-18,28.0,0,5,7,1,15,18.04,8.97,20.9,38.94,64.19,37,2026-12-20,False,False,Order 37 units (multiples of pack 1): stock 28 + pending 0 vs reorder point 39 (5d lead time).
+PH007,MED012,2026-12-18,22.0,120,5,7,1,15,16.21,15.28,25.21,41.42,63.78,0,,False,False,No order needed: stock 22 + pending 120 covers reorder point 41 (5d lead time).
+PH007,MED013,2026-12-18,108.0,0,5,7,10,15,28.03,11.92,27.77,55.81,95.75,0,,False,False,No order needed: stock 108 + pending 0 covers reorder point 56 (5d lead time).
+PH007,MED014,2026-12-18,61.0,0,5,7,10,15,28.08,10.08,23.49,51.57,90.91,30,2026-12-23,False,False,Order 30 units (multiples of pack 10): stock 61 + pending 0 vs reorder point 52 (5d lead time).
+PH007,MED015,2026-12-18,39.0,61,5,7,10,15,22.5,8.69,20.25,42.74,74.13,0,,False,False,No order needed: stock 39 + pending 61 covers reorder point 43 (5d lead time).
+PH007,MED016,2026-12-18,19.0,456,5,7,5,15,26.68,23.77,55.39,82.07,120.3,0,,False,False,No order needed: stock 19 + pending 456 covers reorder point 82 (5d lead time).
+PH007,MED017,2026-12-18,35.0,335,5,7,5,15,23.94,13.33,31.07,55.01,89.66,0,,False,False,No order needed: stock 35 + pending 335 covers reorder point 55 (5d lead time).
+PH007,MED018,2026-12-18,48.0,0,5,7,10,15,17.85,11.04,25.72,43.57,70.34,30,2026-12-25,False,False,Order 30 units (multiples of pack 10): stock 48 + pending 0 vs reorder point 44 (5d lead time).
+PH007,MED019,2026-12-18,48.0,0,5,7,10,15,24.85,17.64,41.11,65.96,102.17,60,2026-12-22,False,False,Order 60 units (multiples of pack 10): stock 48 + pending 0 vs reorder point 66 (5d lead time).
+PH007,MED020,2026-12-18,65.0,0,5,7,10,15,23.87,9.53,15.72,39.58,74.44,20,2026-12-26,False,False,Order 20 units (multiples of pack 10): stock 65 + pending 0 vs reorder point 40 (5d lead time).
+PH007,MED021,2026-12-18,47.0,0,5,7,10,15,16.94,7.33,12.1,29.04,55.33,20,2026-12-25,False,False,Order 20 units (multiples of pack 10): stock 47 + pending 0 vs reorder point 29 (5d lead time).
+PH007,MED022,2026-12-18,46.0,0,5,7,1,15,18.7,7.6,12.54,31.25,58.1,15,2026-12-25,False,False,Order 15 units (multiples of pack 1): stock 46 + pending 0 vs reorder point 31 (5d lead time).
+PH007,MED023,2026-12-18,82.0,0,5,7,1,15,24.6,13.77,22.73,47.33,80.67,0,,False,False,No order needed: stock 82 + pending 0 covers reorder point 47 (5d lead time).
+PH007,MED024,2026-12-18,121.0,0,5,7,20,15,28.68,11.34,18.71,47.39,87.33,0,,False,False,No order needed: stock 121 + pending 0 covers reorder point 47 (5d lead time).
+PH007,MED025,2026-12-18,38.0,75,5,7,10,15,21.53,9.69,15.99,37.52,66.86,0,,False,False,No order needed: stock 38 + pending 75 covers reorder point 38 (5d lead time).
+PH007,MED026,2026-12-18,0.0,462,5,7,10,15,43.87,13.34,22.02,65.89,126.14,0,,False,False,No order needed: stock 0 + pending 462 covers reorder point 66 (5d lead time).
+PH007,MED027,2026-12-18,28.0,0,5,7,10,15,26.29,9.46,15.6,41.89,78.7,60,2026-12-18,False,False,Order 60 units (multiples of pack 10): stock 28 + pending 0 vs reorder point 42 (5d lead time).
+PH007,MED028,2026-12-18,36.0,0,5,7,10,15,29.74,12.11,19.98,49.72,94.2,60,2026-12-19,False,False,Order 60 units (multiples of pack 10): stock 36 + pending 0 vs reorder point 50 (5d lead time).
+PH007,MED029,2026-12-18,5.0,83,5,7,10,15,26.04,9.49,15.66,41.7,78.49,0,,False,False,No order needed: stock 5 + pending 83 covers reorder point 42 (5d lead time).
+PH007,MED030,2026-12-18,6.0,171,5,7,10,15,27.41,10.58,17.46,44.87,85.92,0,,False,False,No order needed: stock 6 + pending 171 covers reorder point 45 (5d lead time).
+PH007,MED031,2026-12-18,50.0,0,5,7,10,15,23.69,14.21,23.45,47.14,83.49,40,2026-12-23,False,False,Order 40 units (multiples of pack 10): stock 50 + pending 0 vs reorder point 47 (5d lead time).
+PH007,MED032,2026-12-18,20.0,0,5,7,10,15,23.32,10.13,16.71,40.03,77.36,60,2026-12-18,False,False,Order 60 units (multiples of pack 10): stock 20 + pending 0 vs reorder point 40 (5d lead time).
+PH007,MED033,2026-12-18,39.0,0,5,7,10,15,37.87,9.49,15.66,53.54,106.56,70,2026-12-18,False,False,Order 70 units (multiples of pack 10): stock 39 + pending 0 vs reorder point 54 (5d lead time).
+PH007,MED034,2026-12-18,34.0,0,5,7,1,15,32.19,10.2,16.82,49.01,95.88,62,2026-12-18,False,False,Order 62 units (multiples of pack 1): stock 34 + pending 0 vs reorder point 49 (5d lead time).
+PH007,MED035,2026-12-18,9.0,185,5,7,1,15,46.87,15.86,26.17,73.04,129.53,0,,False,False,No order needed: stock 9 + pending 185 covers reorder point 73 (5d lead time).
+PH007,MED036,2026-12-18,57.0,0,5,7,1,15,39.43,19.04,31.42,70.85,121.03,65,2026-12-20,False,False,Order 65 units (multiples of pack 1): stock 57 + pending 0 vs reorder point 71 (5d lead time).
+PH007,MED037,2026-12-18,35.0,0,5,7,1,15,26.73,12.53,20.68,47.41,88.69,54,2026-12-19,False,False,Order 54 units (multiples of pack 1): stock 35 + pending 0 vs reorder point 47 (5d lead time).
+PH007,MED038,2026-12-18,54.0,0,5,7,1,15,49.87,14.0,23.09,72.96,142.79,89,2026-12-18,False,False,Order 89 units (multiples of pack 1): stock 54 + pending 0 vs reorder point 73 (5d lead time).
+PH007,MED039,2026-12-18,11.0,261,5,7,1,15,39.98,13.52,31.51,71.49,126.01,0,,False,False,No order needed: stock 11 + pending 261 covers reorder point 71 (5d lead time).
+PH007,MED040,2026-12-18,30.0,0,5,7,1,15,29.65,18.27,42.57,72.22,114.77,85,2026-12-18,False,False,Order 85 units (multiples of pack 1): stock 30 + pending 0 vs reorder point 72 (5d lead time).
+PH007,MED041,2026-12-18,30.0,0,5,7,30,15,25.11,9.23,21.49,46.6,83.02,60,2026-12-18,False,False,Order 60 units (multiples of pack 30): stock 30 + pending 0 vs reorder point 47 (5d lead time).
+PH007,MED042,2026-12-18,28.0,0,5,7,20,15,13.05,4.02,9.37,22.42,41.3,20,2026-12-23,False,False,Order 20 units (multiples of pack 20): stock 28 + pending 0 vs reorder point 22 (5d lead time).
+PH007,MED043,2026-12-18,27.0,0,5,7,20,15,13.99,5.4,12.58,26.57,45.75,20,2026-12-22,False,False,Order 20 units (multiples of pack 20): stock 27 + pending 0 vs reorder point 27 (5d lead time).
+PH007,MED044,2026-12-18,14.0,73,5,7,15,15,26.16,31.19,72.68,98.83,135.14,60,2026-12-18,False,False,Order 60 units (multiples of pack 15): stock 14 + pending 73 vs reorder point 99 (5d lead time).
+PH007,MED045,2026-12-18,13.0,324,5,7,15,15,21.96,8.4,19.56,41.52,72.44,0,,False,False,No order needed: stock 13 + pending 324 covers reorder point 42 (5d lead time).
+PH007,MED046,2026-12-18,13.0,284,5,7,15,15,6.34,2.25,5.24,11.58,20.46,0,,False,False,No order needed: stock 13 + pending 284 covers reorder point 12 (5d lead time).
+PH007,MED047,2026-12-18,65.0,0,5,7,15,15,19.0,19.86,46.28,65.28,92.5,30,2026-12-29,False,False,Order 30 units (multiples of pack 15): stock 65 + pending 0 vs reorder point 65 (5d lead time).
+PH007,MED048,2026-12-18,19.0,252,5,7,15,15,14.29,11.54,26.9,41.19,60.25,0,,False,False,No order needed: stock 19 + pending 252 covers reorder point 41 (5d lead time).
+PH007,MED049,2026-12-18,19.0,132,5,7,10,15,18.36,7.32,17.05,35.41,60.85,0,,False,False,No order needed: stock 19 + pending 132 covers reorder point 35 (5d lead time).
+PH007,MED050,2026-12-18,86.0,0,5,7,10,15,30.3,13.03,30.36,60.66,102.35,20,2026-12-27,False,False,Order 20 units (multiples of pack 10): stock 86 + pending 0 vs reorder point 61 (5d lead time).
+PH007,MED051,2026-12-18,103.0,0,5,7,15,15,28.87,10.24,16.89,45.76,86.92,0,,False,False,No order needed: stock 103 + pending 0 covers reorder point 46 (5d lead time).
+PH007,MED052,2026-12-18,41.0,0,5,7,15,15,21.7,8.53,14.07,35.77,66.26,30,2026-12-22,False,False,Order 30 units (multiples of pack 15): stock 41 + pending 0 vs reorder point 36 (5d lead time).
+PH007,MED053,2026-12-18,28.0,129,5,7,15,15,17.3,20.44,33.73,51.03,76.74,0,,False,False,No order needed: stock 28 + pending 129 covers reorder point 51 (5d lead time).
+PH007,MED054,2026-12-18,45.0,226,5,7,15,15,34.82,12.27,20.24,55.07,103.82,0,,False,False,No order needed: stock 45 + pending 226 covers reorder point 55 (5d lead time).
+PH007,MED055,2026-12-18,120.0,0,5,7,15,15,27.3,9.72,16.04,43.34,80.12,0,,False,False,No order needed: stock 120 + pending 0 covers reorder point 43 (5d lead time).
+PH007,MED056,2026-12-18,56.0,0,5,7,15,15,17.01,7.22,11.91,28.92,51.46,0,,False,False,No order needed: stock 56 + pending 0 covers reorder point 29 (5d lead time).
+PH007,MED057,2026-12-18,32.0,85,5,7,15,15,17.67,7.01,11.57,29.24,52.41,0,,False,False,No order needed: stock 32 + pending 85 covers reorder point 29 (5d lead time).
+PH007,MED058,2026-12-18,28.0,48,5,7,14,15,19.77,7.67,17.88,37.65,63.96,0,,False,False,No order needed: stock 28 + pending 48 covers reorder point 38 (5d lead time).
+PH007,MED059,2026-12-18,88.0,0,5,7,14,15,21.28,8.26,19.24,40.52,69.02,0,,False,False,No order needed: stock 88 + pending 0 covers reorder point 41 (5d lead time).
+PH007,MED060,2026-12-18,32.0,90,5,7,15,15,18.51,7.32,12.07,30.58,56.3,0,,False,False,No order needed: stock 32 + pending 90 covers reorder point 31 (5d lead time).
+PH007,MED061,2026-12-18,55.0,0,5,7,20,15,21.4,17.63,29.09,50.49,79.4,40,2026-12-26,False,False,Order 40 units (multiples of pack 20): stock 55 + pending 0 vs reorder point 50 (5d lead time).
+PH007,MED062,2026-12-18,9.0,157,5,7,1,15,10.74,8.09,18.86,29.59,43.66,0,,False,False,No order needed: stock 9 + pending 157 covers reorder point 30 (5d lead time).
+PH007,MED063,2026-12-18,35.0,0,5,7,1,15,11.59,11.41,26.59,38.18,54.46,20,2026-12-28,False,False,Order 20 units (multiples of pack 1): stock 35 + pending 0 vs reorder point 38 (5d lead time).
+PH007,MED064,2026-12-18,34.0,0,5,7,1,15,6.78,4.82,11.22,18.0,28.19,0,,False,False,No order needed: stock 34 + pending 0 covers reorder point 18 (5d lead time).
+PH007,MED065,2026-12-18,36.0,0,5,7,100,15,12.13,9.12,21.26,33.39,49.87,100,2026-12-28,False,False,Order 100 units (multiples of pack 100): stock 36 + pending 0 vs reorder point 33 (5d lead time).
+PH007,MED066,2026-12-18,48.0,0,5,7,10,15,13.74,6.49,15.13,28.87,46.66,0,,False,False,No order needed: stock 48 + pending 0 covers reorder point 29 (5d lead time).
+PH007,MED067,2026-12-18,8.0,207,5,7,15,15,14.3,8.48,19.75,34.05,53.82,0,,False,False,No order needed: stock 8 + pending 207 covers reorder point 34 (5d lead time).
+PH007,MED068,2026-12-18,16.0,0,5,7,15,15,11.56,5.08,11.84,23.4,39.27,30,2026-12-19,False,False,Order 30 units (multiples of pack 15): stock 16 + pending 0 vs reorder point 23 (5d lead time).
+PH007,MED069,2026-12-18,17.0,0,5,7,100,15,5.93,3.64,8.47,14.4,22.64,100,2026-12-27,False,False,Order 100 units (multiples of pack 100): stock 17 + pending 0 vs reorder point 14 (5d lead time).
+PH007,MED070,2026-12-18,25.0,0,5,7,100,15,10.4,13.59,31.66,42.06,55.32,100,2026-12-25,False,False,Order 100 units (multiples of pack 100): stock 25 + pending 0 vs reorder point 42 (5d lead time).
+PH007,MED071,2026-12-18,33.0,0,5,7,30,15,10.53,4.51,10.52,21.05,36.27,30,2026-12-28,False,False,Order 30 units (multiples of pack 30): stock 33 + pending 0 vs reorder point 21 (5d lead time).
+PH007,MED072,2026-12-18,10.0,163,5,7,30,15,17.11,10.6,24.7,41.81,64.38,0,,False,False,No order needed: stock 10 + pending 163 covers reorder point 42 (5d lead time).
+PH007,MED073,2026-12-18,9.0,0,5,7,10,15,0.67,30.98,72.18,72.85,73.8,70,2027-02-17,False,False,Order 70 units (multiples of pack 10): stock 9 + pending 0 vs reorder point 73 (5d lead time).
+PH007,MED074,2026-12-18,9.0,0,5,7,1,15,0.58,15.24,25.14,25.72,26.52,18,2027-03-01,False,False,Order 18 units (multiples of pack 1): stock 9 + pending 0 vs reorder point 26 (5d lead time).
+PH007,MED075,2026-12-18,8.0,0,5,7,1,15,1.41,14.33,23.64,25.05,27.02,20,2027-01-10,False,False,Order 20 units (multiples of pack 1): stock 8 + pending 0 vs reorder point 25 (5d lead time).
+PH007,MED076,2026-12-18,4.0,0,5,7,1,15,0.67,17.93,29.58,30.25,31.19,28,2027-01-11,False,False,Order 28 units (multiples of pack 1): stock 4 + pending 0 vs reorder point 30 (5d lead time).
+PH007,MED077,2026-12-18,3.0,0,5,7,1,15,0.42,19.85,32.76,33.18,33.77,31,2027-01-17,False,False,Order 31 units (multiples of pack 1): stock 3 + pending 0 vs reorder point 33 (5d lead time).
+PH007,MED078,2026-12-18,3.0,0,5,7,1,15,0.91,19.73,32.56,33.46,34.73,32,2026-12-29,False,False,Order 32 units (multiples of pack 1): stock 3 + pending 0 vs reorder point 33 (5d lead time).
+PH007,MED079,2026-12-18,5.0,0,5,7,15,15,1.07,33.68,55.57,56.63,58.13,60,2027-01-05,False,False,Order 60 units (multiples of pack 15): stock 5 + pending 0 vs reorder point 57 (5d lead time).
+PH007,MED080,2026-12-18,5.0,0,5,7,10,15,1.9,19.96,32.93,34.83,37.49,40,2026-12-26,False,False,Order 40 units (multiples of pack 10): stock 5 + pending 0 vs reorder point 35 (5d lead time).
+PH008,MED001,2026-12-18,273.0,0,2,7,15,30,33.51,37.06,61.15,94.66,210.79,0,,False,False,No order needed: stock 273 + pending 0 covers reorder point 95 (2d lead time).
+PH008,MED002,2026-12-18,255.0,0,2,7,15,30,20.79,15.68,25.87,46.66,119.4,0,,False,False,No order needed: stock 255 + pending 0 covers reorder point 47 (2d lead time).
+PH008,MED003,2026-12-18,190.0,0,2,7,15,30,29.28,15.28,25.22,54.49,158.03,0,,False,False,No order needed: stock 190 + pending 0 covers reorder point 54 (2d lead time).
+PH008,MED004,2026-12-18,75.0,0,2,7,15,30,27.36,14.87,24.53,51.88,147.79,75,2026-12-21,False,False,Order 75 units (multiples of pack 15): stock 75 + pending 0 vs reorder point 52 (2d lead time).
+PH008,MED005,2026-12-18,222.0,0,2,7,15,30,29.09,14.72,24.29,53.38,155.02,0,,False,False,No order needed: stock 222 + pending 0 covers reorder point 53 (2d lead time).
+PH008,MED006,2026-12-18,205.0,0,2,7,20,30,16.9,10.45,17.24,34.14,94.4,0,,False,False,No order needed: stock 205 + pending 0 covers reorder point 34 (2d lead time).
+PH008,MED007,2026-12-18,79.0,670,2,7,20,30,39.5,20.68,34.12,73.62,211.49,0,,False,False,No order needed: stock 79 + pending 670 covers reorder point 74 (2d lead time).
+PH008,MED008,2026-12-18,126.0,0,2,7,15,30,36.86,19.16,31.62,68.48,197.63,75,2026-12-22,False,False,Order 75 units (multiples of pack 15): stock 126 + pending 0 vs reorder point 68 (2d lead time).
+PH008,MED009,2026-12-18,133.0,0,2,7,10,30,32.32,16.91,27.9,60.22,173.02,50,2026-12-24,False,False,Order 50 units (multiples of pack 10): stock 133 + pending 0 vs reorder point 60 (2d lead time).
+PH008,MED010,2026-12-18,41.0,503,2,7,1,30,22.82,13.41,31.24,54.06,135.43,0,,False,False,No order needed: stock 41 + pending 503 covers reorder point 54 (2d lead time).
+PH008,MED011,2026-12-18,298.0,0,2,7,1,30,29.79,16.46,38.34,68.13,173.97,0,,False,False,No order needed: stock 298 + pending 0 covers reorder point 68 (2d lead time).
+PH008,MED012,2026-12-18,238.0,0,2,7,1,30,37.86,22.11,36.48,74.34,205.71,0,,False,False,No order needed: stock 238 + pending 0 covers reorder point 74 (2d lead time).
+PH008,MED013,2026-12-18,346.0,0,2,7,10,30,36.49,20.79,48.45,84.94,210.89,0,,False,False,No order needed: stock 346 + pending 0 covers reorder point 85 (2d lead time).
+PH008,MED014,2026-12-18,203.0,0,2,7,10,30,32.33,17.94,41.8,74.13,188.08,0,,False,False,No order needed: stock 203 + pending 0 covers reorder point 74 (2d lead time).
+PH008,MED015,2026-12-18,106.0,0,2,7,10,30,22.29,13.89,32.36,54.65,133.78,30,2026-12-25,False,False,Order 30 units (multiples of pack 10): stock 106 + pending 0 vs reorder point 55 (2d lead time).
+PH008,MED016,2026-12-18,247.0,0,2,7,5,30,26.84,16.17,37.68,64.51,159.12,0,,False,False,No order needed: stock 247 + pending 0 covers reorder point 65 (2d lead time).
+PH008,MED017,2026-12-18,338.0,0,2,7,5,30,27.52,16.19,37.72,65.24,162.62,0,,False,False,No order needed: stock 338 + pending 0 covers reorder point 65 (2d lead time).
+PH008,MED018,2026-12-18,116.0,0,2,7,10,30,24.64,15.24,35.5,60.14,149.04,40,2026-12-25,False,False,Order 40 units (multiples of pack 10): stock 116 + pending 0 vs reorder point 60 (2d lead time).
+PH008,MED019,2026-12-18,115.0,0,2,7,10,30,19.36,11.91,27.74,47.1,116.03,30,2026-12-27,False,False,Order 30 units (multiples of pack 10): stock 115 + pending 0 vs reorder point 47 (2d lead time).
+PH008,MED020,2026-12-18,287.0,0,2,7,10,30,35.55,31.99,52.79,88.34,212.36,0,,False,False,No order needed: stock 287 + pending 0 covers reorder point 88 (2d lead time).
+PH008,MED021,2026-12-18,163.0,0,2,7,10,30,18.49,12.29,20.27,38.76,105.28,0,,False,False,No order needed: stock 163 + pending 0 covers reorder point 39 (2d lead time).
+PH008,MED022,2026-12-18,38.0,487,2,7,1,30,26.39,38.68,63.83,90.22,181.93,0,,False,False,No order needed: stock 38 + pending 487 covers reorder point 90 (2d lead time).
+PH008,MED023,2026-12-18,46.0,0,2,7,1,30,16.78,11.62,19.17,35.95,95.33,50,2026-12-21,False,False,Order 50 units (multiples of pack 1): stock 46 + pending 0 vs reorder point 36 (2d lead time).
+PH008,MED024,2026-12-18,95.0,0,2,7,20,30,22.22,14.27,23.55,45.77,126.39,40,2026-12-24,False,False,Order 40 units (multiples of pack 20): stock 95 + pending 0 vs reorder point 46 (2d lead time).
+PH008,MED025,2026-12-18,92.0,0,2,7,10,30,27.7,15.14,24.98,52.68,149.03,60,2026-12-22,False,False,Order 60 units (multiples of pack 10): stock 92 + pending 0 vs reorder point 53 (2d lead time).
+PH008,MED026,2026-12-18,251.0,0,2,7,10,30,47.64,57.03,94.1,141.74,308.38,60,2026-12-26,False,False,Order 60 units (multiples of pack 10): stock 251 + pending 0 vs reorder point 142 (2d lead time).
+PH008,MED027,2026-12-18,169.0,0,2,7,10,30,36.0,20.48,33.79,69.79,196.42,30,2026-12-25,False,False,Order 30 units (multiples of pack 10): stock 169 + pending 0 vs reorder point 70 (2d lead time).
+PH008,MED028,2026-12-18,48.0,194,2,7,10,30,29.34,15.62,25.78,55.11,157.54,0,,False,False,No order needed: stock 48 + pending 194 covers reorder point 55 (2d lead time).
+PH008,MED029,2026-12-18,42.0,319,2,7,10,30,43.5,25.29,41.73,85.23,238.99,0,,False,False,No order needed: stock 42 + pending 319 covers reorder point 85 (2d lead time).
+PH008,MED030,2026-12-18,2234.0,0,2,7,10,30,36.97,22.66,37.38,74.35,203.7,0,,False,False,No order needed: stock 2234 + pending 0 covers reorder point 74 (2d lead time).
+PH008,MED031,2026-12-18,110.0,0,2,7,10,30,36.91,69.74,115.08,151.99,283.24,180,2026-12-21,False,False,Order 180 units (multiples of pack 10): stock 110 + pending 0 vs reorder point 152 (2d lead time).
+PH008,MED032,2026-12-18,296.0,0,2,7,10,30,43.94,26.71,44.07,88.01,241.88,0,,False,False,No order needed: stock 296 + pending 0 covers reorder point 88 (2d lead time).
+PH008,MED033,2026-12-18,47.0,308,2,7,10,30,48.26,40.05,66.08,114.34,284.78,0,,False,False,No order needed: stock 47 + pending 308 covers reorder point 114 (2d lead time).
+PH008,MED034,2026-12-18,161.0,0,2,7,1,30,36.43,18.97,31.3,67.73,196.17,36,2026-12-24,False,False,Order 36 units (multiples of pack 1): stock 161 + pending 0 vs reorder point 68 (2d lead time).
+PH008,MED035,2026-12-18,202.0,0,2,7,1,30,36.54,21.23,35.03,71.57,200.66,0,,False,False,No order needed: stock 202 + pending 0 covers reorder point 72 (2d lead time).
+PH008,MED036,2026-12-18,0.0,336,2,7,1,30,27.51,16.69,27.53,55.05,151.17,0,,False,False,No order needed: stock 0 + pending 336 covers reorder point 55 (2d lead time).
+PH008,MED037,2026-12-18,174.0,0,2,7,1,30,33.69,23.35,38.53,72.22,193.47,30,2026-12-26,False,False,Order 30 units (multiples of pack 1): stock 174 + pending 0 vs reorder point 72 (2d lead time).
+PH008,MED038,2026-12-18,3.0,493,2,7,1,30,44.71,26.41,43.57,88.28,246.02,0,,False,False,No order needed: stock 3 + pending 493 covers reorder point 88 (2d lead time).
+PH008,MED039,2026-12-18,131.0,0,2,7,1,30,43.9,29.16,67.93,111.83,267.07,137,2026-12-21,False,False,Order 137 units (multiples of pack 1): stock 131 + pending 0 vs reorder point 112 (2d lead time).
+PH008,MED040,2026-12-18,27.0,650,2,7,1,30,51.37,25.43,59.25,110.62,290.43,0,,False,False,No order needed: stock 27 + pending 650 covers reorder point 111 (2d lead time).
+PH008,MED041,2026-12-18,51.0,0,2,7,30,30,24.6,14.99,34.93,59.53,146.38,120,2026-12-20,False,False,Order 120 units (multiples of pack 30): stock 51 + pending 0 vs reorder point 60 (2d lead time).
+PH008,MED042,2026-12-18,128.0,0,2,7,20,30,29.11,24.83,57.85,86.96,189.53,80,2026-12-24,False,False,Order 80 units (multiples of pack 20): stock 128 + pending 0 vs reorder point 87 (2d lead time).
+PH008,MED043,2026-12-18,49.0,180,2,7,20,30,19.42,10.45,24.36,43.78,111.37,0,,False,False,No order needed: stock 49 + pending 180 covers reorder point 44 (2d lead time).
+PH008,MED044,2026-12-18,117.0,0,2,7,15,30,28.6,19.16,44.64,73.24,173.93,60,2026-12-24,False,False,Order 60 units (multiples of pack 15): stock 117 + pending 0 vs reorder point 73 (2d lead time).
+PH008,MED045,2026-12-18,53.0,170,2,7,15,30,23.95,11.55,26.92,50.87,135.41,0,,False,False,No order needed: stock 53 + pending 170 covers reorder point 51 (2d lead time).
+PH008,MED046,2026-12-18,178.0,0,2,7,15,30,29.8,18.7,43.57,73.37,180.27,30,2026-12-27,False,False,Order 30 units (multiples of pack 15): stock 178 + pending 0 vs reorder point 73 (2d lead time).
+PH008,MED047,2026-12-18,187.0,0,2,7,15,30,27.07,13.01,30.32,57.39,152.31,0,,False,False,No order needed: stock 187 + pending 0 covers reorder point 57 (2d lead time).
+PH008,MED048,2026-12-18,10.0,451,2,7,15,30,28.74,15.87,36.98,65.72,165.7,0,,False,False,No order needed: stock 10 + pending 451 covers reorder point 66 (2d lead time).
+PH008,MED049,2026-12-18,178.0,0,2,7,10,30,33.09,17.34,40.4,73.49,188.42,30,2026-12-26,False,False,Order 30 units (multiples of pack 10): stock 178 + pending 0 vs reorder point 73 (2d lead time).
+PH008,MED050,2026-12-18,229.0,0,2,7,10,30,28.91,26.65,62.08,91.0,193.51,0,,False,False,No order needed: stock 229 + pending 0 covers reorder point 91 (2d lead time).
+PH008,MED051,2026-12-18,61.0,0,2,7,15,30,26.23,35.84,59.13,85.36,176.73,120,2026-12-20,False,False,Order 120 units (multiples of pack 15): stock 61 + pending 0 vs reorder point 85 (2d lead time).
+PH008,MED052,2026-12-18,132.0,0,2,7,15,30,23.01,11.87,19.59,42.6,123.82,0,,False,False,No order needed: stock 132 + pending 0 covers reorder point 43 (2d lead time).
+PH008,MED053,2026-12-18,66.0,0,2,7,15,30,23.26,28.02,46.24,69.49,151.15,90,2026-12-21,False,False,Order 90 units (multiples of pack 15): stock 66 + pending 0 vs reorder point 69 (2d lead time).
+PH008,MED054,2026-12-18,152.0,0,2,7,15,30,24.36,11.89,19.63,43.98,128.69,0,,False,False,No order needed: stock 152 + pending 0 covers reorder point 44 (2d lead time).
+PH008,MED055,2026-12-18,72.0,0,2,7,15,30,22.24,30.55,50.4,72.64,150.99,90,2026-12-22,False,False,Order 90 units (multiples of pack 15): stock 72 + pending 0 vs reorder point 73 (2d lead time).
+PH008,MED056,2026-12-18,15.0,599,2,7,15,30,39.29,19.51,32.2,71.48,208.98,0,,False,False,No order needed: stock 15 + pending 599 covers reorder point 71 (2d lead time).
+PH008,MED057,2026-12-18,223.0,0,2,7,15,30,20.57,41.44,68.37,88.95,162.92,0,,False,False,No order needed: stock 223 + pending 0 covers reorder point 89 (2d lead time).
+PH008,MED058,2026-12-18,254.0,0,2,7,14,30,27.24,22.19,51.7,78.94,173.91,0,,False,False,No order needed: stock 254 + pending 0 covers reorder point 79 (2d lead time).
+PH008,MED059,2026-12-18,119.0,0,2,7,14,30,35.07,17.11,39.88,74.95,196.32,84,2026-12-22,False,False,Order 84 units (multiples of pack 14): stock 119 + pending 0 vs reorder point 75 (2d lead time).
+PH008,MED060,2026-12-18,45.0,0,2,7,15,30,15.46,18.32,30.23,45.69,99.84,60,2026-12-21,False,False,Order 60 units (multiples of pack 15): stock 45 + pending 0 vs reorder point 46 (2d lead time).
+PH008,MED061,2026-12-18,219.0,0,2,7,20,30,33.12,43.34,71.51,104.63,221.46,40,2026-12-29,False,False,Order 40 units (multiples of pack 20): stock 219 + pending 0 vs reorder point 105 (2d lead time).
+PH008,MED062,2026-12-18,23.0,0,3,7,1,5,9.5,6.19,14.43,23.93,46.64,24,2026-12-22,False,False,Order 24 units (multiples of pack 1): stock 23 + pending 0 vs reorder point 24 (3d lead time).
+PH008,MED063,2026-12-18,92.0,0,2,7,1,30,12.35,7.07,16.47,28.81,71.95,0,,False,False,No order needed: stock 92 + pending 0 covers reorder point 29 (2d lead time).
+PH008,MED064,2026-12-18,20.0,184,2,7,1,30,13.56,7.64,17.79,31.35,78.86,0,,False,False,No order needed: stock 20 + pending 184 covers reorder point 31 (2d lead time).
+PH008,MED065,2026-12-18,20.0,395,2,7,100,30,12.99,7.84,18.27,31.26,77.43,0,,False,False,No order needed: stock 20 + pending 395 covers reorder point 31 (2d lead time).
+PH008,MED066,2026-12-18,216.0,0,2,7,10,30,17.44,9.94,23.15,40.59,102.03,0,,False,False,No order needed: stock 216 + pending 0 covers reorder point 41 (2d lead time).
+PH008,MED067,2026-12-18,82.0,0,2,7,15,30,14.45,10.91,25.41,39.86,90.83,30,2026-12-27,False,False,Order 30 units (multiples of pack 15): stock 82 + pending 0 vs reorder point 40 (2d lead time).
+PH008,MED068,2026-12-18,148.0,0,2,7,15,30,15.85,9.17,21.37,37.22,93.75,0,,False,False,No order needed: stock 148 + pending 0 covers reorder point 37 (2d lead time).
+PH008,MED069,2026-12-18,92.0,0,2,7,100,30,9.16,5.84,13.61,22.77,55.05,0,,False,False,No order needed: stock 92 + pending 0 covers reorder point 23 (2d lead time).
+PH008,MED070,2026-12-18,45.0,0,2,7,100,30,11.14,6.05,14.1,25.25,64.25,100,2026-12-24,False,False,Order 100 units (multiples of pack 100): stock 45 + pending 0 vs reorder point 25 (2d lead time).
+PH008,MED071,2026-12-18,13.0,137,2,7,30,30,10.71,6.29,14.66,25.38,62.88,0,,False,False,No order needed: stock 13 + pending 137 covers reorder point 25 (2d lead time).
+PH008,MED072,2026-12-18,34.0,0,2,7,30,30,9.15,12.72,29.65,38.8,71.63,60,2026-12-23,False,False,Order 60 units (multiples of pack 30): stock 34 + pending 0 vs reorder point 39 (2d lead time).
+PH008,MED073,2026-12-18,4.0,0,2,7,10,30,0.53,44.18,102.94,103.47,105.32,110,2026-12-31,False,False,Order 110 units (multiples of pack 10): stock 4 + pending 0 vs reorder point 103 (2d lead time).
+PH008,MED074,2026-12-18,3.0,0,2,7,1,30,0.6,31.61,52.16,52.76,54.86,52,2026-12-25,False,False,Order 52 units (multiples of pack 1): stock 3 + pending 0 vs reorder point 53 (2d lead time).
+PH008,MED075,2026-12-18,7.0,0,2,7,1,30,0.49,32.19,53.12,53.6,55.31,49,2027-01-13,False,False,Order 49 units (multiples of pack 1): stock 7 + pending 0 vs reorder point 54 (2d lead time).
+PH008,MED076,2026-12-18,8.0,0,2,7,1,30,0.78,38.89,64.17,64.96,67.7,60,2027-01-05,False,False,Order 60 units (multiples of pack 1): stock 8 + pending 0 vs reorder point 65 (2d lead time).
+PH008,MED077,2026-12-18,5.0,0,2,7,1,30,1.12,35.61,58.75,59.88,63.8,59,2026-12-24,False,False,Order 59 units (multiples of pack 1): stock 5 + pending 0 vs reorder point 60 (2d lead time).
+PH008,MED078,2026-12-18,7.0,0,2,7,1,30,0.84,37.5,61.87,62.71,65.63,59,2027-01-01,False,False,Order 59 units (multiples of pack 1): stock 7 + pending 0 vs reorder point 63 (2d lead time).
+PH008,MED079,2026-12-18,5.0,0,2,7,15,30,1.31,37.51,61.9,63.21,67.79,75,2026-12-23,False,False,Order 75 units (multiples of pack 15): stock 5 + pending 0 vs reorder point 63 (2d lead time).
+PH008,MED080,2026-12-18,8.0,0,2,7,10,30,0.76,30.88,50.95,51.71,54.37,50,2027-01-06,False,False,Order 50 units (multiples of pack 10): stock 8 + pending 0 vs reorder point 52 (2d lead time).

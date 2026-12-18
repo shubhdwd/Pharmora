@@ -1,0 +1,74 @@
+{
+  "dataset_label": "Synthetic Data (8 pharmacies \u00d7 80 medicines \u00d7 18 months)",
+  "as_of_date": "2026-12-18",
+  "seed": 42,
+  "m1_backtest": {
+    "n_folds": 10,
+    "train_cutoff": "2026-09-15",
+    "horizons": {
+      "horizon_7d": {
+        "n_obs": 6385,
+        "xgb_wape": 0.2606,
+        "xgb_mape_floored": 0.3532,
+        "xgb_coverage_p10_p90": 0.7784,
+        "ma_wape": 0.293,
+        "ma_mape_floored": 0.3922,
+        "ma_coverage_p10_p90": 0.6885
+      },
+      "horizon_30d": {
+        "n_obs": 6385,
+        "xgb_wape": 0.1797,
+        "xgb_mape_floored": 0.2204,
+        "xgb_coverage_p10_p90": 0.7583,
+        "ma_wape": 0.2601,
+        "ma_mape_floored": 0.2872,
+        "ma_coverage_p10_p90": 0.5175
+      }
+    }
+  },
+  "m2_shortage_eval": {
+    "threshold": 0.4,
+    "precision": 0.8047,
+    "recall": 0.7764,
+    "f1": 0.7903,
+    "tp": 1368,
+    "fp": 332,
+    "fn": 394,
+    "positive_rate": 0.276
+  },
+  "policy_simulation_12m": {
+    "simulation_days": 365,
+    "sampled_pairs": 120,
+    "scaled_to_pairs": 640,
+    "baseline_static": {
+      "expired_units": 30634.9,
+      "stockout_days": 12677,
+      "avg_stock_value_inr": 3727480.0
+    },
+    "with_pharmora": {
+      "expired_units": 205.7,
+      "stockout_days": 5296,
+      "avg_stock_value_inr": 1185784.0
+    },
+    "units_saved_from_expiry": {
+      "p10": 23734.8,
+      "p50": 30429.2,
+      "p90": 37123.6
+    },
+    "stockout_days_avoided": 7381,
+    "stockout_reduction_pct": 58.2,
+    "waste_reduction_pct": 99.3
+  },
+  "patient_fulfillment": {
+    "simulated_baskets": 300,
+    "basket_size_range": "2-4 medicines",
+    "one_pharmacy_fulfillment_share": 1.0
+  },
+  "charts": [
+    "forecast_band_vs_actual.png",
+    "wape_mape_comparison.png",
+    "shortage_pr_tuning.png",
+    "simulation_waste_stockouts.png",
+    "xgb_feature_importances.png"
+  ]
+}

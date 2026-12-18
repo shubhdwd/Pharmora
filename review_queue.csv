@@ -1,0 +1,9 @@
+id,raw_name,extracted_strength,extracted_form,candidate_medicine_id,score,status,source_file
+REV-189138EB,Dolo 65 tab,,tablet,MED001,77.58,review,billing_a_export.csv
+REV-5B548A5A,Augmentn 625,,,MED013,74.57,reject,billing_a_export.csv
+REV-CCFE954F,MISC SURGICAL ITEM XYZ,,,MED078,29.48,reject,billing_a_export.csv
+REV-2ED66226,BABY DIAPER LARGE PACK,,,MED034,32.95,reject,billing_a_export.csv
+REV-0E0FA243,Telma 4 tab,,tablet,MED047,77.58,review,billing_b_export.csv
+REV-286250D5,Montek tab,,tablet,MED027,86.58,review,billing_b_export.csv
+REV-CBAF3ACC,Hand Sanitizer Generic Lemon,,,MED026,29.56,reject,billing_b_export.csv
+REV-DF6207AE,Thermometer Digital Tip,,,MED044,33.26,reject,billing_b_export.csv

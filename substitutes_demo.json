@@ -1,0 +1,144 @@
+[
+  {
+    "source_medicine_id": "MED013",
+    "source_brand_name": "Augmentin 625 Duo",
+    "restricted_blocked": false,
+    "block_reason": null,
+    "suggested_ids": [
+      "MED014",
+      "MED015"
+    ],
+    "candidates": [
+      {
+        "medicine_id": "MED014",
+        "brand_name": "Moxikind-CV 625",
+        "salt_set": "amoxicillin+clavulanic acid",
+        "strength": "500mg/125mg",
+        "form": "tablet",
+        "pharmacy_id": "PH008",
+        "pharmacy_name": "LifeCare 24x7 Pharmacy",
+        "distance_km": 1.09,
+        "stock_status": "In stock",
+        "confidence": 1.0
+      },
+      {
+        "medicine_id": "MED015",
+        "brand_name": "Clavam 625",
+        "salt_set": "amoxicillin+clavulanic acid",
+        "strength": "500mg/125mg",
+        "form": "tablet",
+        "pharmacy_id": "PH008",
+        "pharmacy_name": "LifeCare 24x7 Pharmacy",
+        "distance_km": 1.09,
+        "stock_status": "In stock",
+        "confidence": 1.0
+      },
+      {
+        "medicine_id": "MED014",
+        "brand_name": "Moxikind-CV 625",
+        "salt_set": "amoxicillin+clavulanic acid",
+        "strength": "500mg/125mg",
+        "form": "tablet",
+        "pharmacy_id": "PH002",
+        "pharmacy_name": "Apollo Care Kalyan West",
+        "distance_km": 1.09,
+        "stock_status": "In stock",
+        "confidence": 0.9948
+      },
+      {
+        "medicine_id": "MED015",
+        "brand_name": "Clavam 625",
+        "salt_set": "amoxicillin+clavulanic acid",
+        "strength": "500mg/125mg",
+        "form": "tablet",
+        "pharmacy_id": "PH002",
+        "pharmacy_name": "Apollo Care Kalyan West",
+        "distance_km": 1.09,
+        "stock_status": "In stock",
+        "confidence": 0.9948
+      },
+      {
+        "medicine_id": "MED014",
+        "brand_name": "Moxikind-CV 625",
+        "salt_set": "amoxicillin+clavulanic acid",
+        "strength": "500mg/125mg",
+        "form": "tablet",
+        "pharmacy_id": "PH001",
+        "pharmacy_name": "Shree Sai Medical & General",
+        "distance_km": 0.0,
+        "stock_status": "In stock",
+        "confidence": 0.9896
+      },
+      {
+        "medicine_id": "MED015",
+        "brand_name": "Clavam 625",
+        "salt_set": "amoxicillin+clavulanic acid",
+        "strength": "500mg/125mg",
+        "form": "tablet",
+        "pharmacy_id": "PH001",
+        "pharmacy_name": "Shree Sai Medical & General",
+        "distance_km": 0.0,
+        "stock_status": "In stock",
+        "confidence": 0.9896
+      },
+      {
+        "medicine_id": "MED014",
+        "brand_name": "Moxikind-CV 625",
+        "salt_set": "amoxicillin+clavulanic acid",
+        "strength": "500mg/125mg",
+        "form": "tablet",
+        "pharmacy_id": "PH005",
+        "pharmacy_name": "Noble Pharmacy Shivaji Chowk",
+        "distance_km": 0.19,
+        "stock_status": "In stock",
+        "confidence": 0.9828
+      },
+      {
+        "medicine_id": "MED015",
+        "brand_name": "Clavam 625",
+        "salt_set": "amoxicillin+clavulanic acid",
+        "strength": "500mg/125mg",
+        "form": "tablet",
+        "pharmacy_id": "PH005",
+        "pharmacy_name": "Noble Pharmacy Shivaji Chowk",
+        "distance_km": 0.19,
+        "stock_status": "In stock",
+        "confidence": 0.9828
+      },
+      {
+        "medicine_id": "MED014",
+        "brand_name": "Moxikind-CV 625",
+        "salt_set": "amoxicillin+clavulanic acid",
+        "strength": "500mg/125mg",
+        "form": "tablet",
+        "pharmacy_id": "PH003",
+        "pharmacy_name": "MedPlus Khadakpada",
+        "distance_km": 1.95,
+        "stock_status": "In stock",
+        "confidence": 0.9642
+      },
+      {
+        "medicine_id": "MED015",
+        "brand_name": "Clavam 625",
+        "salt_set": "amoxicillin+clavulanic acid",
+        "strength": "500mg/125mg",
+        "form": "tablet",
+        "pharmacy_id": "PH003",
+        "pharmacy_name": "MedPlus Khadakpada",
+        "distance_km": 1.95,
+        "stock_status": "In stock",
+        "confidence": 0.9642
+      }
+    ],
+    "label": "confirm with pharmacist"
+  },
+  {
+    "source_medicine_id": "MED069",
+    "source_brand_name": "Thyronorm 50",
+    "restricted_blocked": true,
+    "block_reason": "restricted_substitution_no_auto_substitute",
+    "suggested_ids": [],
+    "candidates": [],
+    "label": "confirm with pharmacist"
+  }
+]

@@ -1,0 +1,15 @@
+id,pharmacy_id,medicine_id,supplier_name,lead_time_days,moq,review_period_days
+SUP001,PH001,,Metro Pharma Distributors,4,20,7
+SUP002,PH002,,Kalyan Medico Agency,3,25,7
+SUP003,PH003,,Thane Healthcare Supply,5,15,7
+SUP004,PH004,,Om Sai Wholesalers,4,15,7
+SUP005,PH005,,Metro Pharma Distributors,3,20,7
+SUP006,PH006,,Bhiwandi Pharma Hub,6,10,7
+SUP007,PH007,,Sahyadri Generic Dist.,5,15,7
+SUP008,PH008,,Apollo Central Depot,2,30,7
+SUP101,PH001,MED062,ColdChain BioCare,5,5,7
+SUP102,PH001,MED013,DirectRx Antibiotics,5,20,7
+SUP103,PH002,MED064,ColdChain BioCare,4,4,7
+SUP104,PH003,MED069,ThyroCare Wholesale,4,10,7
+SUP105,PH005,MED001,FastMove Pharma,2,30,7
+SUP106,PH008,MED062,ColdChain BioCare,3,5,7

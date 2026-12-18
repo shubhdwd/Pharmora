@@ -1,0 +1,35 @@
+[
+  {
+    "listing_pharmacy_id": "PH002",
+    "target_pharmacy_id": "PH003",
+    "medicine_id": "MED013",
+    "batch_no": "EXP-SURP-01",
+    "listed_qty": 350,
+    "needed_qty": 1.0,
+    "shortage_severity": "High",
+    "distance_km": 0.86,
+    "match_score": 1.609
+  },
+  {
+    "listing_pharmacy_id": "PH002",
+    "target_pharmacy_id": "PH001",
+    "medicine_id": "MED013",
+    "batch_no": "EXP-SURP-01",
+    "listed_qty": 350,
+    "needed_qty": 83.2,
+    "shortage_severity": "High",
+    "distance_km": 1.09,
+    "match_score": 1.435
+  },
+  {
+    "listing_pharmacy_id": "PH002",
+    "target_pharmacy_id": "PH004",
+    "medicine_id": "MED013",
+    "batch_no": "EXP-SURP-01",
+    "listed_qty": 350,
+    "needed_qty": 1.0,
+    "shortage_severity": "Medium",
+    "distance_km": 2.1,
+    "match_score": 0.6459
+  }
+]

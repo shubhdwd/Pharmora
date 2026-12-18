@@ -1,0 +1,101 @@
+{
+  "as_of_date": "2026-12-18",
+  "seed": 42,
+  "cold_start_pair": {
+    "pharmacy_id": "PH007",
+    "medicine_id": "MED046",
+    "history_days": 18
+  },
+  "mid_history_pair": {
+    "pharmacy_id": "PH006",
+    "medicine_id": "MED053",
+    "history_days": 62
+  },
+  "planted_shortages": [
+    {
+      "pharmacy_id": "PH001",
+      "medicine_id": "MED013",
+      "expected_severity": "High"
+    },
+    {
+      "pharmacy_id": "PH001",
+      "medicine_id": "MED062",
+      "expected_severity": "High"
+    },
+    {
+      "pharmacy_id": "PH005",
+      "medicine_id": "MED001",
+      "expected_severity": "High"
+    }
+  ],
+  "planted_expiry_batches": [
+    {
+      "pharmacy_id": "PH002",
+      "medicine_id": "MED013",
+      "batch_no": "EXP-SURP-01",
+      "qty": 950,
+      "days_left": 28,
+      "bucket": "15_to_45_days"
+    },
+    {
+      "pharmacy_id": "PH003",
+      "medicine_id": "MED026",
+      "batch_no": "EXP-URG-02",
+      "qty": 320,
+      "days_left": 11,
+      "bucket": "lt_15_days"
+    },
+    {
+      "pharmacy_id": "PH004",
+      "medicine_id": "MED054",
+      "batch_no": "EXP-PUSH-03",
+      "qty": 900,
+      "days_left": 62,
+      "bucket": "45_to_90_days"
+    },
+    {
+      "pharmacy_id": "PH008",
+      "medicine_id": "MED030",
+      "batch_no": "EXP-PUSH-04",
+      "qty": 2200,
+      "days_left": 78,
+      "bucket": "45_to_90_days"
+    }
+  ],
+  "planted_demand_surge": {
+    "pharmacy_id": "PH001",
+    "medicine_id": "MED010",
+    "area_cell": "CELL_A",
+    "brand_name": "Electral ORS",
+    "surge_days": 10,
+    "multiplier": 2.6
+  },
+  "surplus_to_shortage_pair": {
+    "listing_pharmacy_id": "PH002",
+    "target_pharmacy_id": "PH001",
+    "medicine_id": "MED013",
+    "batch_no": "EXP-SURP-01",
+    "listed_qty": 350,
+    "distance_km": 1.09
+  },
+  "demo_prescription": {
+    "source_pharmacy_id": "PH001",
+    "items": [
+      {
+        "medicine_id": "MED013",
+        "brand_name": "Augmentin 625 Duo",
+        "expected_behavior": "returns_same_salt_substitutes",
+        "expected_substitutes": [
+          "MED014",
+          "MED015"
+        ]
+      },
+      {
+        "medicine_id": "MED069",
+        "brand_name": "Thyronorm 50",
+        "expected_behavior": "restricted_zero_substitutes",
+        "expected_substitutes": []
+      }
+    ]
+  }
+}

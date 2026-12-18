@@ -1,0 +1,82 @@
+[
+  {
+    "id": "REV-189138EB",
+    "raw_name": "Dolo 65 tab",
+    "extracted_strength": null,
+    "extracted_form": "tablet",
+    "candidate_medicine_id": "MED001",
+    "score": 77.58,
+    "status": "review",
+    "source_file": "billing_a_export.csv"
+  },
+  {
+    "id": "REV-5B548A5A",
+    "raw_name": "Augmentn 625",
+    "extracted_strength": null,
+    "extracted_form": null,
+    "candidate_medicine_id": "MED013",
+    "score": 74.57,
+    "status": "reject",
+    "source_file": "billing_a_export.csv"
+  },
+  {
+    "id": "REV-CCFE954F",
+    "raw_name": "MISC SURGICAL ITEM XYZ",
+    "extracted_strength": null,
+    "extracted_form": null,
+    "candidate_medicine_id": "MED078",
+    "score": 29.48,
+    "status": "reject",
+    "source_file": "billing_a_export.csv"
+  },
+  {
+    "id": "REV-2ED66226",
+    "raw_name": "BABY DIAPER LARGE PACK",
+    "extracted_strength": null,
+    "extracted_form": null,
+    "candidate_medicine_id": "MED034",
+    "score": 32.95,
+    "status": "reject",
+    "source_file": "billing_a_export.csv"
+  },
+  {
+    "id": "REV-0E0FA243",
+    "raw_name": "Telma 4 tab",
+    "extracted_strength": null,
+    "extracted_form": "tablet",
+    "candidate_medicine_id": "MED047",
+    "score": 77.58,
+    "status": "review",
+    "source_file": "billing_b_export.csv"
+  },
+  {
+    "id": "REV-286250D5",
+    "raw_name": "Montek tab",
+    "extracted_strength": null,
+    "extracted_form": "tablet",
+    "candidate_medicine_id": "MED027",
+    "score": 86.58,
+    "status": "review",
+    "source_file": "billing_b_export.csv"
+  },
+  {
+    "id": "REV-CBAF3ACC",
+    "raw_name": "Hand Sanitizer Generic Lemon",
+    "extracted_strength": null,
+    "extracted_form": null,
+    "candidate_medicine_id": "MED026",
+    "score": 29.56,
+    "status": "reject",
+    "source_file": "billing_b_export.csv"
+  },
+  {
+    "id": "REV-DF6207AE",
+    "raw_name": "Thermometer Digital Tip",
+    "extracted_strength": null,
+    "extracted_form": null,
+    "candidate_medicine_id": "MED044",
+    "score": 33.26,
+    "status": "reject",
+    "source_file": "billing_b_export.csv"
+  }
+]
