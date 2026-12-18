@@ -1,0 +1,68 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORT — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORT MUST NEVER BE DELETED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss';
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+/* Shared components and services live in /shared at the project root */
+@source "../shared";
+
+@theme {
+  --font-sans: 'Noto Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+
+  /* Surfaces */
+  --color-canvas: #f6f8f7;
+  --color-surface: #ffffff;
+  --color-soft: #eef2f1;
+  --color-line: #dfe6e4;
+
+  /* Text */
+  --color-ink: #13201e;
+  --color-muted: #55635f;
+  --color-faint: #7b8884;
+
+  /* Brand — calm teal */
+  --color-primary: #0f766e;
+  --color-primary-strong: #0b5e57;
+  --color-primary-soft: #e3f3f1;
+
+  /* Availability status (always paired with text + icon) */
+  --color-ok: #15803d;
+  --color-ok-soft: #e6f4ea;
+  --color-low: #b45309;
+  --color-low-soft: #fdf1e1;
+  --color-out: #b91c1c;
+  --color-out-soft: #fbe9e9;
+
+  /* Emergency mode */
+  --color-alert: #c2410c;
+  --color-alert-soft: #fff1e8;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

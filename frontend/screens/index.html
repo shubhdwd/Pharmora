@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <title>Pharmora — Screen Gallery (Design Review)</title>
+    <style>
+      :root {
+        --canvas: #f6f8f7;
+        --surface: #ffffff;
+        --soft: #eef2f1;
+        --line: #dfe6e4;
+        --ink: #13201e;
+        --muted: #55635f;
+        --primary: #0f766e;
+        --primary-strong: #0b5e57;
+        --primary-soft: #e3f3f1;
+        --pharmacy: #0b2e3b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100vh;
+        width: 100%;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: var(--ink);
+        background: var(--canvas);
+      }
+      .page {
+        display: flex;
+        min-height: 100vh;
+        width: 100%;
+        flex-direction: column;
+      }
+      .topbar {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+        padding: 16px 32px;
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .brand p {
+        margin: 2px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      main {
+        flex: 1;
+        width: 100%;
+        padding: 28px 32px 48px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .app-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        padding: 24px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .app-card:hover {
+        border-color: var(--primary);
+      }
+      .app-card.pharmacy {
+        background: var(--pharmacy);
+        border-color: var(--pharmacy);
+        color: #ffffff;
+      }
+      .app-card h2 {
+        margin: 0 0 6px;
+        font-size: 20px;
+      }
+      .app-card p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .app-card.pharmacy p {
+        color: #cbd5e1;
+      }
+      .section {
+        margin-top: 28px;
+      }
+      .section h3 {
+        margin: 0 0 12px;
+        font-size: 16px;
+      }
+      .screen-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .screen-link {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        padding: 14px 16px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .screen-link:hover {
+        background: var(--soft);
+        border-color: var(--primary);
+      }
+      .screen-link strong {
+        font-size: 14px;
+      }
+      .screen-link span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      @media (max-width: 768px) {
+        .topbar,
+        main {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Pharmora — Screen Gallery</h1>
+          <p>Design review index (individual screens &amp; prototypes)</p>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero-grid" aria-label="Full prototypes">
+          <a class="app-card" href="/pages/medifind/">
+            <div>
+              <h2>Pharmora (Prototype)</h2>
+              <p>Patient experience prototype</p>
+            </div>
+          </a>
+
+          <a class="app-card pharmacy" href="/pages/medifind-pharmacy/">
+            <div>
+              <h2>Pharmora Pharmacy (Prototype)</h2>
+              <p>Pharmacy dashboard prototype</p>
+            </div>
+          </a>
+        </section>
+
+        <section class="section" aria-labelledby="patient-screens">
+          <h3 id="patient-screens">Patient App Screens</h3>
+          <div class="screen-grid">
+            <a class="screen-link" href="/pages/home/"><strong>Home</strong><span>Medicine &amp; critical search</span></a>
+            <a class="screen-link" href="/pages/location/"><strong>Location</strong><span>Select area or GPS</span></a>
+            <a class="screen-link" href="/pages/prescription/"><strong>Prescription</strong><span>Upload PDF, QR, or Rx ID</span></a>
+            <a class="screen-link" href="/pages/results/"><strong>Results</strong><span>List &amp; live pharmacy map</span></a>
+            <a class="screen-link" href="/pages/pharmacy-detail/"><strong>Pharmacy Detail</strong><span>Stock status &amp; timings</span></a>
+            <a class="screen-link" href="/pages/best-pharmacy/"><strong>Best Pharmacy</strong><span>Multi-medicine match</span></a>
+            <a class="screen-link" href="/pages/substitutes/"><strong>Substitutes</strong><span>Salt-equivalent options</span></a>
+            <a class="screen-link" href="/pages/reserve/"><strong>Reserve</strong><span>Hold medicines for pickup</span></a>
+            <a class="screen-link" href="/pages/reservations/"><strong>Reservations</strong><span>Patient pickup holds</span></a>
+            <a class="screen-link" href="/pages/alerts-2/"><strong>Alerts</strong><span>Back-in-stock watches</span></a>
+            <a class="screen-link" href="/pages/profile/"><strong>Profile</strong><span>Addresses, language &amp; history</span></a>
+            <a class="screen-link" href="/pages/emergency/"><strong>Emergency</strong><span>24×7 critical medicine locator</span></a>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="pharmacy-screens">
+          <h3 id="pharmacy-screens">Pharmacy Portal Screens</h3>
+          <div class="screen-grid">
+            <a class="screen-link" href="/pages/login/"><strong>Login</strong><span>OTP pharmacy sign-in</span></a>
+            <a class="screen-link" href="/pages/onboarding/"><strong>Onboarding</strong><span>Billing software &amp; sync setup</span></a>
+            <a class="screen-link" href="/pages/overview/"><strong>Overview</strong><span>Daily summary &amp; KPIs</span></a>
+            <a class="screen-link" href="/pages/inventory/"><strong>Inventory</strong><span>Stock, CSV, forecast &amp; reorder</span></a>
+            <a class="screen-link" href="/pages/alerts/"><strong>Alerts</strong><span>Shortage &amp; expiry warnings</span></a>
+            <a class="screen-link" href="/pages/reservations-2/"><strong>Reservations</strong><span>Incoming patient holds</span></a>
+            <a class="screen-link" href="/pages/area-map/"><strong>Area &amp; Demand</strong><span>Heat map &amp; local shortages</span></a>
+            <a class="screen-link" href="/pages/settings/"><strong>Settings &amp; Sync</strong><span>Shop profile &amp; billing sync</span></a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
