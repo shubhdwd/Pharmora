@@ -32,11 +32,17 @@ export default function Login(props: Props) {
 
   const submitOtp = async (e: React.FormEvent) => {
     e.preventDefault()
+    setError('')
     setBusy(true)
-    const { ok } = await verifyOtp(trimmedEmail, otp)
-    setBusy(false)
-    if (!ok) return setError('That code is not right. Use 123456 for this demo.')
-    onSignedIn?.(getSession()?.onboarded ?? false)
+    try {
+      const { ok, error: msg } = await verifyOtp(trimmedEmail, otp) as { ok: boolean; error?: string }
+      setBusy(false)
+      if (!ok) return setError(msg || 'Invalid or expired OTP code.')
+      onSignedIn?.(getSession()?.onboarded ?? false)
+    } catch (err) {
+      setBusy(false)
+      setError(err instanceof Error ? err.message : 'Login failed.')
+    }
   }
 
   return (
@@ -210,7 +216,7 @@ export default function Login(props: Props) {
 
 export const args = {
   step: 'email',
-  email: 'rajesh@shreemedico.in',
+  email: '',
   error: false,
 }
 

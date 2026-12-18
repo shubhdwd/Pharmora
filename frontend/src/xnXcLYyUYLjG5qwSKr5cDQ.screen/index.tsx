@@ -231,13 +231,26 @@ function Heading({ title, body }: { title: string; body: string }) {
 
 function FirstSync({ onDone }: { onDone?: () => void }) {
   const [pct, setPct] = useState(0)
+  const [summary, setSummary] = useState(FIRST_SYNC_SUMMARY)
   useEffect(() => {
-    const t = setInterval(() => setPct((p) => (p >= 100 ? 100 : p + 4)), 90)
+    const t = setInterval(() => setPct((p) => (p >= 100 ? 100 : p + 8)), 80)
+    import('../shared/pharmacy/services/api')
+      .then((m) => Promise.all([m.getInventory().catch(() => []), m.getSyncPage().catch(() => null)]))
+      .then(([inv, syncPage]) => {
+        const meds = inv.length
+        const batches = inv.reduce((sum, r) => sum + r.batches.length, 0)
+        const needReview = syncPage ? syncPage.matches.filter((m) => m.status === 'pending').length : 0
+        const autoMatched = syncPage ? syncPage.matches.filter((m) => m.status === 'confirmed').length : meds
+        if (meds > 0 || syncPage) {
+          setSummary({ medicines: meds, batches, autoMatched, needReview })
+        }
+      })
+      .catch(() => {})
     return () => clearInterval(t)
   }, [])
   const done = pct >= 100
   const stage = pct < 35 ? 'Reading your export…' : pct < 70 ? 'Matching medicine names…' : pct < 100 ? 'Building forecasts…' : 'Done'
-  const s = FIRST_SYNC_SUMMARY
+  const s = summary
   return (
     <section aria-live="polite">
       <h1 className="text-xl font-semibold tracking-tight">{done ? 'Your first sync is done' : 'Running your first sync'}</h1>

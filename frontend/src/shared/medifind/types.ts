@@ -85,8 +85,8 @@ export interface Alert {
   medicineName: string
   radiusKm: number
   createdAt: string
-  /** Mock: set when the medicine has come back in stock nearby. */
-  triggered?: { pharmacyId: string; at: string }
+  /** Set when the medicine has come back in stock nearby. */
+  triggered?: { pharmacyId: string; at: string; notificationId?: string; isRead?: boolean }
 }
 
 export interface Feedback {

@@ -4,7 +4,7 @@ import { ArrowDownLeft, ArrowUpRight, Check, HandHeart, MapPin, Plus, Trash2, X 
 import { Shell } from '../shared/pharmacy/components/Shell'
 import { Button, Card, CardHeader, Chip, EmptyState, ErrorState, Field, Modal, PageHeader, SkeletonRows, cn, fmtDate, fmtNum, fmtRs, inputCls, timeAgo } from '../shared/pharmacy/components/ui'
 import type { Navigate } from '../shared/pharmacy/nav'
-import { createListing, currentBatches, getSurplus, MEDICINES, removeListing, requestListing, respondRequest } from '../shared/pharmacy/services/api'
+import { createListing, currentBatches, getSurplus, getSurplusMatches, MEDICINES, removeListing, requestListing, respondRequest, type SurplusShortageMatch } from '../shared/pharmacy/services/api'
 import { usePharmacyStore } from '../shared/pharmacy/store'
 import type { RequestStatus } from '../shared/pharmacy/types'
 import { useAsync } from '../shared/pharmacy/useAsync'
@@ -19,6 +19,7 @@ export default function SurplusRequests(props: Props) {
   const [listing, setListing] = useState<null | { medicineId: string }>(null)
   const [requesting, setRequesting] = useState<null | { id: string; max: number; name: string }>(null)
   const [reqQty, setReqQty] = useState('')
+  const [matchModal, setMatchModal] = useState<null | { name: string; matches: SurplusShortageMatch[] }>(null)
 
   const respond = async (id: string, s: RequestStatus, msg: string) => {
     await respondRequest(id, s)
@@ -90,6 +91,15 @@ export default function SurplusRequests(props: Props) {
                           <p className="text-[15px] font-medium">{l.medicine.brand} <span className="font-normal text-muted">{l.medicine.strength}</span></p>
                           <p className="mt-0.5 text-sm text-muted tabular">{fmtNum(l.quantity)} units · batch {l.batchNo} · expires {fmtDate(l.expiry)} · listed {timeAgo(l.createdAt)}</p>
                         </div>
+                        <Button
+                          size="sm"
+                          onClick={async () => {
+                            const matches = await getSurplusMatches(l.id).catch(() => [])
+                            setMatchModal({ name: l.medicine.brand, matches })
+                          }}
+                        >
+                          Shortage matches
+                        </Button>
                         <button type="button" aria-label={`Remove listing for ${l.medicine.brand}`} onClick={async () => { await removeListing(l.id); bump(); notify('Listing removed') }} className="rounded-lg p-2 text-muted hover:bg-bg hover:text-danger">
                           <Trash2 className="size-4" aria-hidden />
                         </button>
@@ -119,8 +129,11 @@ export default function SurplusRequests(props: Props) {
                             <Button size="sm" icon={X} onClick={() => respond(r.id, 'declined', 'Request declined')}>Decline</Button>
                           </>
                         )}
-                        {r.status === 'accepted' && (
+                        {r.direction === 'received' && r.status === 'accepted' && (
                           <Button size="sm" onClick={() => respond(r.id, 'handed_over', 'Marked as handed over')}>Mark handed over</Button>
+                        )}
+                        {r.direction === 'sent' && (r.status === 'requested' || r.status === 'accepted') && (
+                          <Button size="sm" icon={X} onClick={() => respond(r.id, 'cancelled', 'Request cancelled')}>Cancel</Button>
                         )}
                       </div>
                     </li>
@@ -184,6 +197,29 @@ export default function SurplusRequests(props: Props) {
           <input id="req-qty" type="number" min={1} max={requesting?.max} value={reqQty} onChange={(e) => setReqQty(e.target.value)} className={inputCls} />
         </Field>
       </Modal>
+
+      <Modal
+        open={!!matchModal}
+        onClose={() => setMatchModal(null)}
+        title={`Nearby shortage matches · ${matchModal?.name ?? ''}`}
+        footer={<Button onClick={() => setMatchModal(null)}>Close</Button>}
+      >
+        {matchModal && matchModal.matches.length === 0 ? (
+          <p className="text-sm text-muted">No pharmacies within 5 km currently have an open shortage alert for this medicine.</p>
+        ) : (
+          <ul className="divide-y divide-border">
+            {matchModal?.matches.map((m) => (
+              <li key={m.pharmacy_id} className="flex items-start justify-between gap-3 py-3">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-text">{m.pharmacy_name}</p>
+                  <p className="text-xs text-muted">{m.distance_km ?? 0} km away · {m.reason}</p>
+                </div>
+                <Chip tone={m.shortage_risk === 'high' ? 'danger' : 'warning'}>{m.shortage_risk} risk</Chip>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Modal>
     </Shell>
   )
 }
@@ -202,6 +238,7 @@ function RequestChip({ status }: { status: RequestStatus }) {
   if (status === 'requested') return <Chip tone="info">Waiting</Chip>
   if (status === 'accepted') return <Chip tone="primary" icon={Check}>Accepted</Chip>
   if (status === 'declined') return <Chip tone="neutral" icon={X}>Declined</Chip>
+  if (status === 'cancelled') return <Chip tone="neutral" icon={X}>Cancelled</Chip>
   return <Chip tone="success" icon={HandHeart}>Handed over</Chip>
 }
 

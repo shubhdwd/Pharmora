@@ -18,7 +18,41 @@ export const SELF: Pharmacy = {
 
 /** 11 nearby pharmacies — the same records the patient app lists. */
 export const NEARBY: Pharmacy[] = PHARMACIES.slice(0, 11)
-export const pharmacyById = (id: string) => (id === SELF.id ? SELF : PHARMACIES.find((p) => p.id === id)!)
+export const pharmacyById = (id: string): Pharmacy =>
+  (id === SELF.id ? SELF : PHARMACIES.find((p) => p.id === id)) ?? {
+    id,
+    name: 'Partner Pharmacy',
+    address: 'Kalyan Region',
+    area: 'Kalyan West',
+    lat: 19.2403,
+    lng: 73.1305,
+    phone: '+91 98200 00000',
+    opensAt: '08:30',
+    closesAt: '22:30',
+  }
+
+export function upsertPharmacySelfCache(patch: Partial<Pharmacy>) {
+  Object.assign(SELF, patch)
+}
+
+export function upsertNearbyPharmaciesCache(items: Pharmacy[]) {
+  for (const item of items) {
+    const idx = NEARBY.findIndex((p) => p.id === item.id)
+    if (idx >= 0) NEARBY[idx] = { ...NEARBY[idx], ...item }
+    else NEARBY.push(item)
+    const pIdx = PHARMACIES.findIndex((p) => p.id === item.id)
+    if (pIdx >= 0) PHARMACIES[pIdx] = { ...PHARMACIES[pIdx], ...item }
+    else PHARMACIES.push(item)
+  }
+}
+
+export function upsertSuppliersCache(items: Supplier[]) {
+  for (const item of items) {
+    const idx = SUPPLIERS.findIndex((s) => s.id === item.id)
+    if (idx >= 0) SUPPLIERS[idx] = { ...SUPPLIERS[idx], ...item }
+    else SUPPLIERS.push(item)
+  }
+}
 
 export const SUPPLIERS: Supplier[] = [
   { id: 'sup-1', name: 'Kalyan Pharma Distributors', leadDays: 2, phone: '+91 98200 44101' },
@@ -26,7 +60,7 @@ export const SUPPLIERS: Supplier[] = [
   { id: 'sup-3', name: 'Thane District Distributors', leadDays: 5, phone: '+91 98200 44103' },
   { id: 'sup-4', name: 'Bhiwandi Health Supply', leadDays: 4, phone: '+91 98200 44104' },
 ]
-export const supplierById = (id: string) => SUPPLIERS.find((s) => s.id === id)!
+export const supplierById = (id: string): Supplier => SUPPLIERS.find((s) => s.id === id) ?? SUPPLIERS[0]
 
 const SUPPLIER_OVERRIDE: Record<string, string> = { m01: 'sup-3', m14: 'sup-4', m22: 'sup-3', m12: 'sup-4', m26: 'sup-4' }
 export const supplierFor = (medicineId: string) =>

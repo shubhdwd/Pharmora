@@ -1,6 +1,7 @@
-﻿.env
 .venv/
+.env
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
-_tmp_*.py
+*.db
+*.sqlite3

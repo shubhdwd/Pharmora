@@ -1,9 +1,11 @@
-
 from dataclasses import dataclass
-from rapidfuzz import fuzz, process
-from sqlalchemy.orm import Session
-from app.models.entities import MedicineMaster, MedicineAlias
-from app.utils.normalize import normalize_text, normalize_salt, extract_strength, extract_form
+import re
+from rapidfuzz import fuzz
+from sqlalchemy.orm import Session, joinedload
+
+from app.models.entities import MedicineAlias, MedicineMaster
+from app.utils.normalize import extract_form, extract_strength, normalize_salt, normalize_text
+
 
 @dataclass
 class MatchResult:
@@ -11,6 +13,7 @@ class MatchResult:
     medicine: MedicineMaster | None
     score: float
     candidates: list[dict]
+
 
 def _candidate_dict(m: MedicineMaster, score: float) -> dict:
     return {
@@ -24,7 +27,26 @@ def _candidate_dict(m: MedicineMaster, score: float) -> dict:
         "score": round(score, 2),
     }
 
-def match_medicine(db: Session, raw_name: str, salt: str | None = None, strength: str | None = None, form: str | None = None, limit: int = 5) -> MatchResult:
+
+def _compact_strength(s: str | None) -> str:
+    return (s or "").lower().replace(" ", "")
+
+
+def _leading_number(s: str | None) -> str | None:
+    if not s:
+        return None
+    m = re.match(r"^\s*(\d+(?:\.\d+)?)", s)
+    return m.group(1) if m else None
+
+
+def match_medicine(
+    db: Session,
+    raw_name: str,
+    salt: str | None = None,
+    strength: str | None = None,
+    form: str | None = None,
+    limit: int = 5,
+) -> MatchResult:
     norm = normalize_text(raw_name)
     if not norm:
         return MatchResult("UNMATCHED", None, 0.0, [])
@@ -32,20 +54,37 @@ def match_medicine(db: Session, raw_name: str, salt: str | None = None, strength
     form = form or extract_form(raw_name)
     salt_norm = normalize_salt(salt) if salt else None
 
-    # exact alias normalized match
-    alias = db.query(MedicineAlias).filter(MedicineAlias.alias_normalized == norm).first()
-    if alias:
-        med = db.get(MedicineMaster, alias.medicine_id)
-        if med:
-            return MatchResult("AUTO_MATCHED", med, 100.0, [_candidate_dict(med, 100.0)])
+    # Bare numbers in raw_name when unit was omitted (e.g. "Dolo 650", "Augmentin 625")
+    bare_numbers = set(re.findall(r"\b\d+(?:\.\d+)?\b", raw_name)) if not strength else set()
 
-    meds = db.query(MedicineMaster).all()
+    # Exact alias normalized match (only auto-accept if strength/form do not conflict)
+    aliases = (
+        db.query(MedicineAlias)
+        .filter(MedicineAlias.alias_normalized == norm)
+        .all()
+    )
+    for alias in aliases:
+        med = db.get(MedicineMaster, alias.medicine_id)
+        if not med:
+            continue
+        if strength and med.strength and _compact_strength(strength) != _compact_strength(med.strength):
+            continue
+        if form and med.dosage_form and form.lower() != med.dosage_form.lower():
+            continue
+        return MatchResult("AUTO_MATCHED", med, 100.0, [_candidate_dict(med, 100.0)])
+
+    meds = db.query(MedicineMaster).options(joinedload(MedicineMaster.aliases)).all()
     scored = []
     norm_tokens = set(norm.split())
+    compact_input_strength = _compact_strength(strength)
+
     for m in meds:
         names = [m.brand_name, m.generic_name or "", m.salt_composition]
         names += [a.alias_text for a in m.aliases]
         best = 0.0
+        compact_med_strength = _compact_strength(m.strength)
+        med_num = _leading_number(m.strength)
+
         for n in names:
             n_norm = normalize_text(n)
             if not n_norm:
@@ -53,29 +92,33 @@ def match_medicine(db: Session, raw_name: str, salt: str | None = None, strength
             n_tokens = set(n_norm.split())
             ts = fuzz.token_set_ratio(norm, n_norm)
             pr = fuzz.partial_ratio(norm, n_norm)
-            # blend to avoid perfect score when important tokens are missing
             score = (0.7 * ts) + (0.3 * pr)
-            # penalize missing/extra token mismatch
             if norm_tokens and n_tokens:
                 overlap = len(norm_tokens & n_tokens) / max(len(norm_tokens | n_tokens), 1)
                 score = (0.75 * score) + (25 * overlap)
-            # bonus for matching strength/form/salt
-            if strength and m.strength and strength.lower().replace(" ", "") == m.strength.lower().replace(" ", ""):
+            if compact_input_strength and compact_med_strength and compact_input_strength == compact_med_strength:
                 score += 6
             if form and m.dosage_form and form.lower() == m.dosage_form.lower():
                 score += 3
             if salt_norm and m.salt_composition_canonical and salt_norm == m.salt_composition_canonical:
                 score += 4
             best = max(best, score)
-        # penalize conflicting strength/form if both provided
-        if strength and m.strength and strength.lower().replace(" ", "") != m.strength.lower().replace(" ", ""):
+
+        if compact_input_strength and compact_med_strength and compact_input_strength != compact_med_strength:
             best -= 12
         if form and m.dosage_form and form.lower() != m.dosage_form.lower():
             best -= 8
-        # if query missing strength but candidates have different strengths, avoid overconfident auto-match
         if not strength and m.strength:
-            best -= 3
+            if bare_numbers and med_num:
+                if med_num in bare_numbers:
+                    best += 5
+                else:
+                    best -= 8
+            else:
+                best -= 3
+
         scored.append((max(0.0, min(best, 100.0)), m))
+
     scored.sort(key=lambda x: x[0], reverse=True)
     top = scored[:limit]
     candidates = [_candidate_dict(m, s) for s, m in top if s > 0]
@@ -83,7 +126,6 @@ def match_medicine(db: Session, raw_name: str, salt: str | None = None, strength
         return MatchResult("UNMATCHED", None, 0.0, [])
     best_score, best_med = top[0]
     second_score = top[1][0] if len(top) > 1 else 0.0
-    # ambiguous close top candidates -> review
     if len(top) > 1 and (best_score - second_score) < 5 and best_score >= 75:
         return MatchResult("NEEDS_REVIEW", None, best_score, candidates)
     if best_score >= 90:

@@ -42,15 +42,26 @@ export default function Reserve(props: Props) {
   useEffect(() => setSelected(available.map((i) => i.medicineId)), [res.data]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const submit = async () => {
+    const chosenItems = available
+      .filter((i) => selected.includes(i.medicineId))
+      .map((i) => ({ medicineId: i.medicineId, name: i.name }))
+    if (chosenItems.length === 0) return
     setSending(true)
-    const ok = await requestReservation().then(() => true).catch(() => false)
-    setSending(false)
-    if (!ok) return
-    const id = addReservation({
+    const result = await requestReservation({
       pharmacyId,
       pickupWindowMins: windowMins,
-      items: available.filter((i) => selected.includes(i.medicineId)).map((i) => ({ medicineId: i.medicineId, name: i.name })),
-    })
+      items: chosenItems,
+    }).catch(() => null)
+    setSending(false)
+    if (!result?.ok) return
+    const id = addReservation(
+      {
+        pharmacyId,
+        pickupWindowMins: windowMins,
+        items: chosenItems,
+      },
+      result.id,
+    )
     setResId(id)
   }
 

@@ -1,0 +1,63 @@
+{
+  "version": "m1_xgb_v1",
+  "trained_at": "2026-12-18T08:46:50",
+  "feature_columns": [
+    "lag_sum_7d",
+    "lag_sum_14d",
+    "lag_sum_28d",
+    "lag_7d",
+    "lag_14d",
+    "lag_28d",
+    "roll_mean_7d",
+    "roll_std_7d",
+    "roll_mean_28d",
+    "roll_std_28d",
+    "roll_mean_56d",
+    "roll_std_56d",
+    "trend_7_vs_28",
+    "weekday",
+    "month",
+    "is_monsoon",
+    "is_winter",
+    "category_code",
+    "area_erx_count",
+    "area_unmet_searches",
+    "pharmacy_size_code",
+    "is_chronic",
+    "is_critical"
+  ],
+  "horizons": [
+    7,
+    30
+  ],
+  "quantiles": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "feature_importances": {
+    "lag_sum_7d": 0.010018,
+    "lag_sum_14d": 0.025119,
+    "lag_sum_28d": 0.080334,
+    "lag_7d": 0.001879,
+    "lag_14d": 0.001937,
+    "lag_28d": 0.002938,
+    "roll_mean_7d": 0.020035,
+    "roll_std_7d": 0.003221,
+    "roll_mean_28d": 0.53511,
+    "roll_std_28d": 0.004206,
+    "roll_mean_56d": 0.204255,
+    "roll_std_56d": 0.014815,
+    "trend_7_vs_28": 0.003883,
+    "weekday": 0.001795,
+    "month": 0.012565,
+    "is_monsoon": 0.011118,
+    "is_winter": 0.008813,
+    "category_code": 0.0145,
+    "area_erx_count": 0.0,
+    "area_unmet_searches": 0.004963,
+    "pharmacy_size_code": 0.019022,
+    "is_chronic": 0.012969,
+    "is_critical": 0.006506
+  }
+}

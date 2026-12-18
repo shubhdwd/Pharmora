@@ -1,5 +1,6 @@
 
-from datetime import datetime, date
+from datetime import datetime, date, timezone
+import re
 from uuid import uuid4
 from sqlalchemy import String, DateTime, Date, Boolean, ForeignKey, Integer, Float, Text, UniqueConstraint, Index, func, JSON
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -33,12 +34,14 @@ class Pharmacy(Base):
     phone: Mapped[str | None] = mapped_column(String(30))
     address: Mapped[str | None] = mapped_column(Text)
     city: Mapped[str | None] = mapped_column(String(100), index=True)
+    area: Mapped[str | None] = mapped_column(String(120), index=True)
     pincode: Mapped[str | None] = mapped_column(String(20))
     lat: Mapped[float | None] = mapped_column(Float)
     lng: Mapped[float | None] = mapped_column(Float)
     # geom stored as WKT text fallback in SQLite mode; real PostGIS geometry column created in Postgres migration.
     geom_wkt: Mapped[str | None] = mapped_column(String(100), index=True)
     opening_hours: Mapped[dict | None] = mapped_column(JSONType)
+    settings_json: Mapped[dict | None] = mapped_column(JSONType)
     billing_software: Mapped[str | None] = mapped_column(String(100))
     sync_mode: Mapped[str] = mapped_column(String(20), default="CONNECTOR", nullable=False)
     consent_given: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
@@ -49,6 +52,13 @@ class Pharmacy(Base):
     users = relationship("PharmacyUser", back_populates="pharmacy")
     stock_batches = relationship("StockBatch", back_populates="pharmacy")
     api_keys = relationship("PharmacyApiKey", back_populates="pharmacy")
+
+    @property
+    def area_cell(self) -> str:
+        """Compute coarse area_cell matching search.coarse_area_cell."""
+        if self.lat is not None and self.lng is not None:
+            return f"{round(self.lat, 2)}:{round(self.lng, 2)}"
+        return self.pincode or self.city or "unknown"
 
 class PharmacyUser(Base):
     __tablename__ = "pharmacy_users"
@@ -84,12 +94,23 @@ class MedicineMaster(Base):
     strength: Mapped[str] = mapped_column(String(100), nullable=False, index=True)
     dosage_form: Mapped[str] = mapped_column(String(100), nullable=False, index=True)
     pack_size: Mapped[str | None] = mapped_column(String(100))
+    category: Mapped[str | None] = mapped_column(String(64), index=True)
+    manufacturer: Mapped[str | None] = mapped_column(String(255))
+    unit_cost: Mapped[float | None] = mapped_column(Float, default=45.0)
+    barcode: Mapped[str | None] = mapped_column(String(64), index=True)
     criticality: Mapped[str] = mapped_column(String(20), default="NORMAL", nullable=False)
     restricted_substitution: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     __table_args__ = (UniqueConstraint("salt_composition_canonical", "strength", "dosage_form", "brand_name", name="uq_medicine_identity"),)
 
     aliases = relationship("MedicineAlias", back_populates="medicine")
+
+    @property
+    def pack_size_int(self) -> int:
+        if not self.pack_size:
+            return 1
+        match = re.search(r"\d+", str(self.pack_size))
+        return max(1, int(match.group(0))) if match else 1
 
 class MedicineAlias(Base):
     __tablename__ = "medicine_aliases"
@@ -112,7 +133,7 @@ class StockBatch(Base):
     batch_no: Mapped[str] = mapped_column(String(100), nullable=False)
     quantity: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     expiry_date: Mapped[date | None] = mapped_column(Date)
-    as_of: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
+    as_of: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc), index=True)
     is_quarantined: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)

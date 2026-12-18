@@ -65,5 +65,13 @@ export const MEDICINES: Medicine[] = [
   { id: 'm40', brand: 'Crocin Suspension', salt: 'Paracetamol', strength: '120 mg/5 ml', form: 'Syrup', manufacturer: 'GSK', restricted: false, critical: false },
 ]
 
+export function upsertMedicinesCache(items: Medicine[]) {
+  for (const item of items) {
+    const idx = MEDICINES.findIndex((m) => m.id === item.id)
+    if (idx >= 0) MEDICINES[idx] = { ...MEDICINES[idx], ...item }
+    else MEDICINES.push(item)
+  }
+}
+
 export const medicineById = (id: string | null | undefined) =>
   MEDICINES.find((m) => m.id === id) ?? null

@@ -8,6 +8,7 @@ class PharmacyCreate(BaseModel):
     phone: str | None = None
     address: str | None = None
     city: str | None = None
+    area: str | None = None
     pincode: str | None = None
     lat: float | None = Field(default=None, ge=-90, le=90)
     lng: float | None = Field(default=None, ge=-180, le=180)
@@ -21,6 +22,7 @@ class PharmacyUpdate(BaseModel):
     phone: str | None = None
     address: str | None = None
     city: str | None = None
+    area: str | None = None
     pincode: str | None = None
     lat: float | None = Field(default=None, ge=-90, le=90)
     lng: float | None = Field(default=None, ge=-180, le=180)
@@ -37,10 +39,12 @@ class PharmacyOut(BaseModel):
     phone: str | None
     address: str | None
     city: str | None
+    area: str | None = None
     pincode: str | None
     lat: float | None
     lng: float | None
     opening_hours: dict[str, Any] | None
+    settings_json: dict[str, Any] | None = None
     billing_software: str | None
     sync_mode: str
     consent_given: bool

@@ -40,6 +40,14 @@ function cleanRoutesPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [cleanRoutesPlugin(), react(), tailwindcss()],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+      },
+    },
+  },
   build: {
     rollupOptions: {
       input: {

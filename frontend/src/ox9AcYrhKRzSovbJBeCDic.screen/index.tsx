@@ -7,7 +7,7 @@ import { Button } from '../shared/medifind/components/Button'
 import { EmptyState } from '../shared/medifind/components/EmptyState'
 import { timeAgo, useT } from '../shared/medifind/i18n/useT'
 import type { Navigate } from '../shared/medifind/nav'
-import { medicineById, pharmacyById, removeAlert, saveAlert, suggestMedicines } from '../shared/medifind/services/api'
+import { markNotificationRead, medicineById, pharmacyById, removeAlert, saveAlert, suggestMedicines } from '../shared/medifind/services/api'
 import { useAppStore } from '../shared/medifind/store/useAppStore'
 
 type Props = Partial<typeof args> & { onNavigate?: Navigate }
@@ -16,9 +16,14 @@ export default function Alerts(props: Props) {
   const { state, createFor, onNavigate } = { ...args, ...props }
   const t = useT()
   const stored = useAppStore((s) => s.alerts)
+  const location = useAppStore((s) => s.location)
   const addAlert = useAppStore((s) => s.addAlert)
   const deleteAlert = useAppStore((s) => s.removeAlert)
+  const syncFromBackend = useAppStore((s) => s.syncFromBackend)
   const showToast = useAppStore((s) => s.showToast)
+  useEffect(() => {
+    void syncFromBackend()
+  }, [syncFromBackend])
   const alerts = state === 'empty' ? [] : stored
   const triggered = alerts.filter((a) => a.triggered)
 
@@ -38,8 +43,9 @@ export default function Alerts(props: Props) {
   const create = async () => {
     const m = medicineById(picked)
     if (!m) return
-    await saveAlert().catch(() => null)
-    addAlert({ medicineId: m.id, medicineName: m.brand, radiusKm: radius })
+    const areaCode = `${location.lat.toFixed(2)}:${location.lng.toFixed(2)}`
+    const res = await saveAlert({ medicineId: m.id, areaCode }).catch(() => null)
+    addAlert({ medicineId: m.id, medicineName: m.brand, radiusKm: radius }, res?.id)
     setSheet(false)
     setPicked(null)
     setQuery('')
@@ -81,9 +87,22 @@ export default function Alerts(props: Props) {
                 </p>
                 <p className="mt-1.5 text-lg font-semibold text-ink">{t('backInStockBody', { n: a.medicineName })}</p>
                 <p className="text-base text-muted">{p?.name}</p>
-                <Button className="mt-3 w-full" onClick={() => onNavigate?.('pharmacy', { id: a.triggered!.pharmacyId })}>
-                  {t('viewDetails')}
-                </Button>
+                <div className="mt-3 flex gap-2">
+                  <Button className="flex-1" onClick={() => onNavigate?.('pharmacy', { id: a.triggered!.pharmacyId })}>
+                    {t('viewDetails')}
+                  </Button>
+                  {a.triggered!.notificationId && !a.triggered!.isRead && (
+                    <Button
+                      variant="secondary"
+                      onClick={async () => {
+                        await markNotificationRead(a.triggered!.notificationId!)
+                        void syncFromBackend()
+                      }}
+                    >
+                      Mark read
+                    </Button>
+                  )}
+                </div>
               </article>
             )
           })}
@@ -100,7 +119,7 @@ export default function Alerts(props: Props) {
                 </span>
                 <button
                   onClick={async () => {
-                    await removeAlert().catch(() => null)
+                    await removeAlert(a.id).catch(() => null)
                     deleteAlert(a.id)
                   }}
                   aria-label={`${t('deleteAlert')}: ${a.medicineName}`}

@@ -54,10 +54,11 @@ interface AppState {
   addRecentSearch: (q: string) => void
   setItems: (items: PrescriptionItem[]) => void
   rememberPrescription: (id: string, issuedBy: string) => void
-  addReservation: (r: Omit<Reservation, 'id' | 'createdAt' | 'status' | 'history'>) => string
+  addReservation: (r: Omit<Reservation, 'id' | 'createdAt' | 'status' | 'history'>, existingId?: string) => string
   cancelReservation: (id: string) => void
-  addAlert: (a: Omit<Alert, 'id' | 'createdAt'>) => void
+  addAlert: (a: Omit<Alert, 'id' | 'createdAt'>, existingId?: string) => void
   removeAlert: (id: string) => void
+  syncFromBackend: () => Promise<void>
   addFeedback: (f: Omit<Feedback, 'id' | 'createdAt'>) => void
   setNotif: (k: 'stock' | 'reservation', v: boolean) => void
   deleteMyData: () => void
@@ -109,8 +110,9 @@ const SEED_ALERTS: Alert[] = [
   { id: 'al-seed-2', medicineId: 'm29', medicineName: 'NovoRapid FlexPen', radiusKm: 3, createdAt: ago(60 * 5) },
 ]
 
-const savedSession = readShared<{ email?: string; name?: string } | null>(STORAGE_KEYS.patientSession, null)
+const savedSession = readShared<{ email?: string; name?: string; signedIn?: boolean } | null>(STORAGE_KEYS.patientSession, null)
 const initialEmail = savedSession?.email ?? 'patient@pharmora.in'
+const isDemoPatient = initialEmail.trim().toLowerCase() === 'patient@pharmora.in' && !savedSession?.signedIn
 
 const initial = {
   lang: 'en' as Lang,
@@ -121,11 +123,13 @@ const initial = {
   savedAddresses: [
     { tag: 'Home', ...DEFAULT_LOCATION },
   ],
-  recentSearches: ['Glycomet 500', 'Dolo 650', 'Telma 40', 'Asthalin Inhaler'],
-  prescriptionHistory: [{ id: 'RX-2024-1001', issuedBy: 'Dr. Meera Kulkarni', loadedAt: ago(60 * 48) }],
-  items: PRESCRIPTIONS[0].items,
-  reservations: loadInitialReservations(),
-  alerts: SEED_ALERTS,
+  recentSearches: isDemoPatient ? ['Glycomet 500', 'Dolo 650', 'Telma 40', 'Asthalin Inhaler'] : ([] as string[]),
+  prescriptionHistory: isDemoPatient
+    ? [{ id: 'RX-2024-1001', issuedBy: 'Dr. Meera Kulkarni', loadedAt: ago(60 * 48) }]
+    : ([] as { id: string; issuedBy: string; loadedAt: string }[]),
+  items: isDemoPatient ? PRESCRIPTIONS[0].items : ([] as PrescriptionItem[]),
+  reservations: isDemoPatient ? loadInitialReservations() : ([] as Reservation[]),
+  alerts: isDemoPatient ? SEED_ALERTS : ([] as Alert[]),
   feedback: [] as Feedback[],
   notif: { stock: true, reservation: true },
   toast: null as string | null,
@@ -138,10 +142,32 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   setLang: (lang) => set({ lang }),
   setEmail: (email) => {
-    const name = nameFromEmail(email)
+    const clean = email.trim()
+    const name = nameFromEmail(clean)
     const prev = readShared<Record<string, unknown> | null>(STORAGE_KEYS.patientSession, null) ?? {}
-    writeShared(STORAGE_KEYS.patientSession, { ...prev, signedIn: true, email, name })
-    set({ email, name })
+    const prevEmail = String(prev.email ?? get().email ?? '').trim().toLowerCase()
+    const isNewAccount = clean.toLowerCase() !== prevEmail || !prev.signedIn
+    writeShared(STORAGE_KEYS.patientSession, { ...prev, signedIn: true, email: clean, name })
+    if (isNewAccount) {
+      try {
+        localStorage.removeItem('medifind.patient.anon_id')
+        writeShared(STORAGE_KEYS.reservations, [])
+      } catch {
+        /* ignore */
+      }
+      set({
+        email: clean,
+        name,
+        recentSearches: [],
+        prescriptionHistory: [],
+        items: [],
+        reservations: [],
+        alerts: [],
+        feedback: [],
+      })
+    } else {
+      set({ email: clean, name })
+    }
   },
   setPhone: (p) => set({ maskedPhone: `${p.slice(0, 2)}•••••${p.slice(-3)}` }),
   setLocation: (location) => set({ location }),
@@ -160,25 +186,27 @@ export const useAppStore = create<AppState>((set, get) => ({
    * requested → confirmed (~3s) → ready (~8s) → expired once the window passes.
    * A real backend would push these via websocket / polling.
    */
-  addReservation: (r) => {
-    const id = uid('res')
+  addReservation: (r, existingId) => {
+    const id = existingId || uid('res')
     const now = new Date().toISOString()
     set((s) => ({ reservations: [{ ...r, id, createdAt: now, status: 'requested', history: { requested: now } }, ...s.reservations] }))
-    const advance = (to: Reservation['status'], ms: number) =>
-      setTimeout(() => {
-        const decisions = readShared<Record<string, { status: string }>>('medifind.pharmacy.reservationDecisions', {})
-        if (decisions[id]) return
-        const cur = get().reservations.find((x) => x.id === id)
-        if (!cur || cur.status === 'cancelled' || cur.status === 'expired') return
-        set((s) => ({
-          reservations: s.reservations.map((x) =>
-            x.id === id ? { ...x, status: to, history: { ...x.history, [to]: new Date().toISOString() } } : x,
-          ),
-        }))
-      }, ms)
-    advance('confirmed', 3000)
-    advance('ready', 8000)
-    advance('expired', r.pickupWindowMins * 60000)
+    if (!existingId) {
+      const advance = (to: Reservation['status'], ms: number) =>
+        setTimeout(() => {
+          const decisions = readShared<Record<string, { status: string }>>('medifind.pharmacy.reservationDecisions', {})
+          if (decisions[id]) return
+          const cur = get().reservations.find((x) => x.id === id)
+          if (!cur || cur.status === 'cancelled' || cur.status === 'expired') return
+          set((s) => ({
+            reservations: s.reservations.map((x) =>
+              x.id === id ? { ...x, status: to, history: { ...x.history, [to]: new Date().toISOString() } } : x,
+            ),
+          }))
+        }, ms)
+      advance('confirmed', 3000)
+      advance('ready', 8000)
+      advance('expired', r.pickupWindowMins * 60000)
+    }
     return id
   },
   cancelReservation: (id) =>
@@ -188,8 +216,33 @@ export const useAppStore = create<AppState>((set, get) => ({
       ),
     })),
 
-  addAlert: (a) => set((s) => ({ alerts: [{ ...a, id: uid('al'), createdAt: new Date().toISOString() }, ...s.alerts] })),
+  addAlert: (a, existingId) => set((s) => ({ alerts: [{ ...a, id: existingId || uid('al'), createdAt: new Date().toISOString() }, ...s.alerts] })),
   removeAlert: (id) => set((s) => ({ alerts: s.alerts.filter((a) => a.id !== id) })),
+  syncFromBackend: async () => {
+    try {
+      const { fetchPatientAlerts, fetchPatientReservations } = await import('../services/api')
+      const [remoteRes, remoteAlerts] = await Promise.all([
+        fetchPatientReservations(),
+        fetchPatientAlerts(),
+      ])
+      if (remoteRes && remoteRes.length > 0) {
+        set((s) => {
+          const remoteIds = new Set(remoteRes.map((x) => x.id))
+          const keptLocal = s.reservations.filter((x) => !remoteIds.has(x.id))
+          return { reservations: [...remoteRes, ...keptLocal] }
+        })
+      }
+      if (remoteAlerts && remoteAlerts.length > 0) {
+        set((s) => {
+          const remoteIds = new Set(remoteAlerts.map((x) => x.id))
+          const keptLocal = s.alerts.filter((x) => !remoteIds.has(x.id))
+          return { alerts: [...remoteAlerts, ...keptLocal] }
+        })
+      }
+    } catch {
+      /* offline fallback keeps existing local store state */
+    }
+  },
 
   addFeedback: (f) =>
     set((s) => ({

@@ -121,7 +121,7 @@ export interface SurplusListing {
   createdAt: string
 }
 
-export type RequestStatus = 'requested' | 'accepted' | 'declined' | 'handed_over'
+export type RequestStatus = 'requested' | 'accepted' | 'declined' | 'cancelled' | 'handed_over'
 export interface StockRequest {
   id: string
   direction: 'sent' | 'received'

@@ -18,3 +18,11 @@ export const PHARMACIES: Pharmacy[] = [
   { id: 'ph-11', name: 'Rugved Medical', address: 'Ramdaswadi, Kalyan West', area: 'Ramdaswadi', lat: 19.2589, lng: 73.1425, phone: '+91 98200 11211', opensAt: '09:00', closesAt: '22:00' },
   { id: 'ph-12', name: 'Hindustan Medical Hall', address: 'Valdhuni Bridge, Kalyan East', area: 'Valdhuni', lat: 19.2237, lng: 73.1512, phone: '+91 98200 11212', opensAt: '10:00', closesAt: '19:00' },
 ]
+
+export function upsertPharmaciesCache(items: Pharmacy[]) {
+  for (const item of items) {
+    const idx = PHARMACIES.findIndex((p) => p.id === item.id)
+    if (idx >= 0) PHARMACIES[idx] = { ...PHARMACIES[idx], ...item }
+    else PHARMACIES.push(item)
+  }
+}

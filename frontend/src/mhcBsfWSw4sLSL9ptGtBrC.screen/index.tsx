@@ -258,7 +258,14 @@ export default function Inventory(props: Props) {
       )}
 
       <MedicineDrawer medicineId={open} onClose={() => setOpen(null)} onNavigate={onNavigate} />
-      <AddStockModal mode={adding} onClose={() => setAdding(null)} />
+      <AddStockModal
+        mode={adding}
+        onClose={() => setAdding(null)}
+        onAdded={(medId) => {
+          reload()
+          setOpen(medId)
+        }}
+      />
     </Shell>
   )
 }

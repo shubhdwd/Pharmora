@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { CalendarClock, MessageSquare, Phone } from 'lucide-react'
 import { addMinutes, format } from 'date-fns'
 
@@ -22,6 +22,10 @@ export default function Reservations(props: Props) {
   const { state, onNavigate } = { ...args, ...props }
   const t = useT()
   const all = useAppStore((s) => s.reservations)
+  const syncFromBackend = useAppStore((s) => s.syncFromBackend)
+  useEffect(() => {
+    void syncFromBackend()
+  }, [syncFromBackend])
   const list = state === 'empty' ? [] : all
   const active = list.filter((r) => LIVE.includes(r.status))
   const past = list.filter((r) => !LIVE.includes(r.status))
@@ -130,7 +134,7 @@ function Card({ r, onFeedback }: { r: Reservation; onFeedback: () => void }) {
             <Button
               variant="danger"
               onClick={async () => {
-                await cancelReservationRequest().catch(() => null)
+                await cancelReservationRequest(r.id).catch(() => null)
                 cancel(r.id)
               }}
             >

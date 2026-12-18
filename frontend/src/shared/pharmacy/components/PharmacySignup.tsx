@@ -2,8 +2,9 @@ import React, { useRef, useState } from 'react'
 import { CheckCircle2, Eye, EyeOff, Info, Loader2, Upload, XCircle } from 'lucide-react'
 
 import { BrandLogo } from '../../BrandLogo'
+import { apiFetch } from '../../apiClient'
 import { MedicalDoodleBg } from '../../MedicalDoodleBg'
-import { completeOnboarding } from '../services/api'
+import { registerPharmacy } from '../services/api'
 import { usePharmacyStore } from '../store'
 import { cn } from './ui'
 
@@ -25,6 +26,11 @@ export function PharmacySignup({ onLogin, onRegistered }: Props) {
   const [showPw, setShowPw] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [otpSent, setOtpSent] = useState(false)
+  const [otpCode, setOtpCode] = useState('')
+  const [otpBusy, setOtpBusy] = useState(false)
+  const [otpMsg, setOtpMsg] = useState('')
+  const [emailVerified, setEmailVerified] = useState(false)
 
   const lic20Ref = useRef<HTMLInputElement>(null)
   const lic21Ref = useRef<HTMLInputElement>(null)
@@ -90,7 +96,57 @@ export function PharmacySignup({ onLogin, onRegistered }: Props) {
 
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())
   const mobileOk = form.mobile.replace(/\D/g, '').length === 10
-  const step3Ok = emailOk && mobileOk && pwValid && form.agreeTerms
+  const step3Ok = emailOk && emailVerified && mobileOk && pwValid && form.agreeTerms
+
+  const handleSendOtp = async () => {
+    if (!emailOk) {
+      setError('Enter a valid email address first.')
+      return
+    }
+    setOtpBusy(true)
+    setError('')
+    setOtpMsg('')
+    try {
+      const res = await apiFetch<{ ok: boolean; email_sent?: boolean; demo_otp?: string; delivery_note?: string }>(
+        '/api/v1/auth/otp/send',
+        { method: 'POST', body: JSON.stringify({ email: form.email.trim(), portal: 'pharmacy' }) },
+      )
+      setOtpSent(true)
+      if (res.email_sent) {
+        setOtpMsg('Verification code sent to your email via Resend.')
+      } else if (res.demo_otp) {
+        setOtpMsg(`Demo fallback code: ${res.demo_otp}`)
+      } else {
+        setOtpMsg('Verification code issued.')
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not send OTP.')
+    } finally {
+      setOtpBusy(false)
+    }
+  }
+
+  const handleVerifyOtp = async () => {
+    if (!otpCode.trim()) return
+    setOtpBusy(true)
+    setError('')
+    try {
+      const res = await apiFetch<{ ok: boolean }>('/api/v1/auth/otp/check', {
+        method: 'POST',
+        body: JSON.stringify({ email: form.email.trim(), otp: otpCode.trim(), portal: 'pharmacy' }),
+      })
+      if (res.ok) {
+        setEmailVerified(true)
+        setOtpMsg('Email verified!')
+      } else {
+        setError('Invalid or expired OTP code.')
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'OTP verification failed.')
+    } finally {
+      setOtpBusy(false)
+    }
+  }
 
   const handleNext = () => {
     if (step === 1) {
@@ -113,23 +169,31 @@ export function PharmacySignup({ onLogin, onRegistered }: Props) {
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!step3Ok) {
-      setError('Please complete email, 10-digit mobile, valid password, and accept Terms & Conditions.')
+      setError('Please verify your email via OTP, enter a 10-digit mobile, valid password, and accept Terms & Conditions.')
       return
     }
     setBusy(true)
-    await completeOnboarding({
-      pharmacyName: form.shopName.trim(),
-      address: `${form.address.trim()}, ${form.area}, ${form.city}, ${form.state} - ${form.pincode.trim()}`,
-      licence: `${form.lic20.trim()} / ${form.lic21.trim()}`,
-    })
     try {
-      localStorage.setItem('medifind.pharmacy.session', JSON.stringify({ email: form.email.trim(), onboarded: true }))
-    } catch {
-      /* ignore */
+      await registerPharmacy({
+        shopName: form.shopName.trim(),
+        ownerName: form.ownerName.trim(),
+        address: form.address.trim(),
+        pincode: form.pincode.trim(),
+        area: form.area,
+        city: form.city,
+        state: form.state,
+        licenseNo: `${form.lic20.trim()} / ${form.lic21.trim()}`,
+        email: form.email.trim(),
+        phone: form.mobile.trim(),
+        password: form.password,
+      })
+      setBusy(false)
+      notify('Pharmacy account registered')
+      onRegistered?.()
+    } catch (err) {
+      setBusy(false)
+      setError(err instanceof Error ? err.message : 'Registration failed. Check email or details.')
     }
-    setBusy(false)
-    notify('Pharmacy account registered')
-    onRegistered?.()
   }
 
   return (
@@ -332,7 +396,56 @@ export function PharmacySignup({ onLogin, onRegistered }: Props) {
               <div className="space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <FormLabel label="Email" required htmlFor="su-email">
-                    <input id="su-email" type="email" value={form.email} onChange={(e) => set({ email: e.target.value })} placeholder="pharmacy@example.com" className={fieldBoxCls} />
+                    <div className="flex gap-2">
+                      <input
+                        id="su-email"
+                        type="email"
+                        value={form.email}
+                        onChange={(e) => {
+                          set({ email: e.target.value })
+                          setEmailVerified(false)
+                          setOtpSent(false)
+                          setOtpCode('')
+                          setOtpMsg('')
+                        }}
+                        placeholder="pharmacy@example.com"
+                        className={fieldBoxCls}
+                      />
+                      <button
+                        type="button"
+                        disabled={!emailOk || otpBusy || emailVerified}
+                        onClick={handleSendOtp}
+                        className="h-14 shrink-0 rounded-xl bg-primary-tint px-4 text-sm font-semibold text-primary-dark hover:bg-primary/15 disabled:opacity-50"
+                      >
+                        {emailVerified ? 'Verified' : otpBusy ? 'Sending…' : otpSent ? 'Resend' : 'Send OTP'}
+                      </button>
+                    </div>
+                    {otpSent && !emailVerified && (
+                      <div className="mt-2 flex gap-2">
+                        <input
+                          inputMode="numeric"
+                          maxLength={6}
+                          value={otpCode}
+                          onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
+                          placeholder="Enter 6-digit OTP"
+                          aria-label="Email OTP code"
+                          className={fieldBoxCls + ' h-11'}
+                        />
+                        <button
+                          type="button"
+                          disabled={otpCode.length < 6 || otpBusy}
+                          onClick={handleVerifyOtp}
+                          className="h-11 shrink-0 rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-dark disabled:opacity-50"
+                        >
+                          Verify
+                        </button>
+                      </div>
+                    )}
+                    {otpMsg && (
+                      <p className={cn('mt-1.5 text-xs font-medium', emailVerified ? 'text-success' : 'text-primary')}>
+                        {otpMsg}
+                      </p>
+                    )}
                   </FormLabel>
 
                   <FormLabel label="Mobile Number" required htmlFor="su-mobile">

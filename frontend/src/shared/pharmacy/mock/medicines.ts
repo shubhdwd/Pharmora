@@ -153,4 +153,30 @@ export const CATEGORIES: Category[] = [
 ]
 
 const byId = new Map(MEDICINES.map((m) => [m.id, m]))
-export const medicineById = (id: string) => byId.get(id)!
+
+export function upsertPharmacyMedicinesCache(items: Medicine[]) {
+  for (const item of items) {
+    const idx = MEDICINES.findIndex((m) => m.id === item.id)
+    if (idx >= 0) {
+      const merged = { ...MEDICINES[idx], ...item }
+      MEDICINES[idx] = merged
+      byId.set(item.id, merged)
+    } else {
+      MEDICINES.push(item)
+      byId.set(item.id, item)
+    }
+  }
+}
+
+export const medicineById = (id: string): Medicine =>
+  byId.get(id) ?? {
+    id,
+    brand: id,
+    salt: 'Unknown',
+    strength: '',
+    form: 'Tablet',
+    manufacturer: '',
+    category: 'Fever & pain',
+    critical: false,
+    restricted: false,
+  }

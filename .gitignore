@@ -1,0 +1,22 @@
+# Environment secrets
+.env
+*.env
+*.env.local
+!.env.example
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+*.sqlite3
+
+# Frontend dependencies & build outputs
+node_modules/
+frontend/dist/
+
+# Sync agent runtime state
+.pharmora_sync.log
+.pharmora_sync_state.json
