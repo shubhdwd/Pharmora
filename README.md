@@ -1,5 +1,4 @@
-# Pharmora (MediSyn)
-
+# Pharmora 
 **AI-Powered Smart Medicine Availability and Pharmacy Inventory Intelligence Network**
 
 Pharmora is an intelligence and medicine-discovery platform built alongside existing pharmacy billing and POS software. It enables patients to locate verified medicine availability nearby, find safe exact-salt substitutes, and reserve stock, while equipping pharmacies with demand forecasting, shortage and expiry risk alerts, reorder recommendations, unmet-demand analytics, and inter-pharmacy surplus sharing.
@@ -83,7 +82,7 @@ Pharmora is an intelligence and medicine-discovery platform built alongside exis
 ## Repository Structure
 
 ```text
-MediSyn/
+Pharmora/
 ├── backend/                  # FastAPI modular monolith
 │   ├── alembic/              # Database migrations (0001_initial through 0005_frontend_integration)
 │   ├── app/
