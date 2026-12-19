@@ -1,5 +1,11 @@
+import logging
+import re
 from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
+from app.config import settings
+
+logger = logging.getLogger(__name__)
+_VERCEL_ORIGIN_RE = re.compile(r"^https://pharmora(?:-[a-z0-9-]+)?\.vercel\.app$")
 
 
 class AppError(Exception):
@@ -34,4 +40,19 @@ def register_exception_handlers(app: FastAPI) -> None:
         return JSONResponse(
             status_code=exc.status_code,
             content={"detail": exc.message},
+        )
+
+    @app.exception_handler(Exception)
+    async def unhandled_error_handler(request: Request, exc: Exception) -> JSONResponse:
+        logger.exception("Unhandled error on %s %s: %s", request.method, request.url.path, exc)
+        headers: dict[str, str] = {}
+        origin = request.headers.get("origin")
+        if origin and (origin in settings.cors_origins_list or _VERCEL_ORIGIN_RE.match(origin)):
+            headers["Access-Control-Allow-Origin"] = origin
+            headers["Access-Control-Allow-Credentials"] = "true"
+            headers["Vary"] = "Origin"
+        return JSONResponse(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            content={"detail": "Internal server error."},
+            headers=headers,
         )

@@ -498,10 +498,16 @@ def _extract_via_gemini_vision(data: bytes, mime_type: str) -> list[ExtractedPre
             }
         ]
     }
-    resp = httpx.post(url, json=body, timeout=30.0)
+    try:
+        resp = httpx.post(url, json=body, timeout=30.0)
+    except httpx.HTTPError as exc:
+        raise HTTPException(status_code=502, detail=f"Vision prescription service unreachable: {exc}") from exc
     if resp.status_code != 200:
         raise HTTPException(status_code=502, detail="Vision prescription extraction failed.")
-    text_out = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+    try:
+        text_out = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+    except (KeyError, IndexError, TypeError, ValueError) as exc:
+        raise HTTPException(status_code=502, detail="Vision prescription returned an unreadable response.") from exc
     cleaned_json = re.sub(r"^```(?:json)?|```$", "", text_out.strip(), flags=re.MULTILINE).strip()
     items, _ = _extract_from_json(cleaned_json.encode("utf-8"))
     return items
