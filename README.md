@@ -1,55 +1,42 @@
-# Pharmora 
+<div align="center">
+
+<img src="frontend/public/icons/icon-192.png" alt="Pharmora Logo" width="88" height="88" />
+
+# Pharmora
+
 **AI-Powered Smart Medicine Availability and Pharmacy Inventory Intelligence Network**
 
 Pharmora is an intelligence and medicine-discovery platform built alongside existing pharmacy billing and POS software. It enables patients to locate verified medicine availability nearby, find safe exact-salt substitutes, and reserve stock, while equipping pharmacies with demand forecasting, shortage and expiry risk alerts, reorder recommendations, unmet-demand analytics, and inter-pharmacy surplus sharing.
 
----
+[Core Capabilities](#core-capabilities) · [Architecture](#system-architecture) · [Tech Stack](#technology-stack) · [Quick Start](#quick-start) · [API Overview](#backend-api-overview) · [Deployment](#deployment)
 
-## Table of Contents
-
-1. [Core Capabilities](#core-capabilities)
-2. [System Architecture](#system-architecture)
-3. [Technology Stack](#technology-stack)
-4. [Repository Structure](#repository-structure)
-5. [Quick Start](#quick-start)
-6. [Backend API Overview](#backend-api-overview)
-7. [AI/ML Pipeline](#aiml-pipeline)
-8. [Windows Desktop Sync Agent](#windows-desktop-sync-agent)
-9. [Testing](#testing)
-10. [Security and Privacy](#security-and-privacy)
+</div>
 
 ---
 
 ## Core Capabilities
 
-### Patient Application
-- **Medicine Search and Auto-Suggestions:** Fuzzy brand, generic, salt, strength, and dosage-form matching powered by `rapidfuzz` and `pg_trgm`.
-- **Digital Prescription Parsing:** Upload or scan structured JSON/QR payloads and prescription documents (including Gemini-assisted extraction when configured) for multi-medicine lookup.
-- **Nearby Pharmacy Discovery:** PostGIS-backed geospatial search and ranking based on stock availability, confidence score, last-sync freshness, and distance, with external Google Maps navigation links.
-- **Safe Medicine Substitutes:** Rule-based matching requiring exact active salt combination, strength, and dosage form, while strictly excluding restricted categories (such as insulin variants, anti-epileptics, and narrow-therapeutic-index drugs) and surfacing pharmacist confirmation warnings.
-- **Patient Engagement:** Medicine reservations with pharmacy confirmation and automatic hold expiration, availability feedback, and back-in-stock notifications.
-- **Multilingual & Installable PWA:** Full English, Hindi, and Marathi localization (including Devanagari medicine search, locations, and pharmacy names) with mobile-responsive layouts and Progressive Web App (`manifest.webmanifest` + `sw.js`) support.
-
-### Pharmacy Intelligence Dashboard
-- **Non-Invasive Integration:** Connects to existing pharmacy software via REST APIs, multi-format CSV/Excel adapters, or the lightweight Windows Sync Agent without replacing existing POS systems.
-- **Shortage and Expiry Alerts:** Automated detection of low days-of-cover stockouts and batch-level FEFO expiry risks with duplicate alert prevention and lifecycle tracking (`open`, `acknowledged`, `dismissed`, `resolved`).
-- **Reorder Recommendations:** Lead-time demand, safety stock, MOQ, and pack-size-rounded order suggestions with clear explanations and human-in-the-loop accept/reject audit logging.
-- **Inter-Pharmacy Surplus Sharing:** Pharmacies can list near-expiry or excess batches and discover or request surplus stock from nearby pharmacies within a configurable radius (default 5 km).
-- **Unmet-Demand Analytics:** Aggregated insights on unavailable medicine searches with a strict minimum search threshold (`>= 3` searches) to preserve patient privacy.
+| Patient Application | Pharmacy Intelligence Dashboard |
+| :--- | :--- |
+| **Medicine Search & Auto-Suggestions:** Fuzzy brand, generic, salt, strength, and dosage-form matching powered by `rapidfuzz` and `pg_trgm`. | **Non-Invasive Integration:** Connects via REST APIs, multi-format CSV/Excel adapters, or the lightweight Windows Sync Agent without replacing existing POS systems. |
+| **Digital Prescription Parsing:** Upload or scan structured JSON/FHIR, CSV, HTML, PDF, or image prescriptions (Gemini Vision fallback when configured). | **Shortage & Expiry Alerts:** Automated detection of low days-of-cover stockouts and batch-level FEFO expiry risks (`open`, `acknowledged`, `dismissed`, `resolved`). |
+| **Nearby Pharmacy Discovery:** PostGIS geospatial search and ranking by availability, confidence score, sync freshness, and distance, with Google Maps directions. | **Reorder Recommendations:** Lead-time demand, safety stock, MOQ, and pack-size-rounded order suggestions with explanations and accept/reject audit logs. |
+| **Safe Medicine Substitutes:** Exact same-salt, strength, and dosage-form matching, strictly excluding restricted categories with pharmacist confirmation notices. | **Inter-Pharmacy Surplus Sharing:** List near-expiry or excess stock and match with nearby pharmacies within a configurable radius (default 5 km). |
+| **Multilingual & Installable PWA:** Full English, Hindi, and Marathi UI + Devanagari search localization, reservations, feedback, and back-in-stock alerts. | **Unmet-Demand Analytics:** Aggregated insights on unavailable searches enforcing a strict minimum threshold (`>= 3` searches) for patient privacy. |
 
 ---
 
 ## System Architecture
 
-```
+```text
 +-------------------+        HTTPS / REST        +---------------------------+
-|   Patient Web UI  | <------------------------> |                           |
-|  (React + Vite)   |                            |      FastAPI Backend      |
+|   Patient PWA     | <------------------------> |                           |
+| (React + Vite)    |                            |      FastAPI Backend      |
 +-------------------+                            |    Modular Monolith       |
                                                  |  (/api/v1/* + OpenAPI)    |
 +-------------------+        HTTPS / REST        |                           |
 | Pharmacy Dashboard| <------------------------> |  - Auth & Tenant Isolation|
-|  (React + Vite)   |                            |  - APScheduler Jobs       |
+| (React + Vite)    |                            |  - APScheduler Jobs       |
 +-------------------+                            |  - Alembic Migrations     |
                                                  +-------------+-------------+
 +-------------------+      CSV / API Key Sync                  |
@@ -57,7 +44,7 @@ Pharmora is an intelligence and medicine-discovery platform built alongside exis
 |  Agent (Python)   |                                          |
 +-------------------+                                          v
                                                  +---------------------------+
-+-------------------+     Offline / Scheduled    |    PostgreSQL + PostGIS   |
++-------------------+     Bundled / Scheduled    |    PostgreSQL + PostGIS   |
 |   AI/ML Engine    | -------------------------> |  (Supabase / Local PG16)  |
 | (XGBoost + Rules) |                            +---------------------------+
 +-------------------+
@@ -67,15 +54,15 @@ Pharmora is an intelligence and medicine-discovery platform built alongside exis
 
 ## Technology Stack
 
-| Layer | Technologies |
-| --- | --- |
-| **Backend** | Python, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic v2, APScheduler, SlowAPI |
-| **Database** | PostgreSQL 16, PostGIS (`geoalchemy2`), `psycopg` / `psycopg2-binary` |
-| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS v4, Zustand, React Router, Recharts, Leaflet |
-| **AI / ML** | XGBoost, scikit-learn, pandas, NumPy, SciPy, RapidFuzz, joblib |
-| **Desktop Sync** | Python local folder-watching uploader (`sync_agent/`) |
-| **Auth & Security** | JWT (`python-jose` / `PyJWT`), Argon2/Bcrypt (`passlib`), Resend email OTP verification |
-| **Containers** | Docker, Docker Compose (`postgis/postgis:16-3.4`) |
+| Layer | Technologies | Role |
+| :--- | :--- | :--- |
+| **Backend** | Python 3.11+, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic v2, APScheduler, SlowAPI | Modular REST API, ORM, migrations, scheduler, rate limiting |
+| **Database** | PostgreSQL 16, PostGIS (`geoalchemy2`), `psycopg` / `psycopg2-binary` | Relational ledger, spatial radius search, Supabase support |
+| **Frontend** | React 18, TypeScript, Vite 8, Tailwind CSS v4, Zustand, React Router, Recharts, Leaflet | Patient PWA, Pharmacy Dashboard, maps, analytics |
+| **AI / ML** | XGBoost, scikit-learn, pandas, NumPy, SciPy, RapidFuzz, joblib | M1 demand forecasting, M2–M5 risk, reorder, and substitution |
+| **Desktop Sync** | Python folder-watching uploader (`sync_agent/`) | Automated POS export synchronization via `X-API-Key` |
+| **Auth & External** | JWT (`python-jose` / `PyJWT`), Argon2/Bcrypt (`passlib`), Resend, Gemini Vision | Tenant isolation, email OTP, optional OCR fallback |
+| **Containers** | Docker, Docker Compose (`postgis/postgis:16-3.4`) | Reproducible local and cloud deployment |
 
 ---
 
@@ -87,6 +74,7 @@ Pharmora/
 │   ├── alembic/              # Database migrations (0001_initial through 0005_frontend_integration)
 │   ├── app/
 │   │   ├── core/             # Security, exceptions, dependencies, auth helpers
+│   │   ├── ml_artifacts/     # Bundled M1 XGBoost model artifact (m1_xgb_v1.joblib)
 │   │   ├── models/           # SQLAlchemy ORM models
 │   │   ├── routers/          # Modular REST API routers (16 modules)
 │   │   ├── schemas/          # Pydantic request/response contracts
@@ -97,14 +85,15 @@ Pharmora/
 │   ├── tests/                # Backend unit and integration tests (pytest)
 │   ├── Dockerfile
 │   └── requirements.txt
-├── frontend/                 # Unified React + TypeScript application (Patient + Pharmacy UI)
-│   ├── src/                  # Mobile-responsive screens, stores, API clients, shared UI
+├── frontend/                 # Unified React + TypeScript PWA (Patient + Pharmacy UI)
+│   ├── public/               # Web App Manifest, Service Worker, and PWA icons
+│   ├── src/                  # Mobile-responsive screens, stores, i18n, API clients, shared UI
 │   ├── package.json
 │   └── vite.config.ts
-├── model/                    # AI/ML forecasting, risk scoring, and evaluation package
+├── model/                    # Standalone AI/ML training, backtesting, and evaluation package
 │   ├── data/                 # Synthetic data generator and sample billing CSV exports
 │   ├── ml/                   # M1-M5 modules, matcher, stock estimator, backtest, pipeline
-│   ├── models/               # Serialized model artifacts (e.g., m1_xgb_v1.joblib)
+│   ├── models/               # Serialized model artifacts
 │   ├── outputs/              # Generated inference payloads
 │   ├── reports/              # Backtest metrics and evaluation charts
 │   ├── tests/                # AI/ML unit and invariant tests
@@ -121,6 +110,7 @@ Pharmora/
 ## Quick Start
 
 ### 1. Prerequisites
+
 - Python 3.11+
 - Node.js 18+ and npm
 - PostgreSQL 16 with PostGIS (or Docker Desktop)
@@ -135,35 +125,42 @@ docker compose up --build
 
 The FastAPI service will be available at `http://localhost:8000` and interactive OpenAPI documentation at `http://localhost:8000/docs`.
 
-### 3. Run Backend Locally
+### 3. Run Locally (Backend & Frontend)
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Backend (FastAPI)**
 
 ```bash
 cd backend
 python -m venv .venv
-# Windows PowerShell:
-.\.venv\Scripts\Activate.ps1
-# macOS / Linux:
-# source .venv/bin/activate
+.\.venv\Scripts\Activate.ps1   # Windows
+# source .venv/bin/activate    # macOS/Linux
 
 pip install -r requirements.txt
 alembic upgrade head
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+uvicorn app.main:app --reload --port 8000
 ```
 
-### 4. Run Frontend Locally
+</td>
+<td width="50%" valign="top">
+
+**Frontend (React + Vite PWA)**
 
 ```bash
 cd frontend
 npm install
 npm run dev
-```
 
-For a production build:
-
-```bash
-cd frontend
+# Production build:
 npm run build
 ```
+
+</td>
+</tr>
+</table>
 
 ---
 
@@ -172,7 +169,7 @@ npm run build
 All API endpoints are mounted under `/api/v1`:
 
 | Module | Router | Purpose |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | Health | `health.py` | Service and database health checks |
 | Authentication | `auth.py` | Registration, email OTP verification, login, JWT tokens |
 | Pharmacies | `pharmacies.py` | Pharmacy onboarding, profiles, licence metadata, locations |
@@ -192,17 +189,21 @@ All API endpoints are mounted under `/api/v1`:
 
 ---
 
-## AI/ML Pipeline
+## AI/ML Pipeline & Desktop Sync
 
-The `model/` directory contains the standalone forecasting, risk, and evaluation pipeline:
+| Module | Scope | Description |
+| :--- | :--- | :--- |
+| **M1** | Demand Forecasting | Moving-average baseline and XGBoost (`m1_xgb_v1.joblib`) producing 7-day and 30-day `P10`/`P50`/`P90` forecasts with cold-start fallback |
+| **M2** | Shortage Prediction | Days-to-stockout and shortage risk scoring from stock, forecast demand, lead time, and pending orders |
+| **M3** | Expiry Risk | Batch-level FEFO simulation identifying units at risk of expiry before consumption |
+| **M4** | Reorder Optimization | Pack-size-rounded and MOQ-enforced order quantities with `order_by_date` calculations |
+| **M5** | Medicine Substitution | Deterministic exact-salt, exact-strength, exact-dosage-form matching excluding restricted medicines |
 
-- **M1 (Demand Forecasting):** Moving-average baseline and XGBoost (`m1_xgb_v1.joblib`) producing 7-day and 30-day `P10`/`P50`/`P90` demand forecasts with cold-start fallback and rolling-origin backtesting.
-- **M2 (Shortage Prediction):** Days-to-stockout and shortage risk scoring using estimated current stock, forecast demand, supplier lead time, and pending incoming orders.
-- **M3 (Expiry Risk):** Batch-level FEFO simulation identifying units at risk of expiry before consumption.
-- **M4 (Reorder Optimization):** Pack-size-rounded and MOQ-enforced order quantities with `order_by_date` calculations.
-- **M5 (Medicine Substitution):** Deterministic exact-salt, exact-strength, exact-dosage-form matching with hard exclusion of restricted medicines.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-Run the full synthetic pipeline and evaluation suite:
+**Run AI/ML Pipeline (`model/`)**
 
 ```bash
 cd model
@@ -212,13 +213,10 @@ python ml/pipeline.py
 python ml/backtest.py
 ```
 
-*Note: Synthetic datasets generated by `synth_generator.py` represent modeled pharmacy clusters for development and testing. No real patient PII is included.*
+</td>
+<td width="50%" valign="top">
 
----
-
-## Windows Desktop Sync Agent
-
-Pharmacies can automate inventory and sales synchronization from existing billing exports without manual uploads:
+**Run Windows Sync Agent (`sync_agent/`)**
 
 ```bash
 cd sync_agent
@@ -226,53 +224,60 @@ pip install -r requirements.txt
 python agent.py --help
 ```
 
-See [sync_agent/README.md](sync_agent/README.md) for folder-monitoring configuration, pharmacy API key setup, and retry behavior.
+See [sync_agent/README.md](sync_agent/README.md) for configuration details.
+
+</td>
+</tr>
+</table>
+
+*Note: Synthetic datasets generated by `synth_generator.py` represent modeled pharmacy clusters for development and testing. No real patient PII is included.*
 
 ---
 
 ## Deployment
 
-### Backend (Render / Railway / Docker)
-- **Root Directory:** `backend`
-- **Build Command:** `pip install -r requirements.txt`
-- **Migration Command:** `alembic upgrade head`
-- **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}`
-- **Required Env Vars:** `APP_ENV=production`, `DEBUG=false`, `REQUIRE_SECURE_CONFIG=true`, `SECRET_KEY`, `DATABASE_URL`, `DIRECT_URL`, `CORS_ORIGINS`, plus optional `GEMINI_API_KEY` and `RESEND_API_KEY`.
-
-### Frontend & PWA (Vercel / Netlify)
-- **Root Directory:** `frontend`
-- **Build Command:** `npm install && npm run build`
-- **Output Directory:** `dist`
-- **Env Var:** `VITE_API_BASE_URL=https://<your-backend-domain>`
-- **HTTPS:** Required for Service Worker (`/sw.js`) registration and mobile PWA installation.
+| Target | Configuration |
+| :--- | :--- |
+| **Backend (Render / Railway / Docker)** | **Root:** `backend` · **Build:** `pip install -r requirements.txt` · **Migrate:** `alembic upgrade head` · **Start:** `uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}` |
+| **Backend Env Vars** | `APP_ENV=production`, `DEBUG=false`, `REQUIRE_SECURE_CONFIG=true`, `SECRET_KEY`, `DATABASE_URL`, `DIRECT_URL`, `CORS_ORIGINS`, plus optional `GEMINI_API_KEY` and `RESEND_API_KEY` |
+| **Frontend & PWA (Vercel / Netlify)** | **Root:** `frontend` · **Build:** `npm install && npm run build` · **Output:** `dist` · **Env:** `VITE_API_BASE_URL=https://<your-backend-domain>` · **HTTPS** required for `/sw.js` |
 
 ---
 
-## Testing
+## Testing & Security
 
-### Backend Test Suite
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Test Suites**
 
 ```bash
-cd backend
-pytest -v
+# Backend tests
+cd backend && pytest -v
+
+# AI/ML tests
+cd model && pytest tests/ -v
 ```
 
-### AI/ML Test Suite
+</td>
+<td width="50%" valign="top">
 
-```bash
-cd model
-pytest tests/ -v
-```
+**Security & Privacy Guarantees**
+
+- **Tenant Isolation:** `pharmacy_id` authorization on all pharmacy endpoints.
+- **Patient Privacy:** Anonymous search/alert IDs; `>= 3` search floor for insights.
+- **Inventory Integrity:** Transactional stock ledgers, reservations, and surplus locks.
+- **Substitution Safety:** Restricted drugs excluded; pharmacist confirmation required.
+
+</td>
+</tr>
+</table>
 
 ---
 
-## Security and Privacy
+<div align="center">
 
-- **Tenant Isolation:** Every pharmacy-scoped endpoint enforces `pharmacy_id` authorization so pharmacies cannot read or mutate another pharmacy's inventory, alerts, reorders, or reservations.
-- **Patient Privacy:** Search events and back-in-stock subscriptions use anonymous identifiers. Unmet-demand analytics enforce a strict minimum threshold of `>= 3` searches before exposing aggregated metrics.
-- **Inventory Integrity:** Stock changes, reservations, and surplus exchanges execute inside database transactions with audit logging and non-negative stock validation.
-- **Substitution Safety:** Narrow-therapeutic-index and restricted medicines are excluded from substitute suggestions, and all substitute results require pharmacist confirmation.
+Made with 🩷 by **Team QuadraSyn**
 
----
-
-Made with 🩷 by Team QuadraSyn
+</div>
