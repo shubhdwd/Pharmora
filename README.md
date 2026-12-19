@@ -272,3 +272,7 @@ pytest tests/ -v
 - **Patient Privacy:** Search events and back-in-stock subscriptions use anonymous identifiers. Unmet-demand analytics enforce a strict minimum threshold of `>= 3` searches before exposing aggregated metrics.
 - **Inventory Integrity:** Stock changes, reservations, and surplus exchanges execute inside database transactions with audit logging and non-negative stock validation.
 - **Substitution Safety:** Narrow-therapeutic-index and restricted medicines are excluded from substitute suggestions, and all substitute results require pharmacist confirmation.
+
+---
+
+Made with 🩷 by Team QuadraSyn
