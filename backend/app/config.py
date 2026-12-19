@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     supabase_publishable_key: str | None = None
     supabase_secret_key: str | None = None
 
-    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173"
+    cors_origins: str = "https://pharmora-henna.vercel.app,http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173"
     connector_key_header: str = "X-API-Key"
     allow_public_registration: bool = True
     require_secure_config: bool = False
@@ -81,7 +81,7 @@ class Settings(BaseSettings):
     @field_validator("cors_origins")
     @classmethod
     def strip_spaces(cls, v: str) -> str:
-        return ",".join([s.strip() for s in v.split(",") if s.strip()])
+        return ",".join([s.strip().rstrip("/") for s in v.split(",") if s.strip()])
 
     @property
     def cors_origins_list(self) -> list[str]:
