@@ -19,23 +19,22 @@ from app.services.inventory_service import get_pharmacy_free_stock
 
 def _is_available_in_area(db: Session, *, medicine_id: str, area_cell: str) -> bool:
     today = date.today()
-    pharmacies = list(
-        db.scalars(
-            select(Pharmacy)
-            .join(StockBatch, StockBatch.pharmacy_id == Pharmacy.id)
-            .where(
-                StockBatch.medicine_id == medicine_id,
-                Pharmacy.is_active.is_(True),
-                StockBatch.is_quarantined.is_(False),
-                or_(StockBatch.expiry_date.is_(None), StockBatch.expiry_date >= today),
-                StockBatch.quantity > 0,
-            )
-            .distinct()
-        ).all()
-    )
-    for ph in pharmacies:
-        if area_cell in (ph.area_cell, ph.pincode, ph.city):
-            if get_pharmacy_free_stock(db, pharmacy_id=ph.id, medicine_id=medicine_id) > 0:
+    rows = db.execute(
+        select(Pharmacy.id, Pharmacy.lat, Pharmacy.lng, Pharmacy.pincode, Pharmacy.city)
+        .join(StockBatch, StockBatch.pharmacy_id == Pharmacy.id)
+        .where(
+            StockBatch.medicine_id == medicine_id,
+            Pharmacy.is_active.is_(True),
+            StockBatch.is_quarantined.is_(False),
+            or_(StockBatch.expiry_date.is_(None), StockBatch.expiry_date >= today),
+            StockBatch.quantity > 0,
+        )
+        .distinct()
+    ).all()
+    for ph_id, lat, lng, pincode, city in rows:
+        cell = f"{lat:.2f}:{lng:.2f}" if lat is not None and lng is not None else None
+        if area_cell in (cell, pincode, city):
+            if get_pharmacy_free_stock(db, pharmacy_id=ph_id, medicine_id=medicine_id) > 0:
                 return True
     return False
 
