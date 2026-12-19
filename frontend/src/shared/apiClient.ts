@@ -107,9 +107,13 @@ export async function ensurePharmacyAuth(): Promise<{ token: string; pharmacyId:
 
 export async function apiFetch<T>(
   path: string,
-  options: RequestInit & { auth?: 'pharmacy' | 'patient' | 'none'; pharmacyIdOverride?: string | null } = {},
+  options: RequestInit & {
+    auth?: 'pharmacy' | 'patient' | 'none'
+    pharmacyIdOverride?: string | null
+    timeoutMs?: number
+  } = {},
 ): Promise<T> {
-  const { auth = 'none', pharmacyIdOverride, headers: customHeaders, body, ...rest } = options
+  const { auth = 'none', pharmacyIdOverride, timeoutMs, headers: customHeaders, body, signal, ...rest } = options
   const headers = new Headers(customHeaders)
   if (!(body instanceof FormData) && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json')
@@ -129,7 +133,22 @@ export async function apiFetch<T>(
     }
   }
 
-  let res = await fetch(apiUrl(path), { ...rest, headers, body })
+  const effectiveTimeout = timeoutMs ?? (body instanceof FormData ? 45000 : 15000)
+  const fetchWithTimeout = async () => {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), effectiveTimeout)
+    if (signal) {
+      if (signal.aborted) controller.abort()
+      else signal.addEventListener('abort', () => controller.abort(), { once: true })
+    }
+    try {
+      return await fetch(apiUrl(path), { ...rest, headers, body, signal: controller.signal })
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+
+  let res = await fetchWithTimeout()
 
   // Retry once on 401 for pharmacy calls in case demo JWT expired
   if (res.status === 401 && auth === 'pharmacy') {
@@ -138,7 +157,7 @@ export async function apiFetch<T>(
     if (refreshed?.token) {
       headers.set('Authorization', `Bearer ${refreshed.token}`)
       if (refreshed.pharmacyId) headers.set('X-Pharmacy-Id', refreshed.pharmacyId)
-      res = await fetch(apiUrl(path), { ...rest, headers, body })
+      res = await fetchWithTimeout()
     }
   }
 

@@ -28,6 +28,7 @@ export default function PrescriptionScreen(props: Props) {
   const [rxId, setRxId] = useState('')
   const [qr, setQr] = useState('')
   const [showQr, setShowQr] = useState(false)
+  const [finding, setFinding] = useState(false)
 
   useEffect(() => {
     setStatus(state as 'input')
@@ -52,23 +53,30 @@ export default function PrescriptionScreen(props: Props) {
   }
 
   const findPharmacies = async () => {
-    const active = items.filter((i) => i.name.trim())
-    const resolved = await Promise.all(
-      active.map(async (i) => {
-        if (i.medicineId) return i
-        const backendHits = await searchMedicines(i.name).catch(() => [])
-        const hit = backendHits[0] ?? suggestMedicines(i.name)[0] ?? null
-        return hit ? { ...i, medicineId: hit.id, name: hit.brand } : i
-      }),
-    )
-    setLocalItems(resolved)
-    if (!resolved.some((i) => i.medicineId)) {
-      setErrorMsg('None of the prescription medicines matched our catalog yet. Edit the medicine name to match a brand/salt.')
-      return
+    if (finding) return
+    setFinding(true)
+    setErrorMsg(null)
+    try {
+      const active = items.filter((i) => i.name.trim())
+      const resolved = await Promise.all(
+        active.map(async (i) => {
+          if (i.medicineId) return i
+          const backendHits = await searchMedicines(i.name).catch(() => [])
+          const hit = backendHits[0] ?? suggestMedicines(i.name)[0] ?? null
+          return hit ? { ...i, medicineId: hit.id, name: hit.brand } : i
+        }),
+      )
+      setLocalItems(resolved)
+      if (!resolved.some((i) => i.medicineId)) {
+        setErrorMsg('None of the prescription medicines matched our catalog yet. Edit the medicine name to match a brand/salt.')
+        return
+      }
+      setItems(resolved)
+      if (rx) remember(rx.id, rx.issuedBy)
+      onNavigate?.('results')
+    } finally {
+      setFinding(false)
     }
-    setItems(resolved)
-    if (rx) remember(rx.id, rx.issuedBy)
-    onNavigate?.('results')
   }
 
   return (
@@ -79,9 +87,9 @@ export default function PrescriptionScreen(props: Props) {
       onNavigate={onNavigate}
       bottomBar={
         status === 'loaded' && (
-          <Button className="w-full" disabled={!items.some((i) => i.name.trim())} onClick={findPharmacies}>
+          <Button className="w-full" disabled={finding || !items.some((i) => i.name.trim())} onClick={findPharmacies}>
             <Search className="size-5" aria-hidden />
-            {t('findPharmacies')}
+            {finding ? t('loading') + '…' : t('findPharmacies')}
           </Button>
         )
       }
