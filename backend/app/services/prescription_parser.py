@@ -279,6 +279,15 @@ def _decode_text_bytes(data: bytes) -> str:
     return data.decode("utf-8", errors="replace")
 
 
+def _safe_int(val: Any) -> Optional[int]:
+    if val is None or isinstance(val, bool):
+        return None
+    if isinstance(val, (int, float)):
+        return int(val)
+    m = re.search(r"\d+", str(val))
+    return int(m.group(0)) if m else None
+
+
 def _extract_from_json(data: bytes) -> tuple[list[ExtractedPrescriptionLine], list[str]]:
     warnings: list[str] = []
     try:
@@ -326,7 +335,7 @@ def _extract_from_json(data: bytes) -> tuple[list[ExtractedPrescriptionLine], li
                 _parse_single_line(
                     combined,
                     explicit_name=_clean_medicine_name(str(text_name)),
-                    explicit_qty=int(disp_qty) if disp_qty is not None else None,
+                    explicit_qty=_safe_int(disp_qty),
                 )
             )
             continue
@@ -342,16 +351,18 @@ def _extract_from_json(data: bytes) -> tuple[list[ExtractedPrescriptionLine], li
         name_str = str(name).strip()
         if not name_str:
             continue
-        qty_val = obj.get("qty") or obj.get("quantity")
+        qty_val = obj.get("qty") if obj.get("qty") is not None else obj.get("quantity")
         extracted.append(
             _parse_single_line(
-                f"{name_str} {obj.get('dosage', '')}".strip(),
+                f"{name_str} {obj.get('dosage') or ''}".strip(),
                 explicit_name=name_str,
-                explicit_strength=obj.get("strength"),
-                explicit_form=obj.get("form") or obj.get("dosage_form"),
-                explicit_qty=int(qty_val) if qty_val is not None else None,
-                explicit_freq=obj.get("frequency"),
-                explicit_duration=int(obj["duration_days"]) if obj.get("duration_days") is not None else None,
+                explicit_strength=str(obj["strength"]).strip() if obj.get("strength") is not None else None,
+                explicit_form=str(obj.get("form") or obj.get("dosage_form")).strip()
+                if (obj.get("form") or obj.get("dosage_form")) is not None
+                else None,
+                explicit_qty=_safe_int(qty_val),
+                explicit_freq=str(obj["frequency"]).strip() if obj.get("frequency") is not None else None,
+                explicit_duration=_safe_int(obj.get("duration_days")),
             )
         )
     return extracted, warnings
